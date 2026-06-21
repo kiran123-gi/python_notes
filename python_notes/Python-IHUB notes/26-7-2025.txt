@@ -1,0 +1,309 @@
+->Heterogeneous objects are allowed:
+===================================
+
+Ex1:
+===
+import time 
+S1=eval(input("Enter the Set_data_type:"))
+print(S1)
+print()
+print(type(S1))
+print()
+for x1 in S1:
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+C:\Users\Admin\Desktop>Python test1.py
+Enter the Set_data_type:{1001,'Mobile_1',29000.0,'Samsung'}
+{29000.0, 1001, 'Mobile_1', 'Samsung'}
+
+<class 'set'>
+
+29000.0
+1001
+Mobile_1
+Samsung
+
+End of an application
+
+->Set is a Mutable Object(State_Full Object):
+============================================
+
+
+Ex1:
+===
+import time 
+S1={'A','B','C','D','E','F','G','I'}
+print("====Before_Mutable_Operations=====")
+print(S1)
+print()
+print(type(S1))
+print()
+print("====After_Mutable_Operations====")
+S1[0]='a'
+S1[1]='b'
+S1[2]='c'
+S1[3]='d'
+print(S1)
+print()
+print(type(S1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+====Before_Mutable_Operations=====
+{'A', 'D', 'I', 'B', 'F', 'E', 'C', 'G'}
+
+<class 'set'>
+
+====After_Mutable_Operations====
+Traceback (most recent call last):
+  File "test1.py", line 9, in <module>
+    S1[0]='a'
+TypeError: 'set' object does not support item assignment
+
+C:\Users\Admin\Desktop>
+
+
+Note:
+====
+          Set data type is a Mutable Object. We cannot change the Set data  using indexing and Slice operator. While working with Set data type insertion is not preserved.
+
+
+->Set is Dynamic or Growable:
+============================
+Set data type is a Dynamic or Growable which means we can increase or decrease the size of the set data type using following predefine functions
+
+->add():It is used to add only one object at time
+->remove():It is used to remove only one object at time
+
+
+Ex1:
+===
+import time 
+S1=set()
+print(S1)
+print()
+print(type(S1))
+print("====Adding_Products====")
+S1.add(1001)
+S1.add("Mobile_1")
+S1.add(23000.0)
+S1.add("Samsung")
+print(S1)
+print()
+print()
+print("===Removing_Products===")
+S1.remove(1001)
+S1.remove("Mobile_1")
+S1.remove(23000.0)
+S1.remove("Samsung")
+print(S1)
+print()
+print(type(S1))
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+C:\Users\Admin\Desktop>Python test1.py
+set()
+
+<class 'set'>
+====Adding_Products====
+{23000.0, 1001, 'Mobile_1', 'Samsung'}
+
+
+===Removing_Products===
+set()
+
+<class 'set'>
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+
+->Indexing and Slice operator is not applicable:
+===============================================
+
+Ex1:
+===
+import time 
+S1={'A','B','C','D','E','F'}
+print(S1)
+print()
+print(type(S1))
+print()
+print("====Using_Indexing====")
+print(S1[0])
+print(S1[1])
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+TypeError: 'set' object does not support indexing
+
+Ex2:
+===
+import time 
+S1={'A','B','C','D','E','F'}
+print(S1)
+print()
+print(type(S1))
+print()
+print("====Using_Slice_Operator====")
+print(S1[0:])
+print(S1[::-1])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->String Predefine functions:
+============================
+* Case Conversion:
+  ================
+   upper() → Converts string to uppercase
+   lower() → Converts string to lowercase
+   title() → Capitalizes first letter of each word
+   capitalize() → Capitalizes first character of the string remaining all are in lowercase letters
+   swapcase() → Swaps lowercase ↔ uppercase
+
+* Searching & Finding:
+  ===================
+   find(sub) → Returns index of first occurrence (or -1 if not found)
+   rfind(sub) → Returns index of last occurrence(or -1 if not found)
+   index(sub) → Returns index of first occurrence, but raises error if not found(O/P: ValueError: substring not found)
+   rindex(sub) → Returns index of last occurrence, but raises error if not found
+   count(sub) → Counts occurrences of substring
+
+*  Trimming & Stripping:
+   ====================
+     strip() → Removes leading & trailing whitespace (or characters)
+     lstrip() → Removes from left side
+     rstrip() → Removes from right side
+
+*  Replacing & Splitting:
+   ======================
+    replace(old, new) → Replaces substring
+    split(sep) → Splits string into list(in list each character is a string)
+    rsplit(sep) → Splits from the right
+    splitlines() → Splits by line breaks
+    join(iterable) → Joins elements into one string
+
+*  Checking (Boolean methods):
+   ==========================
+    All return True / False:
+
+    isalnum() → Alphanumeric only  # either uppercase or lowercase or digits is present then true otherwise false
+    isalpha() → Alphabetic only    isdigit() → Digits only
+    isdecimal() → Decimal characters(0-9)
+    isnumeric() → Numeric characters(All numbers (digits, fractions, superscripts, other numeral systems))
+    isspace() → Whitespace only
+    isupper() → All chars uppercase
+    islower() → All chars lowercase
+    istitle() → Is title-case
+
+*  Formatting:
+   ===========
+     format() → String formatting (like replacement operator)
+
+     format_map() → Like format but takes dictionary mapping 
+      Ex:      data = {"name": "Bob", "age": 25}
+      ===      "Name: {name}, Age: {age}".format_map(data) 
+
+     center(width, char) → Centers string
+     Ex:  "hi".center(6, "-")  # → "--hi--"
+     ===
+
+     ljust(width, char) → Left align
+     Ex:  "hi".ljust(6, ".")  # → "hi...."
+     ===
+
+     rjust(width, char) → Right align
+     Ex:  "hi".rjust(6, ".")  # → "....hi"
+     ===
+
+     zfill(width) → Pads with zeros on the left
+     Ex:   "42".zfill(5)  # → "00042"
+     ===   "-42".zfill(5) # → "-0042"
+    
+
+->Set data type predefine functions:
+====================================
+
+*  Adding and Removing Elements:         Built-in functions(min,max,len,sum,sorted)
+   =============================
+
+add(x)           → Adds an element x to the set.
+
+update(iterable) → Adds multiple elements from another iterable.
+
+remove(x)        → Removes element x (❌ raises error if not found).
+
+discard(x)       → Removes element x (✅ no error if not found).
+
+pop()            → Removes and returns a random element.(removes that element present in anywhere whereas in list pop will removes the particular element in                             
+                                                                                                                    first occurrence)
+clear()          → Removes all elements from the set.
+
+copy()           → Returns a shallow copy of the set.
+
+Note:   Set has no insert, count, index methods because it is unordered. # O/P: Attribute Error
+=====
+
+*  Set Operations:
+   ===============
+
+   union(other) / | \→ Returns union of sets.
+
+   intersection(other) / & → Returns intersection of sets.
+
+   difference(other) / - → Returns elements in one set but not the other.
+
+   symmetric_difference(other) / ^ → Returns elements in either set but not both.(returns non-common elements of both sets)
+
+*  Subset & Superset Checks:
+   ========================
+
+    issubset(other) → Returns True if set is subset of other. (a.issubset(b))  # all elements of a present in b then returns true.
+
+    issuperset(other) → Returns True if set is superset of other. (a.issuperset(b)) # all elements of b present in a then returns true.
+
+    isdisjoint(other) → Returns True if sets have no elements in common. (a.isdisjoint(b)) # no common elements in both sets then returns true.
+
+*  Built-in Functions that Work on Sets:
+   ====================================
+
+   Apart from methods, some Python built-ins commonly used on sets are:
+
+    len(set) → Number of elements
+
+    max(set) → Maximum element
+
+    min(set) → Minimum element
+
+    sum(set) → Sum of numeric elements
+
+    sorted(set) → Returns sorted list of set elements
+
+Note: Reversed() built-in-function is not present in set datatype.
+====
+
+O/P:
+====
+TypeError: Set is not reversible

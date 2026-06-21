@@ -1,0 +1,356 @@
+Modular Programming Language:
+============================
+Python supports Modular Programming Language. The main objective of Modular Programming Language is to import and export the data/information from one
+                                                                    ==================================================================================
+module to another module or from one application to another application.
+=======================================================================
+
+test1.py:
+=====
+print("Welcome to AI Engineers ....")
+
+
+test2.py:
+======
+import time 
+import test1 # automatically all code is imported
+print()
+print("Welcome to Generative AI Based application Development")
+print()
+time.sleep(2)
+print("End of an application")
+
+Note:
+=====
+In terminal test1.py
+O/P:   Welcome to AI Engineers ....
+====
+
+test2.py
+O/P:
+====
+Welcome to AI Engineers ....
+
+Welcome to Generative AI Based application Development
+
+End of an application
+
+test1.py:
+========
+Pid=1001 # global variable
+def Test_Case1(X1,X2):
+    return X1+X2 
+def Test_Case2(Y1,Y2):
+    return Y1*Y2 
+def Test_Case3(Z1,Z2):
+    return Z1//Z2 
+def Test_Case4(A1,A2):
+    return A1/A2  
+def Test_Case5(B1,B2):
+    return B1**B2
+
+
+test2.py:
+========
+import time 
+import test1 # we have to import this way
+if(__name__=="__main__"):
+    print("Pid is:",test1.Pid)
+    print()
+    print("Sum is:",test1.Test_Case1(10,15)) # we have to call with module name
+    print()
+    print("Multiplication is:",test1.Test_Case2(12,12))
+    print()
+    print("Floor_Division is:",test1.Test_Case3(12,2))
+    print()
+    print("Division is:",test1.Test_Case4(12,6))
+    print()
+    print("Power is:",test1.Test_Case5(3,3))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+test1.py:
+=====
+Pid=1001 
+def Test_Case1(X1,X2):
+    return X1+X2 
+def Test_Case2(Y1,Y2):
+    return Y1*Y2 
+def Test_Case3(Z1,Z2):
+    return Z1//Z2 
+def Test_Case4(A1,A2):
+    return A1/A2  
+def Test_Case5(B1,B2):
+    return B1**B2
+
+
+
+test2.py:
+=====
+import time 
+from test1 import *  # we have to import in this way
+if(__name__=="__main__"):
+    print("Pid is:",Pid)
+    print()
+    print("Sum is:",Test_Case1(10,15))  # we do not use the module name and call the global variable and functions directly
+    print()
+    print("Multiplication is:",Test_Case2(12,12))
+    print()
+    print("Floor_Division is:",Test_Case3(12,2))
+    print()
+    print("Division is:",Test_Case4(12,6))
+    print()
+    print("Power is:",Test_Case5(3,3))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+test1.py:
+======
+Pid=1001 
+def Test_Case1(X1,X2):
+    return X1+X2 
+def Test_Case2(Y1,Y2):
+    return Y1*Y2 
+def Test_Case3(Z1,Z2):
+    return Z1//Z2 
+def Test_Case4(A1,A2):
+    return A1/A2  
+def Test_Case5(B1,B2):
+    return B1**B2
+
+
+test2.py:
+======
+
+import time 
+from test1 import Test_Case1   # if we want to perform on only one function so this way we can write the code
+if(__name__=="__main__"):
+    print("Sum is:",Test_Case1(10,15))
+    print()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+test1.py:
+======
+Pid=1001 
+def Test_Case1(X1,X2):
+    return X1+X2 
+def Test_Case2(Y1,Y2):
+    return Y1*Y2 
+def Test_Case3(Z1,Z2):
+    return Z1//Z2 
+def Test_Case4(A1,A2):
+    return A1/A2  
+def Test_Case5(B1,B2):
+    return B1**B2
+
+test2.py:
+=====
+import time 
+from test1 import Pid,Test_Case1,Test_Case2,Test_Case3,Test_Case4,Test_Case5
+if(__name__=="__main__"):
+    print("Pid is:",Pid)
+    print()
+    print("Sum is:",Test_Case1(10,15))
+    print()
+    print("Multiplication is:",Test_Case2(12,12))
+    print()
+    print("Floor_Division is:",Test_Case3(12,2))
+    print()
+    print("Division is:",Test_Case4(12,6))
+    print()
+    print("Power is:",Test_Case5(3,3))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+test1.py:
+======
+Pid=1001 
+def Test_Case1(X1,X2):
+    return X1+X2 
+def Test_Case2(Y1,Y2):
+    return Y1*Y2 
+def Test_Case3(Z1,Z2):
+    return Z1//Z2 
+def Test_Case4(A1,A2):
+    return A1/A2  
+def Test_Case5(B1,B2):
+    return B1**B2
+
+
+test2.py:
+=====
+import time 
+from test1 import Pid as T1,Test_Case1 as T2,Test_Case2 as T3,Test_Case3 as T4,Test_Case4 as T5,Test_Case5 as T6
+if(__name__=="__main__"):
+    print("Pid is:",T1)
+    print()
+    print("Sum is:",T2(10,15))
+    print()
+    print("Multiplication is:",T3(12,12))
+    print()
+    print("Floor_Division is:",T4(12,2))
+    print()
+    print("Division is:",T5(12,6))
+    print()
+    print("Power is:",T6(3,3))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+test1.py:
+========
+print("Welcome to Python with Automation Developers with AI tools")
+
+
+test2.py:
+========
+import time 
+import test1 # only one time print the test1.py 
+import test1 
+import test1 
+import test1 
+print()
+print("Welcome to J.P.Morgan for Automation Projects")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+test1.py:
+========
+print("Welcome to Python with Automation Developers with AI tools")
+
+
+test2.py:
+========
+import time 
+import test1 
+import test1 
+import test1 
+import test1 
+print()
+print()
+from imp import reload  # if we want to print more number of times then we use this imp module from that we import reload 
+reload(test1) # how many times reload that times will import the module
+reload(test1)
+reload(test1)
+print()
+print("Welcome to J.P.Morgan for Automation Projects")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Welcome to Python with Automation Developers with AI tool
+
+
+text2.py:8: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+  from imp import reload
+Welcome to Python with Automation Developers with AI tool
+Welcome to Python with Automation Developers with AI tool
+Welcome to Python with Automation Developers with AI tool
+
+Welcome to J.P.Morgan for Automation Projects
+
+End of an application
+
+
+Working on math module:
+======================
+It is a predefine module in Python. The main objective of math module is to perform the complex mathematical operations as per the application reqn.                                                                    ==================================                        =============================================================
+
+
+Ex1:
+===
+import time 
+import math 
+print("===Sub_Modules====")
+print(dir(math))  # see the submodules in math
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUPTUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+===Sub_Modules====
+['__doc__', '__loader__', '__name__', '__package__', '__spec__', 'acos', 'acosh', 'asin', 'asinh', 'atan', 'atan2', 'atanh', 'ceil', 'copysign', 'cos', 'cosh', 'degrees', 'e', 'erf', 'erfc', 'exp', 'expm1', 'fabs', 'factorial', 'floor', 'fmod', 'frexp', 'fsum', 'gamma', 'gcd', 'hypot', 'inf', 'isclose', 'isfinite', 'isinf', 'isnan', 'ldexp', 'lgamma', 'log', 'log10', 'log1p', 'log2', 'modf', 'nan', 'pi', 'pow', 'radians', 'remainder', 'sin', 'sinh', 'sqrt', 'tan', 'tanh', 'tau', 'trunc']
+
+End of an application
+
+Ex2:
+===
+import time 
+import math 
+print(math.sqrt(25))
+print()
+print(math.sqrt(36))
+print()
+print(math.sqrt(49))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+from math import *
+print(sqrt(25))
+print()
+print(sqrt(36))
+print()
+print(sqrt(49))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+from math import *
+print(sin(45))
+print()
+print(sin(90))
+print()
+print(cosh(180))
+print()
+print(sin(360))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Note:
+=====
+Ways to import the module:                                     How to use:
+=========================                                      ===========
+
+-> import math                                                 print(math.sqrt(25))           
+                                
+-> from math import *                                          print(sqrt(25))
+
+-> from math import sqrt                                       print(sqrt(25))
+)
+-> from math import sqrt as s                                  print(s(25))
+
+
+
+
+
+
+

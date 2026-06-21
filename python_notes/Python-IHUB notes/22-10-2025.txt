@@ -1,0 +1,470 @@
+->search():
+==========
+            It  is a predefine function in Python. The main objective of search() is to search the Python Object and return that object as per the application reqn.                                           ===========================================================================
+
+
+Ex1:
+===
+import time 
+import re 
+str1=input("Enter the String_Object:")
+res1=re.search(str1,"Django",re.I)
+if(res1!=None):
+    print(str1,": Pattern is there ...")
+else:
+    print(str1,": Pattern is not there ....")
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+Enter the String_Object:django
+django : Pattern is there ...
+
+End of an application
+
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo20.py
+Enter the String_Object:Django
+Django : Pattern is there ...
+
+End of an application
+
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo20.py
+Enter the String_Object:djan
+djan : Pattern is there ...
+
+End of an application
+
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo20.py
+Enter the String_Object:ango  # if the pattern exists in any way
+ango : Pattern is there ...
+
+End of an application
+
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo20.py
+Enter the String_Object:jang
+jang : Pattern is there ...
+
+End of an application
+
+
+Ex2:
+===
+import time 
+import re 
+str1=input("Enter the String_Object:")
+res1=re.search("^A",str1,re.I)
+if(res1!=None):
+    print(str1,":Our Pattern starts with A|a")
+else:
+    print(str1,": Our pattern not stars with A|a")
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+import re 
+str1=input("Enter the String_Object:")
+res1=re.search("A$",str1,re.I)
+if(res1!=None):
+    print(str1,":Our Pattern ends with A|a")
+else:
+    print(str1,": Our pattern not ends with A|a")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+findall():
+=========
+           It is a predefine function in Python. The main objective of findall() is to store the data inside the List based on regex object as per the application reqn.                                    ======================================================================================
+
+Ex1:
+===
+import time 
+import re 
+res1=re.findall("\d","Jessica_1234567")
+print(res1)
+print()
+print(type(res1))
+print()
+for res2 in res1:
+    print(res2)
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+['1','2','3','4','5','6','7']
+
+<class 'list'>
+
+1
+2
+3
+4
+5
+6
+7
+
+End of an application
+
+
+Ex2:
+===
+import time 
+import re 
+res1=re.findall("[0-9]","Jessica_1234567")
+print(res1)
+print()
+print(type(res1))
+print()
+for res2 in res1:
+    print(res2)
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+['1', '2', '3', '4', '5', '6', '7']
+
+<class 'list'>
+
+1
+2
+3
+4
+5
+6
+7
+
+End of an application
+
+
+
+Ex3:
+===
+import time 
+import re 
+res1=re.findall("[a-z]","Jessica_1234567")
+print(res1)
+print()
+print(type(res1))
+print()
+for res2 in res1:
+    print(res2)
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+['e','s','s','i','c','a']
+
+<class 'list'>
+
+e
+s
+s
+i
+c
+a
+
+End of an application
+
+
+->sub():
+========
+          It is a predefine function in Python. The main objective of sub() function is to replace the Python Object as per the application reqn.
+                                                    ================================================================
+Ex1:
+===
+import time 
+import re 
+res2=re.sub("\d","X","ABC_abc_12345678@gmail.com")
+print(res2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ABC_abc_XXXXXXXX@gmail.com
+
+End of an application
+
+
+Ex2:
+===
+import time 
+import re 
+res2=re.sub("[.]","X","ABC_abc_12345678@gmail.com")
+print(res2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ABC_abc_12345678@gmailXcom
+
+End of an application
+
+
+Ex3:
+===
+import time 
+import re 
+res2=re.sub(".","X","ABC_abc_12345678@gmail.com") # here complete pattern will replace with "X" because use quantifiers(.)
+print(res2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+XXXXXXXXXXXXXXXXXXXXXXXXXX   
+
+End of an application
+
+
+Ex4:
+===
+import time 
+import re 
+res2=re.sub("[^ABC]","X","ABC_abc_12345678@gmail.com")  # except ABC all are replaced with "X"
+print(res2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ABCXXXXXXXXXXXXXXXXXXXXXXX
+
+End of an application
+
+
+Ex5:
+===
+import time 
+import re 
+res2=re.sub("[_]","X","ABC_abc_12345678@gmail.com")
+print(res2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ABCXabcX12345678@gmail.com
+
+End of an application
+
+
+subn():
+=======
+          It is exactly same as sub() function. Here n means number of replacement done. sub()/subn() stores the data inside the Tuple data type.
+                                                     ==================================
+
+Ex1:
+===
+import time 
+import re 
+res2=re.subn("[_]","X","ABC_abc_12345678@gmail.com")  # in tuple we store the data (ABCXabcX12345678@gmail.com,2)
+print(res2[0])
+print()
+print(res2[1])
+print()
+print(type(res2))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ABCXabcX12345678@gmail.com
+
+2
+
+<class 'tuple'>
+
+End of an application
+
+Ex2:
+===
+import time 
+import re 
+res2=re.subn("[ABC]","X","ABC_abc_12345678@gmail.com") # single characters with ABC replaces "XXX"
+print(res2[0])
+print()
+print(res2[1])
+print()
+print(type(res2))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+XXX_abc_12345678@gmail.com
+
+3
+
+<class 'tuple'>
+
+End of an application
+
+
+Ex3:
+===
+import time 
+import re 
+res2=re.subn("[0-9]","X","ABC_abc_12345678@gmail.com")
+print(res2[0])
+print()
+print(res2[1])
+print()
+print(type(res2))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ABC_abc_XXXXXXXX@gmail.com
+
+8
+
+<class 'tuple'>
+
+End of an application
+
+
+->split():
+=========
+             It is a predefine function in Python. The main objective of split() function is to split the Python Objects as per the application reqn. split() function return the data inside the List.                        ===========================================================================
+================================================         
+
+Ex1:
+===
+import time 
+import re 
+Data_Set="1001/1002/1003/1004/1005"
+res1=re.split("/",Data_Set)
+print(res1)
+print()
+print(type(res1))
+print()
+for a1 in res1:
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+['1001','1002','1003','1004','1005']
+
+<class 'list'>
+
+1001
+1002
+1003
+1004
+1005
+
+End of an application
+
+
+Ex2:
+===
+import time 
+import re 
+Data_Set="22/10/2025"
+res1=re.split("/",Data_Set)
+print(res1)
+print()
+print(type(res1))
+print()
+for a1 in res1:
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+['22','10','2025']
+
+<class 'list'>
+
+22
+10
+2025
+
+End of an application
+
+
+Ex3:
+===
+import time 
+import re 
+Data_Set="www.google.com"
+res1=re.split("[.]",Data_Set)
+print(res1)
+print()
+print(type(res1))
+print()
+for a1 in res1:
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+['www','google','com']
+
+<class 'list'>
+
+www
+google
+com
+
+End of an application
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

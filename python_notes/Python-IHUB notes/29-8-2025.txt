@@ -1,0 +1,262 @@
+->filter()  Syntax:  filter(function_name,x)
+->map()     Syntax:  map(function_name,x)
+->reduce()  Syntax:  reduce(function_name,x)
+
+Note:
+=====
+-> While working with these methods why we use these methods because loops is not required it automatically iterates when passing any list.
+
+filter():
+=========
+-> While working with filter() function we use list(that filter variable) otherwise we get filter object.
+
+-> In filter() function we use 1 argument.
+Ex:
+===
+x = [2,5,3,9,19,30]
+result = filter(lambda i: i%2==0,x)
+print(list(result))
+
+map():
+======
+-> While working with map() function here also use list(that filter variable) otherwise we get map object.
+
+-> In map() function we use 1 variable.
+Ex:
+===
+x = [1,2,3]
+y = [4,5,6]
+result = map(lambda i:x[i]+y[i],range(len(x))) 
+print(list(result))
+
+reduce():
+========
+-> while working with reduce() function here we won't use list(that filter variable) if we use we get the output is TypeError: int object is not iterable
+                                                                                                                    =====================================
+-> In reduce() function we use 2 variables.
+
+-> We have to work on reduce() function first we need to import the functools module.
+Ex:
+===
+from functools import *
+x = [1,2,3,4,5]
+result = reduce(lambda a,b:a+b,x) # first two values add and stored on a variable and next value is stored on b variable.
+print(result)
+
+
+
+->filter():
+==========
+        It is a predefine function in Python. The main objective of filter() function 
+is to filter the data/information as per the application reqn. filter() function is applicable
+for Name_full function and Name_less function.
+
+
+->filter() function with name_full function:
+===========================================
+
+Ex1:
+===
+import time 
+def Test_Case1(Obj1):
+    if(Obj1%2==0):
+        return True 
+    else:
+        return False 
+if(__name__=="__main__"):
+    Obj1=[11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]
+    L1=list(filter(Test_Case1,Obj1)) # filter even numbers (one by one value pass to that function)
+    print(L1)
+    print()
+    for x1 in L1:
+        print("Even_Numbers are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+filter() function using name_less function/Lambda function:
+==========================================================
+
+Ex1:
+===
+import time 
+if(__name__=="__main__"):
+    Obj1=[11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]
+    L1=list(filter(lambda X1:X1%2==0,Obj1))
+    print(L1)
+    print()
+    for x1 in L1:
+        print("Even_Numbers are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->map():
+=======
+       It is a predefine function in Python. The main objective of map() function 
+is take the each list object and perform the operations and store into another List.
+map() function is applicable for Name_full function and Name_less function.
+
+
+map() with Name_full function:
+=============================
+
+Ex1:
+===
+import time 
+def Test_Case1(X2):
+    return X2*15 
+if(__name__=="__main__"):
+    X2=[3,5,7,8,9,11,12,15,17,19,21]  # automatically get the one by one value
+    L1=list(map(Test_Case1,X2))
+    print(L1)
+    print()
+    for x1 in L1:
+        print("The result_set is:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+map() function with name_less function:
+======================================
+
+Ex1:
+===
+import time 
+if(__name__=="__main__"):
+    X2=[3,5,7,8,9,11,12,15,17,19,21]
+    L1=list(map(lambda Y1:Y1*15,X2))
+    print(L1)
+    print()
+    for x1 in L1:
+        print("The result_set is:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->reduce():
+==========
+            It is a predefine function in Python. The main objective of reduce() function is to combine the multiple objects into a single entity(value). reduce() function is present in functools module. reduce() function is applicable for name_full function and name_less function.
+
+Note:
+=====
+To see the functions in functools in command prompt. First go to command Prompt then type py after import functools and enter then next dir(functools) 
+
+
+reduce() with name_full function:
+================================
+
+Ex1:
+===
+import time 
+from functools import *  # we have to perform the reduce() function we need to import the functools module otherwise we get (O/P: NameError: reduce is not defined).
+
+def Test_Case1(X1,X2):
+    return X1+X2 
+if(__name__=="__main__"):
+    Employee_Salary=[19500,21500,23500,24500,29500]
+    Total_Salary=reduce(Test_Case1,Employee_Salary)
+    print("Total_Salary is:",Total_Salary)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+reduce() with name_less function:
+=================================
+
+Ex1:
+===
+import time 
+from functools import *
+if(__name__=="__main__"):
+    Employee_Salary=[19500,21500,23500,24500,29500]
+    Total_Salary=reduce(lambda a1,a2:a1+a2,Employee_Salary) # first 2 values sum is stored in a1 then again a2 with third...
+    print("Total_Salary is:",Total_Salary)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Inner functions/Nested functions:
+=================================
+Python supports Nested functions/Inner functions. It can be represent as defining 
+or declaring a function inside another function then it is said to be Inner_function/Nested
+functions.
+
+Ex1:
+===
+import time 
+def Test_Case1():
+    print("This is Outer_functions ....")
+    def Test_Case2():
+        print("This is Inner_functions")
+    Test_Case2()
+if(__name__=="__main__"):
+    Test_Case1()
+print()
+time.sleep(2)
+print('End of an application')
+
+
+Name of the language is: Python
+Date of release is: 16/7/1989
+
+
+Ex2:
+===
+import time 
+def Test_Case1(name):
+    print("Name of the language is:",name)
+    def Test_Case2(day,month,year):
+        print("Date of release is:{}/{}/{}".format(day,month,year))
+    Test_Case2(16,7,1989)
+if(__name__=="__main__"):
+    Test_Case1("Python")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+City:Hyderabad
+State:TG
+Country:India
+
+
+Ex3:
+===
+import time 
+def Test_Case1(city):
+    print("The City is:",city)
+    def Test_Case2(state):
+        print("The state is:",state)
+    Test_Case2("TG")
+    def Test_Case3(country):
+        print("The country is:",country)
+    Test_Case3("India")
+if(__name__=="__main__"):
+    Test_Case1("Hyderabad")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Note:
+=====
+map(), filter(), reduce() these three functions are called as "higher-order-functions"(means that take other functions as arguments or return them).
+                                                               ======================
+
+
+
+
+
+
+
+
+ 
+
+

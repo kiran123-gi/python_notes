@@ -1,0 +1,392 @@
+Ex1:
+===
+import time 
+L1=[1,2,3,4,5,6,7,8,9]
+L2=[] 
+x1=0 
+while(x1<len(L1)):
+    if(L1[x1]%2==1):
+        obj1=L1[x1]*10
+        L2.append(obj1)
+    elif(L1[x1]%2==0):
+        obj2=L1[x1]+1000 
+        L2.append(obj2)
+    x1+=1 
+print("Before_Operations:",L1)
+print()
+print("After_Operations:",L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+str1=input("Enter the String_Object:")
+x1=0 
+D1=0
+while(x1<len(str1)):
+    if(str1[x1] in ("AEIOUaeiou")):
+        D1+=1 
+        print("Vowels are:",str1[x1])
+    x1+=1 # outside of if we increment the while condition
+print()
+print("Number of vowels are:",D1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+str1=input("Enter the String_Object:")
+x1=0 
+D1=0
+while(x1<len(str1)):
+    if(str1[x1] not in ("AEIOUaeiou")):
+        D1+=1 
+        print("Consonants are:",str1[x1])
+    x1+=1 
+print()
+print("Number of consonants are:",D1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+str1=input("Enter the String_Object:")
+str2=""
+x1=0 
+while(x1<len(str1)):
+    str2=str1[x1]+str2 
+    x1+=1 
+if(str1==str2):
+    print(str1," ",str2,": Palindrom_Object")
+else:
+    print(str1," ",str2,": Not a Palindrom_Object")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Nested while loop/Inner while loop:
+==================================
+Python supports Nested while loop. It is also known as Inner while loop. Nested while 
+loop/Inner while loop can be represent as defining or declaring a while loop inside another
+while loop then it is said to be Nested while loop/Inner while loop
+
+
+Note:
+====
+        While working with Nested while loop if the outer_while condition is true then inner
+while loop condition will be executed until it's condition is false
+
+a1=0 
+while(condition): ---->Outer_While_Loop
+         ----
+        b1=0 
+        while(condition): ----> Inner_While_Loop
+                    ----
+                   b1+=1  # inner while loop condition increment
+        a1+=1   # outer while loop condition increment
+
+
+Ex1:
+===
+import time 
+x1=0
+while(x1<3):
+    print(x1)
+    y1=0 
+    while(y1<3):
+        print(y1)
+        y1+=1 
+    x1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+x1=0
+while(x1<3):
+    y1=0 
+    while(y1<3):
+        print(x1,"-",y1)
+        y1+=1 
+    x1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+L1=[0,1,2]
+L2=[0,1,2]
+x1=0 
+while(x1<len(L1)):
+    print(L1[x1])
+    y1=0 
+    while(y1<len(L2)):
+        print(L2[y1])
+        y1+=1 
+    x1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+L1=[0,1,2]
+L2=[0,1,2]
+x1=0 
+while(x1<len(L1)):
+    y1=0 
+    while(y1<len(L2)):
+        print(L1[x1],"-",L2[y1])
+        y1+=1 
+    x1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex5:
+===
+import time 
+a1=1 
+while(a1<11):
+    b1=1 
+    while(b1<11):
+        print(a1*b1,end=" ")
+        b1+=1 
+    print()
+    a1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex6:
+===
+import time 
+a1=1 
+while(a1<11):
+    b1=1 
+    while(b1<11):
+        print(a1,"X",b1,"=",a1*b1)
+        b1+=1 
+    print()
+    a1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+L1=[['A','B','C'],['D','E','F'],['G','H','I']]
+
+I)
+['A','B','C']
+A
+B
+C
+['D','E','F']
+D
+E
+F
+['G','H','I']
+G
+H
+I
+2)
+A
+B
+C
+D
+E
+F
+G
+H
+I
+
+3)
+A B C D E F G H I
+
+4)
+A  B  C
+D  E  F
+G  H  I
+
+
+Ex1:
+===
+import time 
+L1=[['A','B','C'],['D','E','F'],['G','H','I']]
+print(L1)
+print()
+x1=0 
+while(x1<len(L1)):
+    print(L1[x1])
+    y1=0 
+    while(y1<len(L1[x1])):
+        print(L1[x1][y1])
+        y1+=1 
+    x1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+L1=[['A','B','C'],['D','E','F'],['G','H','I']]
+print(L1)
+print()
+x1=0 
+while(x1<len(L1)):
+    y1=0 
+    while(y1<len(L1[x1])):
+        print(L1[x1][y1])
+        y1+=1 
+    x1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+L1=[['A','B','C'],['D','E','F'],['G','H','I']]
+print(L1)
+print()
+x1=0 
+while(x1<len(L1)):
+    y1=0 
+    while(y1<len(L1[x1])):
+        print(L1[x1][y1],end=" ")
+        y1+=1 
+    x1+=1 
+print()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+L1=[['A','B','C'],['D','E','F'],['G','H','I']]
+print(L1)
+print()
+x1=0 
+while(x1<len(L1)):
+    y1=0 
+    while(y1<len(L1[x1])):
+        print(L1[x1][y1],end=" ")
+        y1+=1 
+    print()
+    x1+=1 
+print()
+print()
+time.sleep(2)
+print("End of an application")
+
+->Transfer statements:
+=====================
+Python supports Transfer statement. Following are the transfer statement in Python Which are as follows:
+
+->break statement
+->continue statement
+->pass statement
+
+->break statement:
+=================
+break is a transfer statement. The main objective of break statement is to control the loops or terminate the script or Program.                                                    
+                                                                        =======================================================
+Ex1:
+===
+import time 
+Number=eval(input("Enter the number:")) 
+if(Number%2==0):
+    print("Even_Number")
+    break   # break is not used in decision-making statements it only controls the loops.
+else:
+    print("Odd_Number")
+print()
+time.sleep(2)
+print("End of an application")  O/P:  Syntax error: break outside loop
+
+
+Ex2:
+===
+import time 
+for x1 in range(10):
+    if(x1==6):
+        print("Welcome to generative_AI/Agentic_AI world")
+        break  # this is correct because inside for loop we take if condition 
+    else:
+        print('The values are:',x1)
+print()
+time.sleep(3)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,15000,1,2,3,4,5]
+for x1 in L1:
+    if(x1>13500):
+        print("Welcome to Agentic_AI based applications")
+        break 
+    else:
+        print("The values are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,"ABC",1006,1007,15000,1,2,3,4,5]
+for x1 in L1:
+    if(x1>13500):
+        print("Welcome to Agentic_AI based applications")
+        break 
+    else:
+        print("The values are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,15000,"ABC",1006,1007,1,2,3,4,5]
+for x1 in L1:
+    if(x1>13500):
+        print("Welcome to Agentic_AI based applications")
+        break 
+    else:
+        print("The values are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+
+
+
+
+
+

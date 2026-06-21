@@ -1,0 +1,520 @@
+->Bytearray data type:
+=====================
+Python supports Bytearray data type. It is exactly same as Bytes data type.
+
+            ->Bytes data type are Immutable object(State_Less Object)
+            ->Bytearray data type are mutable object(State_Full Object)
+
+
+Ex1:
+===
+import time 
+L1=[101,102,103,104,105,106,1200,12,13,14,15] # ValueError : bytes must be in range(0 to 256)
+res1=bytearray(L1)
+print(res1)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+L1=[101,102,103,104,105,106,255,12,13,14,15]
+res1=bytearray(L1)
+print(res1)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+L1=[101,102,103,104,105,106,255,12,13,14,15]
+res1=bytearray(L1)  # bytes data is come in encrypted format
+print(*res1)  # we want to see the actual data we use * or loops(but not come in list)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+
+101 102 103 104 105 106 255 12 13 14 15
+
+<class 'bytearray'>
+
+End of an application
+
+
+
+Ex4:
+===
+import time 
+L1=[101,102,103,104,105,106,255,12,13,14,15]
+res1=bytearray(L1)
+for x1 in res1:   # using for loop to see the actual data
+    print(x1)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+L1=[101,102,103,104,105,106,255,12,13,14,15]
+print("====Before_Mutable_Operations====")
+res1=bytearray(L1)
+print(res1)
+print()
+print(*res1)
+print()
+print(type(res1))
+print()
+print("=====After_Mutable_Operations=====")
+res1[0]=31 
+res1[1]=32 
+res1[2]=33 
+res1[3]=41
+res1[4]=34 
+res1[5]=38 
+res1[6]=39 
+print(res1)
+print()
+print(*res1)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+frozenset data type:
+====================
+Python supports frozenset data type.It is exactly same as set data type.
+
+                           ->Set data type is a Mutable Object(State_Full_Object)
+                           ->Frozenset data type is Immutable Object(State_Less_Object)
+
+Ex1:
+===
+import time 
+S1={'A','B','C','D','E','F','G','A','B','C','D'}
+S2=frozenset(S1)
+print(S2)
+print()
+print(type(S2))
+print()
+for x1 in S2:
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+O/P:
+====
+
+frozenset({'E', 'B', 'G', 'A', 'F', 'C', 'D'})
+
+<class 'frozenset'>
+
+E
+B
+G
+A
+F
+C
+D
+
+End of an application
+
+
+Q1)What is the common difference between Tuple data type and Frozenset data type?
+
+A tuple is an ordered immutable sequence (allows duplicates), while a frozenset is an unordered immutable collection of unique elements (no duplicates).
+
+
+Ex1:
+===
+import time 
+T1=(1,2,3,4,5,6,7,8,1,2,3,4,5)
+print("====Using_Tuple_Data_Type=====")
+print(T1)
+print()
+print(type(T1))
+print()
+print("======Using_Frozenset_Data_Type=====")
+S1={1,2,3,4,5,6,7,8,1,2,3,4,5}
+S2=frozenset(S1)
+print(S2)
+print()
+print(type(S2))
+print()
+time.sleep(3)
+print("End of an application")
+
+
+->Range data type:
+=================
+Python supports Range data type. The main objective of Range data type is to produce
+sequence of positive integer values. Range data type is associated with for loop. Following is 
+the syntax for Range data type.
+
+for value_1 in range(begin,end(end-1),step):
+                 -----
+
+Form_1:
+=====
+for x1 in range(end(end-1)):
+          ----
+
+Ex1:
+===
+import time 
+for x1 in range(11):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+for x1 in range(11):
+    print('x1')
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+for x1 in range(11):
+    print('Machine Learning Developer')
+    print()
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+for x1 in range(11):
+    print(x1,"-",'x1')
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Form_2:
+=====
+for y1 in range(begin,end(end-1)):
+            -----
+
+Ex1:
+===
+import time 
+for y1 in range(1,11):
+    print(y1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+for y1 in range(1,11):
+    print('Agentic_AI Developer')
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+for y1 in range(5,16):
+    print(y1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+for y1 in range(0,5):
+    print('y1')
+print()
+time.sleep(2)
+print("End of an application")
+
+for a1 in range(begin:end(end-1),step):
+              ----
+
+Ex1:
+===
+import time 
+for a1 in range(0,11,1):
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+for a1 in range(0,11,2):
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+for a1 in range(0,11,3):
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+for even in range(0,10,2):
+    print(even)
+print()
+for odd in range(1,10,2):
+    print(odd)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+for x1 in range(True):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex6:
+===
+import time 
+for x1 in range(False):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex7:
+===
+import time 
+for x1 in range(-99):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+End of an application
+
+Ex8:
+===
+import time 
+for x1 in range(123.45):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+TypeError: 'float' object cannot be interpreted as an integer
+
+
+
+Ex9:
+===
+import time 
+for x1 in range("Application Developers"):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+chr(65) --->A
+ord('a') --->97
+
+Ex1:
+===
+import time 
+X1=chr(65)
+X2=chr(66)
+X3=chr(67)
+X4=chr(68)
+Y1=chr(97)
+Y2=chr(98)
+Y3=chr(99)
+Y4=chr(100)
+print(X1," ",X2," ",X3," ",X4)
+print()
+print(Y1," ",Y2," ",Y3," ",Y4)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+X1=ord('A')
+X2=ord('B')
+X3=ord('C')
+X4=ord('D')
+Y1=ord('a')
+Y2=ord('b')
+Y3=ord('c')
+Y4=ord('d')
+print(X1," ",X2," ",X3," ",X4)
+print()
+print(Y1," ",Y2," ",Y3," ",Y4)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+==
+import time 
+for x1 in range(chr(65)):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+for x1 in range(ord('A')):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex5:
+====
+import time 
+for x1 in range(ord(65)):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex6:
+===
+import time 
+for x1 in range(chr('C')):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+TypeError: an integer is required (got type str)
+
+
+Ex7:
+===
+import time 
+for x1 in range(ord('a'),ord('e')):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex8:
+===
+import time 
+for x1 in range(ord('a'),ord('f'),3):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex9:
+===
+import time 
+for x1 in range(3+True+True+False,15+True+True+False,4+False+True):
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex10:
+====
+import time 
+for y1 in range(1,6,-1):
+    print(y1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

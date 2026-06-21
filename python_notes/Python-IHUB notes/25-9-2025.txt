@@ -1,0 +1,334 @@
+Polymorphism:
+=============
+Python supports Polymorphism. Here poly means many and morphism means forms. In Python we can implement Polymorphism using following approach.
+                                   ===============     ====================
+->Overloading
+          .An operator overloading(by using magic methods python supports operator overloading)
+          .Method overloading(by using default argument and variable length argument python supports method overloading)
+          .Constructor overloading((by using default argument and variable length argument python supports method overloading)
+ 
+->Overriding
+           .Method overriding
+           .Constructor overriding
+
+->Duck Typing
+
+
++ ---->NAO/SC(String Concatenation)
+
+* --->Product/SR(String Repetition)
+
+
+ .An operator overloading:
+==========================
+Python supports an operator overloading using magic methods. Following are the magic methods:
+                                        ===================
+Magic method for Arithmetic operators:(only use these methods exactly):
+======================================================================
+
++ ----> def __add__(self,other) # two parameters
+*  -----> def __mul__(self,other)
+-  -----> def __sub__(self,other)
+/ -----> def __truediv__(self,other)
+// ----> def __floordiv__(self,other)
+% -----> def __mod__(self,other)
+** ----> def __pow__(self,other)
+
+
+Magic methods for Assignment operators:(for assignment operators use 'i' before every method):
+=============================================================================================
+
++= ----> def __iadd__(self,other)
+*= -----> def __imul__(self,other)
+-=  -----> def __isub__(self,other)
+/ =-----> def __itruediv__(self,other)
+//= ----> def __ifloordiv__(self,other)
+% =-----> def __imod__(self,other)
+**= ----> def __ipow__(self,other)
+
+==   ----> def __eq__(self,other)
+!=    -----> def __ne__(self,other)
+>    -----> def __gt__(self,other)
+>=  ----> def __ge__(self,other)
+<    -----> def __lt__(self,other)
+<=   ----> def __le__(self,other)
+
+Ex1:
+===
+import time
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+p1=Product_Class(180) # prints the output in object format 
+print(p1)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+<__main__.Product_Class object at 0x000001D6CE382048>
+
+End of an application
+
+
+Ex2:
+===
+import time
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+    def __str__(self):  # to show the items we use __str__ method(automatically executes)
+        return "Number of items in p1 is:"+str(self.items)   # concatenates two strings together we use "+" operator
+p1=Product_Class(180)
+print(p1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Number of items in p1 is:180
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+
+Ex3:
+===
+import time
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+    def __str__(self):
+        return str(self.items)  # only return the value in string format inside the method
+p1=Product_Class(180)
+print("Number of items in p1 is:",p1)  # outside the function we use "," (to get the value of a self.items value we use __str__ magic method)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Number of items in p1: 180
+
+End of an application
+
+Ex4:
+===
+import time
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+    def __str__(self):
+        return str(self.items)
+    def __add__(self,others):  # this is magic method for performing the addition
+        return self.items+others.items
+
+p1=Product_Class(180)
+print("Number of items in p1 is:",p1)
+print()
+p2=Product_Class(120)
+print("Number of items in p2 is:",p2)
+print()
+print("Sum of p1|p2 is:",p1+p2)  
+# this will get here(if we do not use the magic method __add__ method for this we get TypeError: unsupported operand type(s) for +: 'Product_Class' and 'Product_Class')
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Number of items in p1: 180
+
+Number of items in p2: 120
+
+Sum of p1|p2 is: 300
+
+End of an application
+
+Ex5:
+===
+import time
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+    def __str__(self):
+        return str(self.items)
+    def __mul__(self,others):
+        return self.items*others.items
+
+p1=Product_Class(180)
+print("Number of items in p1 is:",p1)
+print()
+p2=Product_Class(120)
+print("Number of items in p2 is:",p2)
+print()
+print("The result_set is:",p1*p2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Number of items in p1: 180
+
+Number of items in p2: 120
+
+The result_set is: 21600
+
+End of an application
+
+Ex6:
+===
+import time
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+    def __str__(self):
+        return str(self.items)
+    def __truediv__(self,others):   # by using these types of magic methods supported
+        return self.items/others.items
+
+p1=Product_Class(10)
+print("Number of items in p1 is:",p1)
+print()
+p2=Product_Class(5)
+print("Number of items in p2 is:",p2)
+print()
+print("The result_set is:",p1/p2)  # by default python does not support operator overloading
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Number of items in p1: 10
+
+Number of items in p2: 5
+
+The result_set is: 2.0
+
+End of an application
+
+Ex7:
+===
+import time
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+    def __str__(self):
+        return str(self.items)
+    def __floordiv__(self,others):
+        return self.items//others.items
+
+p1=Product_Class(10)
+print("Number of items in p1 is:",p1)
+print()
+p2=Product_Class(5)
+print("Number of items in p2 is:",p2)
+print()
+print("The result_set is:",p1//p2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Number of items in p1: 10
+
+Number of items in p2: 5
+
+The result_set is: 2
+
+End of an application
+
+Ex8:
+===
+import time
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+    def __str__(self):
+        return str(self.items)
+    def __pow__(self,others):
+        return self.items**others.items
+
+p1=Product_Class(10)
+print("Number of items in p1 is:",p1)
+print()
+p2=Product_Class(5)
+print("Number of items in p2 is:",p2)
+print()
+print("The result_set is:",p1**p2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Number of items in p1: 10
+
+Number of items in p2: 5
+
+The result_set is: 100000
+
+End of an application
+
+Ex9:
+===
+import time
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+    def __str__(self):
+        return str(self.items)
+    def __add__(self,others):  
+# performing addition for multiple values inside this is logic take obj1 variable and again call to product_class with argument obj1 and assign a new variable and that final value will return(first perform two values and store it in obj1 and again third value will pass to that class and perform continuously)
+      obj1=self.items+others.items 
+      P1=Product_Class(obj1)
+      return P1
+      
+
+p1=Product_Class(10)
+print("Number of items in p1 is:",p1)
+print()
+p2=Product_Class(5)
+print("Number of items in p2 is:",p2)
+print()
+p3=Product_Class(100)
+print("Number of items in p3 is:",p3)
+print()
+p4=Product_Class(200)
+print("Number of items in p4 is:",p4)
+print()
+p5=Product_Class(700)
+print("Number of items in p5 is:",p5)
+print()
+print("The result_set is:",p1+p2+p3+p4+p5)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Number of items in p1: 10
+
+Number of items in p2: 5
+
+Number of items in p3: 100
+
+Number of items in p3: 200
+
+Number of items in p3: 700
+
+The result_set is: 1015
+
+End of an application
+

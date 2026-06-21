@@ -1,0 +1,335 @@
+An interface:
+=============
+Python supports an interface. An interface can be represent as if abstract classes can only contains abstract methods then such methods are called as an interface. In real world application an interface is used for specification of the projects.
+                                                     ======================================
+globals()[] ---->Converts the string into a Object
+
+
+Ex1:
+===
+import time  
+from abc import * 
+class I_HUB_APP_STORE(ABC):
+    @abstractmethod 
+    def m1(self):
+        pass 
+    @abstractmethod 
+    def m2(self):
+        pass
+class MY_SQL_DB(I_HUB_APP_STORE): # all are child classes of I_HUB_APP_STORE
+    def m1(self):
+        print("Connecting for MYSQL_DB for USA_users")
+    def m2(self):
+        print("Disconnecting from MYSQL_DB for USA_users")
+class PostGRESQL(I_HUB_APP_STORE):
+    def m1(self):
+        print("Connecting to Postgre_SQL for indian_users")
+    def m2(self):
+        print("Disconecting to the PostgreSQL for indian_users")
+class Mongo_DB(I_HUB_APP_STORE):
+    def m1(self):
+        print("Connecting to Mongo_DB for Chinese_users")
+    def m2(self):
+        print("Disconecting to Mongo_DB for Chinese_users")
+db_name=input("Enter the DataBaseName:") 
+X1=globals()[db_name] # converts the string into object
+obj1=X1()        # object assign into a variable
+time.sleep(2)
+obj1.m1()
+print()
+time.sleep(2)
+obj1.m2()
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+Enter the DataBaseName:Mongo_DB
+Connecting to Mongo_DB for chinese_users
+
+Disconnecting to Mongo_DB for chinese_users
+
+End of an application
+
+Interview_Question:
+===================
+Q1)What is the difference between an abstract classes and an interface?
+
+  Abstract Class	                                                                Interface
+  ==============                                                                        ==========
+Can have abstract + normal methods	                             Has only abstract methods (plus default/static in modern languages)
+Can have fields (variables)	                                     Only constants (public static final)
+Can have a constructor	                                             No constructor
+A class can extend only one abstract class	                     A class can implement many interfaces
+Used for “is-a” relationship (inheritance with shared code)	     Used for “can-do” abilities (capabilities/contract)
+
+an abstract classes can contains non abstract methods and abstract methods as well.
+                                 =========================================
+Ex1:
+===
+import time 
+from abc import * 
+class A_class(ABC): # Abstract classes can have abstract methods and non abstract methods
+    @abstractmethod 
+    def m1(self):
+        pass 
+    def m2(self):
+        pass 
+class B_class(A_class):
+    def m1(self):
+        print("ABS_method ...")
+    def m2(self):
+        print("Non_ABS_method ...")
+b1=B_class()
+b1.m1()
+b1.m2()
+print()
+time.sleep(2)
+print('End of an application')
+
+O/P:
+====
+ABS_method ...
+Non_ABS_method ...
+
+End of an application
+        
+An interface can only contains abstract methods.
+                      ==========================
+Ex1:
+===
+import time 
+from abc import * 
+class A_class(ABC):  # an interface can have abstract methods only
+    @abstractmethod 
+    def m1(self):
+        pass 
+    @abstractmethod
+    def m2(self):
+        pass 
+class B_class(A_class):
+    def m1(self):
+        print("ABS_method_One ...")
+    def m2(self):
+        print("ABS_method_Two...")
+b1=B_class()
+b1.m1()
+b1.m2()
+print()
+time.sleep(2)
+print('End of an application')
+
+O/P:
+====
+ABS_method_One ...
+ABS_method_Two ...
+
+End of an application
+
+->Concrete classes:
+===================
+Python supports Concrete classes. The main objective of Concrete classes is to provide the complete services to the application.
+                                                                               ================================================
+Ex1:
+===
+import time 
+from abc import *
+class A_class(ABC): # here 4 methods we define
+    @abstractmethod
+    def m1(self):
+        pass 
+    @abstractmethod 
+    def m2(self):
+        pass 
+    @abstractmethod 
+    def m3(self):
+        pass 
+    @abstractmethod 
+    def m4(self):
+        pass 
+class B_class(A_class):  # but in child class we implement 3 methods 1 method is pending
+    def m1(self):
+        print("ABS_method_One ...")
+    def m2(self):
+        print("ABS_method_Two ...")
+    def m3(self):
+        print("ABS_method_Three ...")
+b1=B_class()
+b1.m1()
+b1.m2()
+b1.m3()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ File "demo11.py", line 23, in <module>
+    b1 = B_class()
+TypeError: Can't instantiate abstract class B_class with abstract methods m4
+
+Ex2:
+===
+import time 
+from abc import *
+class A_class(ABC):
+    @abstractmethod
+    def m1(self):
+        pass 
+    @abstractmethod 
+    def m2(self):
+        pass 
+    @abstractmethod 
+    def m3(self):
+        pass 
+    @abstractmethod 
+    def m4(self):
+        pass 
+class B_class(A_class): 
+    def m1(self):
+        print("ABS_method_One ...")
+    def m2(self):
+        print("ABS_method_Two")
+    def m3(self):
+        print("ABS_method_Three")
+class C_class(B_class):  # this class is Concrete class is to complete the process of the program(implement the 4th method)
+    def m4(self):
+        print("ABS_method_Four")
+c1=C_class()
+c1.m1()
+c1.m2()
+c1.m3()
+c1.m4()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ABS_method_One ...
+ABS_method_Two ...
+ABS_method_Three ...
+ABS_method_Four ...
+
+End of an application
+
+->Access modifiers:
+===================
+Python supports Access modifiers. In Python Programming Language we do have three types access modifiers which are as follows:
+
+->public_access_modifier
+->protected_access_modifier
+->private_access_modifier
+
+The main objective of access modifier is to provide the security to the application data.
+                                            ============================================                
+->public_access_modifier:
+========================
+public_access_modifier can be define or declare as follows:
+
+A=1000  ----> public_access_modifier
+
+The scope of the public access modifier we can access any_where in our entire application.
+                                               ===========================================
+->protected_access_modifier:
+===========================
+protected_access_modifier can define or declare as _ followed by variable_name.
+
+_B=3000 #(define with single '_')
+
+The scope of the protected access_modifier we can access with_in the class and outside class as well.
+                                                  ===========================================
+->private_access_modifier:
+=========================
+private_access_modifier can be define or declare as __ followed by variable_ name.
+
+__C=3000 # (define with double '__')
+
+The scope of the private_access_modifier we can access with_in class.
+                                                ====================
+Ex1:
+===
+import time 
+class A_class:
+    Product_Id=1001 # static variable with public access modifier
+    _Product_Name="Laptop_1" # static variable with protected access modifier
+    __Product_Price=97000    # static variable with private access modifier
+    def __init__(self): # constructor as empty because we don't need to declare before we declare in the class
+        pass 
+    def m1(self):
+        print("Product_Id is:",A_class.Product_Id) # static variables can be accessed with class name
+        print()
+        print("Product_Name is:",A_class._Product_Name)
+        print()
+        print("Product_Price is:",A_class.__Product_Price)
+a1=A_class()
+a1.m1()
+print()
+print("Product_Id is:",A_class.Product_Id)
+print()
+print("Product_Name is:",A_class._Product_Name)
+print()
+print("Product_Price is:",A_class.__Product_Price) 
+# here we get error because private access modifier can be accessed with in the class only but accessed outside the class
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Produt_Id is: 1001
+
+Product_Name is: Laptop_1
+
+Product_Price is: 97000
+
+Produt_Id is: 1001
+
+Product_Name is: Laptop_1
+
+Traceback (most recent call last):
+  File "demo11.py", line 21, in <module>
+    print("Product_Price is:",A_class.__Product_Price)
+AttributeError: type object 'A_class' has no attribute '__Product_Price'
+
+
+Note:
+=====
+By using name mangling we can access the private access modifier outside of the class which are as follows:
+         ============================================================================
+Ex1:
+====
+
+class A_class:
+    def __init__(self,name):
+	self.__name = name
+a = A_class()
+print(a._A_class.__name)  # but is not recommended approach
+
+O/P:
+====
+Taruni
+
+
+Ex2:
+====
+class A_class:
+    def __init__(self,name):
+        self.__name = name  # private attributes
+    def getName(self):  # recommended approach
+        return self.__name
+a = A_class("Taruni")
+print(a.getName())
+
+O/P:
+====
+Taruni
+
+
+
+
+
+        
+
+ 

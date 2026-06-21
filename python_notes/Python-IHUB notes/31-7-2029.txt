@@ -1,0 +1,396 @@
+None data type:
+==============
+Python supports None data type which means nothing or empty.
+
+
+Ex1:
+===
+import time 
+Emp_salary=24500 
+print("Emp_Salary is:",Emp_salary)
+print()
+print("Data type is:",type(Emp_salary))
+print()
+Emp_salary=None 
+print("Emp_Salary is:",Emp_salary)
+print()
+print("Data type is:",type(Emp_salary))
+print()
+Emp_salary=24500+15500 
+print("Emp_Salary is:",Emp_salary)
+print()
+print("Data type is:",type(Emp_salary))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->An operators in Python:(9):
+============================
+
+Q1)What is an operator?
+=======================
+An operator is a symbol which is used to perform operations between  operands or variables. In Python Programming we do have following types of operators which are as follows:
+
+->Arithmetic operators
+->Assignment operators
+->Logical operators
+->Equality operators
+->Comparison operators
+->Chaining operators
+->Ternary operators
+->Special type of operators
+->Bitwise operators
+
+
+->Arithmetic operators:
+=======================
+Python supports Arithmetic operators. The main objective of Arithmetic operators is to perform mathematical operations as per the application reqn. Following are the Arithmetic operators in Python which are as follows:
+
++,*,-,/,//,%,**  ---->Arithmetic operators in Python
+
+
+Ex1:
+===
+import time 
+X1=eval(input("X1_value is:"))
+X2=eval(input("X2_value is:"))
+print("====Using_AO=====")
+res1=X1+X2 
+res2=X1*X2
+res3=X1-X2 
+res4=X1/X2 
+res5=X1//X2 
+res6=X1%X2 
+res7=X1**X2 
+print("Sum is:",res1)
+print()
+print("Mul is:",res2)
+print()
+print("Sub is:",res3)
+print()
+print("Division is:",res4)
+print()
+print("Floor_Divsion is:",res5)
+print()
+print("Modules is:",res6)
+print()
+print("Power is:",res7)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+X1=eval(input("X1_value is:"))
+X2=eval(input("X2_value is:"))
+print("====Using_AO=====")
+print("Sum is:",X1+X2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Assignment operators:
+=======================
+Python supports Assignment operators. The main objective of Assignment operators  is to perform mathematical operations by utilizing the memory management as per the application reqn. Following are the Assignment operators in Python:                                          =============================================
+
+=====================================================================================================
+AO                                                                              Assignment operators
+=====================================================================================================
+a=a+b                                                                             a+=b 
+a=a*b                                                                              a*=b 
+a=a-b                                                                              a-=b 
+a=a/b                                                                              a/=b 
+a=a//b                                                                            a//=b
+======================================================================================================
+
+Ex1:
+===
+import time 
+X1=eval(input("X1_value is:"))
+X2=eval(input("X2_value is:"))
+print("====Using_Assignment_Operators=====")
+print("Sum is:",X1+=X2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ File "demo15.py", line 5
+    print("Sum is:",X1+=X2)
+                       ^
+SyntaxError: invalid syntax
+
+Ex2:
+===
+import time 
+X1=eval(input("X1_value is:"))
+X2=eval(input("X2_value is:"))
+print("====Using_Assignment_Operators=====")
+X1+=X2  # X1=X1+X2
+print("Sum is:",X1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+X1=eval(input("X1_value is:"))  #10
+X2=eval(input("X2_value is:"))  #5
+print("====Using_Assignment_Operators=====")
+X1+=X2 
+print("Sum is:",X1)
+print()
+X1*=X2 
+print("Mul is:",X1)
+print()
+X1/=X2 
+print("Division is:",X1)
+print()
+X1//=X2 
+print("Floor_Div is:",X1)
+print()
+X1-=X2 
+print("Substraction is:",X1)
+print()
+X1%=X2 
+print("Modules is:",X1)
+print()
+X1**=X2 
+print("Power is:",X1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+->Logical operators in Python:
+=============================
+Python supports Logical operators. The main objective of Logical operators is to perform logical operations as per the application reqn. Following are the Logical operators in Python which are as follows:
+
+->Logical and operator  ---->  and 
+->Logical or operator    -----> or 
+->Logical not operator    ----> not
+
+
+->Logical and operator  ---->  and:
+=======================
+
+True  ---  1
+False  ---  0
+===========================================
+X1             X2              X1 and X2
+===========================================
+1                0                       0
+0                1                       0
+1                1                       1
+0                0                       0
+===========================================
+
+Logical and operator is meant for to provide the security to the application as per the application reqn.
+
+
+Ex1:
+===
+import time 
+print("====Welcome to Gmail_Application=====")
+Gmail=input("Enter the Gmail_Account:")
+Password=input("Enter the Password:")
+if(Gmail=="abc@gmail.com" and Password=="ABC_12345"):
+    print(Gmail," ",Password,": Login successfully welcome to Gmail_Application Services")
+else:
+    print(Gmail," ",Password,":In_valid_user")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+=====
+
+C:\Users\Admin\Desktop>Python test1.py
+====Welcome to Gmail_Application=====
+Enter the Gmail_Account:abc@gmail.com
+Enter the Password:ABC_12345
+abc@gmail.com   ABC_12345 : Login successfully welcome to Gmail_Application Services
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+====Welcome to Gmail_Application=====
+Enter the Gmail_Account:ABC@gmail.com
+Enter the Password:ABC_12345
+ABC@gmail.com   ABC_12345 :In_valid_user
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+
+Logical or operator ---->or:
+===================
+
+True ---- 1
+False  --- 0
+=======================================
+X1        X2              X1 or X2:
+=======================================
+1         0                          1
+0         1                          1
+1         1                          1
+0         0                          0
+=======================================
+
+
+Ex1:
+===
+import time 
+Mobile_Number=input("Enter the Mobile_Number:")
+if(Mobile_Number=="+91-9090123123" or Mobile_Number=="9090123123" or Mobile_Number=="91-9090123123" or Mobile_Number=="919090123123"):
+    print(Mobile_Number,": It is valid_indian_mobile_number")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the Mobile_Number:+91-9090123123
++91-9090123123 : It is valid_indian_mobile_number
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the Mobile_Number:9090123123
+9090123123 : It is valid_indian_mobile_number
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the Mobile_Number:91-9090123123
+91-9090123123 : It is valid_indian_mobile_number
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the Mobile_Number:919090123123
+919090123123 : It is valid_indian_mobile_number
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+
+->Logical not operator:
+======================
+True ---False
+False  --- True
+
+
+Ex1:
+==
+import time 
+X1=True 
+X2=not X1 
+print("Before_Operations:",X1)
+print()
+print("After_Operations:",X2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Equality Operators:
+====================
+Python supports Equality operators. The main objective of Equality operators is meant for Content comparison and return boolean values after checking the condition. Following are the Equality Operators which are as follows:           =================================================================
+
+->==
+->!=
+
+Ex1:
+===
+import time 
+L1=[1,2,3,4,5,6,7]
+L2=[1,2,3,4,5,6,7]
+print()
+print("====Using_Equality_Operators====")
+print()
+print("====List_Values====")
+print(L1," ",L2)
+print()
+res1=L1==L2 
+res2=L1!=L2 
+print(res1," ",type(res1))
+print()
+print(res2," ",type(res2))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+str1=input("Enter the string_object_one:")
+str2=input("Enter the string_object_two:")
+print()
+print("====Using_Equality_Operators====")
+print(str1," ",str2)
+print()
+res1=str1==str2 
+res2=str1!=str2 
+print(res1," ",type(res1))
+print()
+print(res2," ",type(res2))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Comparison operators:
+=====================
+Python supports Comparison operators. The main objective of Comparison is compare and perform the operations. Comparison operators return boolean values after checking the condition. Following are the Comparison operators in Python:
+
+>
+>=
+<
+<=
+
+
+Ex1:
+===
+import time 
+X1=eval(input("X1_value:"))
+X2=eval(input("X2_value:"))
+print("====Using_CO====")
+res1=X1>X2 
+res2=X1>=X2 
+res3=X1<X2 
+res4=X1<=X2 
+print(X1," ",X2)
+print()
+print(res1," ",type(res1))
+print()
+print(res2," ",type(res2))
+print()
+print(res3," ",type(res3))
+print()
+print(res4," ",type(res4))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+ 
+
+
+
+

@@ -1,0 +1,428 @@
+->Slice Operator:
+================
+Python supports Slice operator. The main objective of slice operator is to make the pieces of the string as per the application. Slice operator is applicable for Positive index and Negative index as well. Following are the syntax for Slice operator
+
+str1[begin:end(end-1):step] ---->Syntax for Slice operator
+
+
+Slice operator with Positive index:
+===================================
+
+Form_1:
+======
+str1[begin:]
+
+Here end(end-1) and step is optional. The output of the string would be from 
+given position to end of the string
+
+str1[2:]
+
+Ex1:
+==
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_1===")
+print(str1[2:])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_1===")
+print(str1[0:])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_1===")
+print(str1[5:])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_1===")
+print(str1[10:])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_1===")
+print(str1[11:])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Form_2:
+=====
+str1[:end(end-1)]
+
+Here begin and step value is optional. The output of the string would be from 
+indexing position 0 to end-1 th position
+
+str1[:4] --->4-1=3
+
+
+Ex1:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_2===")
+print(str1[:4])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_2===")
+print(str1[:11])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_2===")
+print(str1[:1])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_2===")
+print(str1[:8])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_2===")
+print(str1[:15])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Form_3:
+=====
+str1[begin:end(end-1)]
+
+Here step is optional. The output of the string would be from given position to till end-1th position.
+
+str1[2:7]
+
+Ex1:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_3===")
+print(str1[2:7])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_3===")
+print(str1[0:11])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_3===")
+print(str1[5:11])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_3===")
+print(str1[0:4])
+print()
+time.sleep(2)
+print("End of an application")
+
+Form_4:
+=====
+str1[begin:end(end-1):step]
+
+Output will be display based on step value.
+
+str1[0:11:1]
+
+Ex1:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_4===")
+print(str1[0:11:1])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_4===")
+print(str1[0:11:2])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_4===")
+print(str1[0:11:5])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_4===")
+print(str1[0:11:3])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex5:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_4===")
+print(str1[5:11:4])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Form_5:
+======
+str1[0:]
+str1[:]
+str1[::] --------->Core Python
+
+Ex1:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Form_5===")
+print(str1[0:])
+print(str1[:])
+print(str1[::])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator using Positive_Direction===")
+print()
+print("===Interview_Question====")
+print(str1[1:7:0])
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Core Python
+
+<class 'str'>
+
+===Slice_Operator using Positive_Direction===
+
+===Interview_Question====
+Traceback (most recent call last):
+  File "test1.py", line 10, in <module>
+    print(str1[1:7:0])
+ValueError: slice step cannot be zero
+
+C:\Users\Admin\Desktop>
+
+
+Ex3:
+===
+import time 
+str1="Core Python"
+print("Reverse of a string is:",str1[::-1])  # using extended slicing
+print()
+time.sleep(2)
+print("End of an application")
+
+

@@ -1,0 +1,208 @@
+->Nested if statement:
+=====================
+Python supports Nested if statement. It is also known as Inner if statement. Nested if
+statement or Inner if statement can be represent as defining or declaring a if statement 
+inside another if statement then it is said Nested if statement.
+
+
+Note:
+====
+        While working with Nested if statement or Inner if statement if outer if statement
+condition is true then it will enter in if statement and execute it.
+
+
+if(condition):  ---->Outer_If_Condition
+      -----
+      if(condition): ----->Inner_If_Condition
+                -----
+
+
+Ex1:
+===
+import time 
+First_Name=input("Enter the First_Name:")
+Last_Name=input("Enter the Last_Name:")
+if(First_Name=="Jessica_1"):
+    print("My_First_Name is:",First_Name)
+    if(Last_Name=="Adam_1"):
+        print("Last_Name is:",Last_Name)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+First_Name=input("Enter the First_Name:")
+Last_Name=input("Enter the Last_Name:")
+DOB=input("Enter the Date of Birth:")
+if(First_Name=="Jessica_1"):
+    print("My_First_Name is:",First_Name)
+    if(Last_Name=="Adam_1"):
+        print("Last_Name is:",Last_Name)
+        if(DOB=="1/1/2001"):
+            print("Date birth is:",DOB)
+            print()
+            print("Visa is approved for USA country ...")
+print()
+time.sleep(2)
+print("End of an application")
+
+if-else statement:
+=================
+if-else is a decision making statement. If 'if' condition satisfied then if block will be
+executed otherwise else block will be executed.
+
+if(condition):
+      -----
+else:
+      ----
+
+Ex1:
+===
+import time 
+P1=input("Enter the Password:")
+P2=input("Enter the Confirm_Password:")
+if(P1=="ABC_12345" and P2=="ABC_12345"):
+    print(P1," ",P2,":Valid Password")
+else:
+    print(P1," ",P2,":In_valid_Password")
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+P1=input("Enter the Password:")
+P2=input("Enter the Confirm_Password:")
+if(P1==P2):
+    print(P1," ",P2,":Valid Password")
+else:
+    print(P1," ",P2,":In_valid_Password")
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+Number=eval(input("Enter the Number:"))
+if(Number>=0):
+    print(Number,": It is a Positive_Number")
+else:
+    print(Number,": It is a Negative_Number")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+Number=eval(input("Enter the Number:"))
+if(Number%2==0):
+    print(Number,": It is even_number")
+else:
+    print(Number,": It is odd_number")
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex5:
+===
+import time 
+str1=input("Enter the string_object:")
+if(str1==str1[::-1]):
+    print(str1," ",str1[::-1],":It is palindrom_object")
+else:
+    print(str1," ",str1[::-1],": It is not a palindrom_object")
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex6:
+===
+import time 
+str1=input("Enter the String_Object:")
+str2=input("Enter the String_Object:")
+if(str1==str2):
+    print(str1,str2,": String_Objects are equals")
+else:
+    print(str1,str2,": String_Objects are not equals")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+if-elif-else:
+============
+ if-elif-else is a decision making statement in Python. The main objective of if-elif-else statement is to check more then one condition. Following is the syntax for if-elif-else statement.                                            ===========================================================
+
+if(condition):
+      -----
+elif(condition):
+        ----
+elif(condition):
+          ----
+else:
+      -----
+
+Ex1:
+===
+import time 
+technology=input("Enter the Technology/Language:")
+if(technology=="Python"):
+    print(technology,":Father of AI/Generative AI/Agentic_AI")
+elif(technology=="JavaScript"):
+    print(technology,": Meant for Dynamic web applications")
+elif(technology=="SQL"):
+    print(technology,": Meant for Database_Operations")
+elif(technology=="Django"):
+    print(technology,": Meant for Complete web application development")
+elif(technology=="AI"):
+    print(technology,": Update as per the Industry ...")
+elif(technology=="Angular"):
+    print(technology,": Meant for ERP application")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+Number=eval(input("Enter the number from 0to9:"))
+if(Number==0):
+    print(Number,": It is zero")
+elif(Number==1):
+    print(Number,": It is one")
+elif(Number==2):
+    print(Number,": It is two")
+elif(Number==3):
+    print(Number,": It is Three")
+else:
+    print(Number,": Only allow options are from 0-9")
+print()
+time.sleep(2)
+print('End of an application')
+
+Ex3:
+===
+import time 
+a=eval(input("Enter the value of a:"))
+b=eval(input("Enter the value of b:"))
+c=eval(input("Enter the value of c:"))
+if(a>b and a>c):
+    print(a," Max_number")
+elif(b>c):
+    print(b,":Max_Number")
+else:
+    print(c,": Max_Number")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+

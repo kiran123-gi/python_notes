@@ -1,0 +1,448 @@
+While working with List data type we do have following predefine function which are as follows:(17 in that 11 methods and 6 built-in functions)
+
+->append()                (Methods are append, extend, clear, copy, remove, pop, insert, index, count, sort, reverse)
+->remove()                (Buit-in Functions are min, max, len, sum, sorted, reversed)
+->clear()
+->copy()
+->extend()
+->insert()
+->pop()
+->index()
+->len()
+->sort()
+->sorted()
+
+
+->clear():
+=========
+        It is a predefine function in Python. The main objective of clear() function is to clear the complete list data as per the application reqn.
+                                                                    ====================================================
+
+Ex1:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007]
+print("Before_Operations:",L1)
+print()
+L2=L1.clear()  # output is none because assign a variable to it
+print("After_Operations:",L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007]
+print("Before_Operations:",L1)
+print()
+L1.clear()  # output is []
+print("After_Operations:",L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->copy():
+=======
+          It is a predefine function in Python. The main objective of copy() function is to copy the complete List from one list to another list.
+                                                                       =========================================================================
+Ex1:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007]
+print("Before_Operations:",L1)
+print()
+L2=L1.copy()
+print("After_Operations:",L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->extend():
+==========
+           It is a predefine function in Python. The main objective of extend() is to add more than one list objects or from one to another.
+                                                                       ====================================================================
+Ex1:
+==
+import time 
+L1=['A','B','C','D']
+L2=[1,2,3,4]
+print()
+print(L1," ",L2)
+print()
+L1.extend(L2)
+print("After_Operations:",L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+==
+import time 
+L1=['A','B','C','D']
+L2=[1,2,3,4]
+print()
+print(L1," ",L2)
+print()
+L2.extend(L1)
+print("After_Operations:",L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+L1=['A','B','C','D']
+L2=[1,2,3,4]
+print()
+print(L1," ",L2)
+print()
+res1=L1+L2 
+print("After_Operations:",res1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+
+->insert():
+==========
+             It is a predefine function in Python while working with insert() function. The main objective of insert() function is to insert the data using Positive and Negative indexing positions.                                                                     ========================================
+
+Ex1:
+==
+import time 
+L1=['A','B','C','D','E']
+print("====Before_Operations====")
+print(L1)
+print()
+print("====After_Operations====")
+L1.insert(1,17000)
+print(L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+L1=[] 
+print(L1)
+print()
+print("====Inserting_Data_Positive_Direction====")
+L1.insert(0,"A")
+L1.insert(1,"B")
+L1.insert(2,"C")
+L1.insert(3,"D")
+print(L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+L1=[] 
+print(L1)
+print()
+print("====Inserting_Data Using Negative_Direction===")
+L1.insert(-1,'a')
+L1.insert(-2,'b')
+L1.insert(-3,'c')
+L1.insert(-4,'d')
+print(L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+L1=['A','B','C','D','E']
+print("Before_Operations:",L1)
+print()
+L1.insert(-2,19000)  # len(L1)-2 = 5-2 = 3
+print("After_Operations:",L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Before_Operations: ['A', 'B', 'C', 'D', 'E']
+
+After_Operations: ['A', 'B', 'C', 19000, 'D', 'E']
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+
+->pop():
+======
+         It is a predefine function in Python. The main objective of pop() function as follows:
+
+                ->If we use pop() without parameters it will remove/delete last object
+                    of list
+                ->If we use pop() function with parameter Either Positive indexing 
+                   position and Negative indexing to remove particular List objects.
+
+
+Ex1:
+===
+import time 
+L1=['A','B','C','D','E']
+print("Before_Operations:",L1)
+L2=L1.pop() # deleted value in L2
+print()
+print("Deleted/Remove items are:",L2)
+print()
+print("After_Operations:",L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+L1=['A','B','C','D','E']
+print("Before_Operations:",L1)
+L2=L1.pop(2)  # particular value is deleted at index 2
+print()
+print("Deleted/Remove items are:",L2)
+print()
+print("After_Operations:",L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+L1=['A','B','C','D','E']
+print("Before_Operations:",L1)
+L2=L1.pop(-5)
+print()
+print("Deleted/Remove items are:",L2)
+print()
+print("After_Operations:",L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+index():
+=======
+        It is a predefine function in Python. The main objective of index() function is to know the indexing position of list object.
+                                                                    ================================================================
+
+Ex1:
+===
+import time 
+L1=['A','B','C','D','E']
+print("===Before_Operations===")
+print(L1)
+print()
+print("====After_Operations====")
+L2=L1.index('D')
+print("Indexing_Position of D is:",L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->len():
+=======
+            It is used to know the length of the List
+
+Ex1:
+===
+import time 
+L1=['A','B','C','D','E']
+print("Our_List is:",L1)
+print()
+L2=len(L1)
+print("Length of L1 is:",L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->sort():
+========
+              It is used to sort  the List data from ascending to descending order
+
+Note:
+====
+        sort() function is only applicable for List data type
+
+
+Ex1:
+===
+import time 
+L1=[7,0,1,2,3]
+print("====Before_Operations====")
+print(L1)
+print()
+print("====After_Operations====")
+L2=L1.sort()  # here output is none because variable is assigned to it
+print(L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+L1=[7,0,1,2,3]
+print("====Before_Operations====")
+print(L1)
+print()
+print("====After_Operations====")
+L1.sort()   # this is correct
+print(L1)
+print()
+L1.sort(reverse=True)  # for descending order
+print(L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Problem_1:
+=======
+import time 
+L1=(7,0,1,2,3)
+print("====Before_Operations====")
+print(L1)
+print()
+print(type(L1))
+print("====After_Operations====")
+L1.sort()
+print(L1)
+print()
+L1.sort(reverse=True)  # tuple object does not have sort
+print(L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+====Before_Operations====
+(7, 0, 1, 2, 3)
+
+<class 'tuple'>
+====After_Operations====
+Traceback (most recent call last):
+  File "test1.py", line 8, in <module>
+    L1.sort()
+AttributeError: 'tuple' object has no attribute 'sort'
+
+C:\Users\Admin\Desktop>
+
+
+Ex1:
+==
+import time 
+L1=(7,0,1,2,3)
+print(L1," ",type(L1))
+print()
+L2=list(L1)
+print(L2," ",type(L2))
+print()
+L2.sort()
+print(L2)
+print()
+L2.sort(reverse=True)
+print(L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->sorted():
+==========
+                 It is a predefine function in Python. The main objective of sorted() is to sort any data/information as per the application reqn.
+                                                                             ========================================
+
+Ex1:
+===
+import time 
+L1=[7,0,1,2,3] 
+print(L1," ",type(L1))
+print()
+L2=sorted(L1)
+print(L2)
+print()
+L2=sorted(L1,reverse=True)
+print(L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+L1=(7,0,1,2,3)
+print(L1," ",type(L1))
+print()
+L2=sorted(L1)
+print(L2)
+print()
+L2=sorted(L1,reverse=True)
+print(L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+L1={7,0,1,2,3}
+print(L1," ",type(L1))
+print()
+L2=sorted(L1)
+print(L2)
+print()
+L2=sorted(L1,reverse=True)
+print(L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Note:
+=====
+sorted() function is applicable for list,tuple,set and dict datatype.
+sort() function is applicable only for list datatype.
+
+
+
+
+
+
+
+
+
+
+
+
+

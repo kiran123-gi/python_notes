@@ -1,0 +1,547 @@
+writelines():
+============
+                 It is a predefine function in Python. The main objective of writelines() function is to store the objects with their properties.
+                                                                             ===================================================================
+Ex1:
+===
+import time 
+f1=open("F1.txt","w")
+L1=["1001\n","Mobile_1\n","23000\n","Samsung\n"] # the data will appear in file one by one by using "\n"
+f1.writelines(L1)
+print()
+print("A file is created successfully")
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+==
+import time 
+f1=open("F1.txt","w")
+L1=["1001\n","Mobile_1\n","23000\n","Samsung\n"]
+L2=["1002\n","Mobile_2\n","24000\n","Samsung\n"]
+L3=["1003\n","Mobile_3\n","25000\n","Samsung\n"]
+L4=["1004\n","Mobile_4\n","26000\n","Samsung\n"]
+L5=["1005\n","Mobile_5\n","27000\n","Samsung\n"]
+f1.writelines(L1,L2,L3,L4,L5)
+print()
+print("A file is created successfully")
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+TypeError: writelines() takes exactly one argument (5 given)
+
+
+Ex3:
+===
+import time 
+f1=open("F1.txt","w")
+L1=["1001\n","Mobile_1\n","23000\n","Samsung\n"] # always store the data in string quotes by using writelines() function
+L2=["1002\n","Mobile_2\n","24000\n","Samsung\n"]
+L3=["1003\n","Mobile_3\n","25000\n","Samsung\n"]
+L4=["1004\n","Mobile_4\n","26000\n","Samsung\n"]
+L5=["1005\n","Mobile_5\n","27000\n","Samsung\n"]
+f1.writelines(L1)
+f1.writelines(L2)
+f1.writelines(L3)
+f1.writelines(L4)
+f1.writelines(L5)
+print()
+print("A file is created successfully")
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+While working with File handling if you want to read the file data we do have following predefine functions:
+===========================================================================================================
+->read():It is used to read the complete content from the file
+                    ============================
+
+->read(n):It is used to read number of characters from the file
+                     ============================
+
+->readline():It is used to read only one line from the file
+                   ==========================
+
+->readlines():It is used to read one record and perform some operation and goes next data. Internally readlines() return the data inside the list.
+                            ==========================================                                ===========================================                                                                                                 
+ 
+Ex1:
+===
+import time 
+f1=open("F1.txt","r")
+obj1=f1.read()
+print("--------------------")
+print("File_Name is:",f1.name)
+print("----------------------")
+print(obj1)
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+-----------------------
+File_Name is: F1.txt
+-----------------------
+1001
+Mobile_1
+23000
+Samsung
+1002
+Mobile_2
+24000
+Samsung
+1003
+Mobile_3
+25000
+Samsung
+1004
+Mobile_4
+26000
+Samsung
+1005
+Mobile_5
+27000
+Samsung
+
+
+End of an application
+
+Ex2:
+===
+import time 
+f1=open("F1.txt","r")
+obj1=f1.read(17) # get 17 characters from the file
+print("--------------------")
+print("File_Name is:",f1.name)
+print("----------------------")
+print(obj1)
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+-----------------------
+File_Name is: F1.txt
+-----------------------
+1001
+Mobile_1
+230
+
+
+End of an application
+
+Ex3:
+===
+import time 
+f1=open("F1.txt","r")
+obj1=f1.readline()  # to read a single line data from the file
+print("--------------------")
+print("File_Name is:",f1.name)
+print("----------------------")
+print(obj1)
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+-----------------------
+File_Name is: F1.txt
+-----------------------
+1001
+
+
+
+End of an application
+
+Ex4:
+===
+import time 
+f1=open("F1.txt","r")
+obj1=f1.readlines() 
+# to read the data in a record and perform the operation internally it stores the data in list(by using read and readlines we get the complete data from the file)
+print("--------------------")
+print("File_Name is:",f1.name)
+print("----------------------")
+print(obj1)
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+-----------------------
+File_Name is: F1.txt
+-----------------------
+['1001\n', 'Mobile_1\n', '23000\n', 'Samsung\n', '1002\n', 'Mobile_2\n', '24000\n', 'Samsung\n', '1003\n', 'Mobile_3\n', '25000\n', 'Samsung\n', '1004\n', 'Mobile_4\n', '26000\n', 'Samsung\n', '1005\n', 'Mobile_5\n', '27000\n', 'Samsung\n']
+
+
+End of an application
+
+Ex5:
+===
+import time 
+f1=open("F1.txt","r")
+obj1=f1.readlines() #  to get the record and using for loop
+print("--------------------")
+print("File_Name is:",f1.name)
+print("----------------------")
+for x1 in obj1: # to read the data from the file without using predefine functions(by using for loop)
+    print(x1,end="")
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+-----------------------
+File_Name is: F1.txt
+-----------------------
+1001
+Mobile_1
+23000
+Samsung
+1002
+Mobile_2
+24000
+Samsung
+1003
+Mobile_3
+25000
+Samsung
+1004
+Mobile_4
+26000
+Samsung
+1005
+Mobile_5
+27000
+Samsung
+
+
+End of an application
+
+
+Ex6:
+===
+import time 
+f1=open("F1.txt","r")
+for x1 in f1:
+    print(x1,end="")
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+1001
+Mobile_1
+23000
+Samsung
+1002
+Mobile_2
+24000
+Samsung
+1003
+Mobile_3
+25000
+Samsung
+1004
+Mobile_4
+26000
+Samsung
+1005
+Mobile_5
+27000
+Samsung
+
+
+End of an application
+
+
+->tell()  # these functions are used in read mode(to display the file pointer)
+->seek()
+
+
+->tell():
+=========
+          It is a predefine function in Python. The main objective of tell() function is to display the current_file_pointer of file. By default file_pointer is 0.                                                          =========================================================            =================
+
+Ex1:
+===
+import time 
+f1=open("F1.txt","r")
+obj1=f1.tell()
+print("Current_File_Pointer is:",obj1)  # By default file_pointer is 0.
+print()
+obj2=f1.read(19) # some 19 characters read 
+print(obj2)
+obj3=f1.tell()
+print()
+print("Current_File_Pointer is:",obj3) # current_file pointer is 21 (because "\n" will occur in 1st and 2nd time)
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Current_File_Pointer is: 0
+
+1001
+Mobile_1
+23000
+
+Current_File_Pointer is: 21
+
+End of an application
+
+
+->seek():
+========
+          It is a predefine function in Python. The main objective of seek() function is to change the position of the file pointer as per the application reqn.                                                                 =============================================================
+
+
+Ex1:
+===
+import time 
+f1=open("F1.txt","r")
+obj1=f1.tell()
+print("Current_File_Pointer is:",obj1)
+print()
+obj2=f1.read(19)
+print(obj2)
+obj3=f1.tell()
+print()
+print("Current_File_Pointer is:",obj3)
+print()
+obj4=f1.seek(0) # here again changing the file_pointer is 0
+print("Current_File_Pointer is:",obj4)
+print()
+obj5=f1.read(19)
+print(obj5)
+print()
+obj6=f1.tell()
+print("Current_File_Pointer isz:",obj6)
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Current_File_Pointer is: 0
+
+1001
+Mobile_1
+23000
+
+Current_File_Pointer is: 21
+
+Current_File_Pointer is: 0
+
+1001
+Mobile_1
+23000
+
+Current_File_Pointer is: 21
+
+
+End of an application
+
+
+Creating the file with with_statement:
+======================================
+The main objective of creating a file using with_statement is to close the file automatically. Following is the syntax for with statement.
+                                      =======================================================
+with open("File_Name","mode") as f:
+              -------
+
+
+Ex1:
+===
+import time 
+with open("F1.txt","r") as f:
+    print("---File_Information---")
+    print("File_Name is:",f.name)
+    print("File_Mode is:",f.mode)
+    print("File_Closed:",f.closed)
+    print("File is readable:",f.readable())
+    print("File is writable:",f.writable())
+print()
+print("File_Closed:",f.closed)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---File_Information---
+File_Name is: F1.txt
+File_Mode is: r
+File_Closed: False
+File is readable: True
+File is writable: False
+
+File_Closed: True
+
+End of an application
+
+Ex2:
+===
+import time 
+with open("F2.txt","w") as f:
+    L1=['1001\n','Jessica_1\n',"23000\n","Cognizant\n"] # writelines() is used to create a file with objects and its properties.
+    f.writelines(L1)
+    print("New_file is created successfully")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+New_file is created successfully
+
+End of an application
+In that file data will store like this
+1001
+Jessica_1
+23000
+Cognizant
+
+
+Ex3:
+===
+import time 
+with open("F2.txt","r") as f:
+    obj1=f.readlines() # will read the data in list
+    print(obj1)
+    print()
+    for x1 in obj1:
+        print(x1,end="")
+  
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+['1001\n', 'Jessica_1\n', '23000\n', 'Cognizant\n']
+
+1001
+Jessica_1
+23000
+Cognizant
+
+End of an application
+
+->Pickling(Packing)/Unpickling(Unpacking):
+=========================================
+
+Pickling(Packing):(to write the data into the file)
+================= 
+Python supports Pickling. It is also known packing. It is the process or methodology to store the objects and it's properties into a file in Binary format.
+                                                              ============================================================================================
+To implement pickling/Packing in Python we do have a module named as pickle inside pickle module we do have a function named as dump(object,File_Name).
+             =========================================================================================================================================
+
+Ex1:
+===
+import time 
+import pickle 
+class Train_Information:
+    def __init__(self,tno,tname,arr_time,dept_time,date,source,destination):
+        self.tno=tno 
+        self.tname=tname 
+        self.arr_time=arr_time 
+        self.dept_time=dept_time 
+        self.date=date 
+        self.source=source 
+        self.destination=destination 
+    def m1(self):
+        print("===Train_Information===")
+        print("T_no is:",self.tno)
+        print("T_name is:",self.tname)
+        print("Arr_time is:",self.arr_time)
+        print("Dept_Time is:",self.dept_time) 
+        print("Date is:",self.date)
+        print("Source is:",self.source)
+        print("Destination is:",self.destination)
+with open("F3.txt","wb") as f:
+    t1=Train_Information(1235,"RE","11:00 AM ","12:30 PM","21/10/2025","Hyd","Delhi")
+    pickle.dump(t1,f)
+    print("Pickling_Process is done successfully")
+print()
+time.sleep(2)
+print("End of an application")
+
+Unpickling(Unpacking):(for reading the data from the file)
+=====================
+        Python supports unpickling. It is also known as unpacking. It is the process or methodology read the binary data from the file to console or 
+                                                                             =======================================================================
+application console in actual format. In Python we do have a module named as pickle module inside the pickle module we do have a function named as load(f).
+====================================                         =============================================================================================
+
+Ex1:
+===
+import time 
+import pickle 
+class Train_Information:
+    def __init__(self,tno,tname,arr_time,dept_time,date,source,destination):
+        self.tno=tno 
+        self.tname=tname 
+        self.arr_time=arr_time 
+        self.dept_time=dept_time 
+        self.date=date 
+        self.source=source 
+        self.destination=destination 
+    def m1(self):
+        print("===Train_Information===")
+        print("T_no is:",self.tno)
+        print("T_name is:",self.tname)
+        print("Arr_time is:",self.arr_time)
+        print("Dept_Time is:",self.dept_time) 
+        print("Date is:",self.date)
+        print("Source is:",self.source)
+        print("Destination is:",self.destination)
+with open("F3.txt","rb") as f:
+    obj1=pickle.load(f)
+    obj1.m1()
+    print()
+    print("Unpickling is done successfully")
+    print()
+time.sleep(2)
+print("End of an application")
+
+
+
+
+
+

@@ -1,0 +1,209 @@
+Inner classes/Nested classes:
+=============================
+
+Python supports Inner classes/Nested classes. Nested classes or Inner classes can be represent as defining or declaring a class inside another class then it is said to be Inner classes/Nested classes.                                                       ==================================================
+
+Without existing one type of object there is no chance of existing another of object then we can go Inner classes/Nested classes.
+
+class Car_class:
+            ----
+            Class Engine_Class:
+                      ----
+
+
+class University _Class:
+              -----
+              class College_Class:
+                            -----
+
+Ex1:
+===
+import time 
+class Car_class:  # outer class(class immediately executes without creating object inside the class also executes)
+    print("This is Car_Class Implementation")
+    class Engine_Class: # inner class
+        print("This is Engine_Class Implementation")
+        def m1(self):  # instance method for instance class
+            print("This is First_Service")
+c1=Car_class() 
+e1=c1.Engine_Class()  #(for accessing the inner class method we create an object for inner class using outer class object reference variable)
+e1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+This is Car_Class Implementation
+This is Engine_Class Implementation
+This is First_Service
+
+End of an application
+
+Note:
+=====
+-> Class body runs immediately when the class is defined, not when an object is created. So when Python first reads class Car_class:, it executes everything       indented inside the class body.
+
+-> That includes:
+
+   print("This is Car_Class Implementation")
+
+
+-> Then it defines Engine_Class inside it. While defining Engine_Class, its body also executes:
+
+   print("This is Engine_Class Implementation") 
+
+Alternate Example:
+=================
+import time
+class Car_class: # (if we create inside class constructor method then creating object only execute this statement)
+    def __init__(self):
+        print("This is Car_Class Implementation")
+    class Engine_Class:  # (and also create inner class object to access the inner class constructor method execute only)
+        def __init__(self):
+            print("This is Engine_Class Implementation")
+        def m1(self):
+            print("This is First_Service")
+a1 = Car_class()
+e1 = a1.Engine_Class() # creating an object for inner class
+e1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+This is Car_Class Implementation
+This is Engine_Class Implementation
+This is First_Service
+
+End of an application
+
+Ex2:
+===
+import time 
+class Car_class:
+    print("This is Car_Class Implementation")
+    class Engine_Class:
+        print("This is Engine_Class Implementation")
+        def m1(self):
+            print("This is First_Service")
+c1=Car_class().Engine_Class().m1()  #(another way of accessing the inner class method)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+This is Car_Class Implementation
+This is Engine_Class Implementation
+This is First_Service
+
+End of an application
+
+Name of  the Language is:Python
+Date of release is:16/7/1989
+
+
+Ex3:
+===
+import time 
+class Language_Details:
+    def __init__(self):
+        self.name="Python"
+        self.dor=self.DOR()  # calling the inner class
+    def m1(self):              # (writing the logic in outer class instance methods)
+        print("Name of the Language is:",self.name)
+        self.dor.m2()  # calling the inner class instance method
+    class DOR:
+        def __init__(self):
+            self.day=16
+            self.month=7 
+            self.year=1989 
+        def m2(self):
+            print("Date of release is:{}/{}/{}".format(self.day,self.month,self.year))
+l1=Language_Details()
+l1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Name of the Language is: Python
+Date of release is: 16/7/1989
+
+End of an application
+
+
+Product_Name is:Mobile
+M_date is:17/9/2026
+
+
+Ex4:
+===
+import time 
+class Product_Class:
+    def __init__(self):
+        self.Pname="Mobile_1"
+        self.obj1=self.M_Date()
+    def m1(self):
+        print("Product_Name is:",self.Pname)
+        self.obj1.m2()
+    class M_Date:
+        def __init__(self):
+            self.dd=17 
+            self.mm=9 
+            self.yyyy=2026 
+        def m2(self):
+            print("M_date is:{}/{}/{}".format(self.dd,self.mm,self.yyyy))
+p1=Product_Class()
+p1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Product_Name is: Mobile_1
+M_date is: 17/9/2026
+
+End of an application
+
+
+Ex5:
+===
+import time 
+class Robot_Class:
+    def __init__(self):
+        self.name="Chitti_3 with AI"
+        self.head=self.HEAD()  # calling class head and store in self.head
+    def m1(self):  # accessing the inner class methods in outer class instance method
+        print("Name of the robot is:",self.name)
+        self.head.talk()   # (accessing the another class methods in outer class instance method)
+        self.head.microchip.think() # (microchip is in head class so we write this way)
+    class HEAD:
+        def __init__(self):
+            self.microchip=self.M_C() # calling class M_C and store in self.microchip
+        def talk(self):
+            print("Chitti is talking ....")
+        class M_C:
+            def think(self):  # (in microchip we have think method)
+                print("Chitti is thinking ...")
+r1=Robot_Class()
+r1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+=====
+Name of the robot is: Chitti_3 with AI
+Chitti is talking ....
+Chitti is thinking ....
+
+End of an application
+
+Note:
+=====
+In Robot we have head and in head we have talk() method and in head we have microchip and with microchip we have think() method.

@@ -1,0 +1,107 @@
+->reverse of a string:
+=====================
+form_1:
+=====
+import time 
+str2=""
+for x1 in "ABCD":
+    str2=x1+str2 
+print("Reverse of a string is:",str2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_2:
+=====
+import time 
+str1=input("Enter the string_Object:")
+str2=""
+for x1 in str1:
+    str2=x1+str2 
+print("Forward_Direction is:",str1)
+print()
+print("Backward_Direction is:",str2)
+print()
+time.sleep(2)
+print("End of an application")
+
+form_3:
+=====
+import time 
+str1=input("Enter the string_Object:")
+str3=""
+for x1 in range(len(str1)):
+    str3=str1[x1]+str3 
+print("Forward_Direction:",str1)
+print()
+print("Backward_Direction is:",str3)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex1:
+===
+import time 
+str1=input("Enter the string_Object:")
+str3=""
+for x1 in range(len(str1)):
+    str3=str1[x1]+str3 
+if(str1==str3):
+    print(str1," ",str3,": It is a palidrom_object")
+else:
+    print(str1," ",str3,": It is not a palindrom_object")
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+n=eval(input("Enter the number of rows:"))
+for x1 in range(n):
+    Pid=int(input("Enter the Pid:"))
+    Pname=input("Enter the Pname:")
+    Price=float(input("Enter the Price:"))
+    Company=input("Enter the Company:")
+print()
+print("====Product_Details====")
+print(Pid," ",Pname," ",Price," ",Company)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+n=eval(input("Enter the number of row:"))
+for x1 in range(n):
+    print("* "*n)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+n=eval(input("Enter the number of row:"))
+for x1 in range(n):
+    print("A "*n)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+
+
+
+
+
+
+
+
+
+

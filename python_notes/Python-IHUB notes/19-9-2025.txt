@@ -1,0 +1,396 @@
+->Working on gc module:
+=======================
+Python supports gc module. gc stands for garbage collector. It is a predefine module in Python. The main objective of gc module is to destroy the use_less objects.                                 ================           ================                                  ====================================                                                                                                                                                                       
+=======
+
+Q1)What is use_ful object?
+==========================
+An object which is pointing to the class and it's properties then it is said to be use_ful object.
+                   ==========================================
+class A_class:
+        -----
+a1=A_class()  ----->Use_ful object
+
+
+Q2)What is use_less object?
+==========================
+An object which is not pointing to the class and it's properties then it is said to be use_less object.
+                   =============================================
+class A_class:
+       -----
+a1=A_class() --->Use_ful Object
+
+a1=None  ---->Use_less object
+del a1  -----> Use_less object
+
+
+Destructor_method:
+=================
+It is a method in Python. We can define or declare destructor method in Python which are as follows:
+        ================
+                                               def __del__(self):
+                                                        ----
+
+The main objective of Destructor method is meant for cleaning_activity purpose or resource deallocation.
+                      =================              ==================================================
+Note:
+=====
+A_class -----> Object  (a1,a2,a3,a4,a5,a6,a7)----> object reference variable
+del a1 (a1 object is remove but other references are there)
+............
+del a7 (In this case there is no other references after a7 then PVM(Python Virtual Machine) immediately calls the GC(Garbage Collector) and cleaning or destroying the memory for use_less object)
+
+Ex1:
+===
+import time 
+class A_class:
+    def __init__(self):
+        print("Constructor_Method ....")
+a1=A_class()   # (use_ful object)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Constructor_Method ....
+
+End of an application
+
+Ex2:
+===
+import time 
+class A_class:
+    def __init__(self):
+        print("Constructor_Method ....")
+    def __del__(self):  # (destructor_method)
+        print("Destructor_Method:For cleaning_memory block")
+a1=A_class() 
+print()
+a1=None  # (Use_less object) PVM will immediately call the destructor method(def __del__(self))
+print()
+time.sleep(5)
+print("End of an application")
+
+O/P:
+====
+Constructor_Method ....
+
+Destructor_Method: For cleaning_memory block
+
+End of an application
+
+Ex3:
+===
+import time 
+class A_class:
+    def __init__(self):
+        print("Constructor_Method ....")
+    def __del__(self):
+        print("Destrcutor_Method:For cleaning_memory block")
+a1=A_class()
+print()
+del a1  # (use_less object)
+print()
+time.sleep(5)
+print("End of an application")
+
+O/P:
+====
+Constructor_Method ....
+
+Destructor_Method: For cleaning_memory block
+
+End of an application
+
+Interview_Question:
+===================
+Q1)What is the difference between None and del while working GC module in Python?
+   
+Action			What it does			Keeps name?		Affects GC?				Example effect
+======                  ============                    ===========             ===========                             ==============
+x = None	Rebinds(Reassign) name to None		✅ Yes		✅ Yes (if no other refs)	  Name still exists but now points to None
+del x		Deletes name from namespace entirely	❌ No		✅ Yes (if no other refs)	  Name is gone; accessing it raises NameError
+
+
+Note:
+====
+Step	Variable		What it Points To		Object Exists?			   Comments
+====    ========                =================               ==============                     =========
+1	a1 = A_class()		🟩 A_class object		 ✅ Yes				Constructor runs
+2	a1 = None		⚪ None				 ❌ No			Destructor runs — object destroyed
+3	del a1	— (no name)	__(no name)			 ❌ No			  Name removed, nothing left
+Ex1:
+===
+import time 
+class A_class:
+    def __init__(self):
+        print("Constructor_Method ....")
+        print()
+    def __del__(self):
+        print("Destrcutor_Method:For cleaning_memory block")
+        print()
+a1=A_class()
+a2=a1  # (7 references for A_class)
+a3=a2 
+a4=a3 
+a5=a4 
+a6=a5 
+a7=a6 
+del a1 
+time.sleep(2)``	
+print("a1_reference is gone but object is there")
+print()
+del a2
+time.sleep(2)
+print("a2_reference is gone but object is there")
+print()
+del a3
+time.sleep(2)
+print("a3_reference is gone but object is there")
+print()
+del a4
+time.sleep(2)
+print("a4_reference is gone but object is there")
+print()
+del a5
+time.sleep(2)
+print("a5_reference is gone but object is there")
+print()
+del a6
+time.sleep(2)
+print("a6_reference is gone but object is there")
+print()
+del a7 #(all references are gone now PVM call GC module to destroy the use_less object)
+time.sleep(5)
+print("End of an application")
+
+O/P:
+====
+Constructor_Method ....
+
+a1 reference is gone but object is there
+
+a2 reference is gone but object is there
+
+a3 reference is gone but object is there
+
+a4 reference is gone but object is there
+
+a5 reference is gone but object is there
+
+a6 reference is gone but object is there
+
+Destructor_Method: For cleaning_memory block
+
+End of an application
+
+Ex2:
+===
+import time 
+class A_class:
+    def __init__(self):
+        print("Constructor_Method ....")
+        print()
+    def __del__(self):
+        print("Destrcutor_Method:For cleaning_memory block")
+        print()
+a1=A_class()
+a1=None # (object already gone for calling the destructor method for destroying the memory)	
+a2=a1 # (Since a1 is already None, this just copies None across. So a2, a3, … a7 are all pointing to None, not the object. The original object is already    gone before these assignments.)
+a3=a2 
+a4=a3 
+a5=a4 
+a6=a5 
+a7=a6 
+del a1 # deleting the variable a1 and object is not there (sir take same as before example)
+time.sleep(2)
+print("a1_reference is gone but object is there")
+print()
+del a2 
+time.sleep(2)
+print("a2_reference is gone but object is there")
+print()
+del a3
+time.sleep(2)
+print("a3_reference is gone but object is there")
+print()
+del a4
+time.sleep(2)
+print("a4_reference is gone but object is there")
+print()
+del a5
+time.sleep(2)
+print("a5_reference is gone but object is there")
+print()
+del a6
+time.sleep(2)
+print("a6_reference is gone but object is there")
+print()
+del a7 # here also deleting the a7 variable because object is already gone
+time.sleep(5)
+print("End of an application")
+
+O/P:
+====
+Constructor_Method ....
+
+Destructor_Method: For cleaning_memory block
+
+a1 reference is gone but object is there
+
+a2 reference is gone but object is there
+
+a3 reference is gone but object is there
+
+a4 reference is gone but object is there
+
+a5 reference is gone but object is there
+
+a6 reference is gone but object is there
+
+End of an application	
+
+
+Ex3:
+===
+import time 
+class A_class:
+    def __init__(self):
+        print("Constructor_Method ....")
+        print()
+    def __del__(self):
+        print("Destrcutor_Method:For cleaning_memory block")
+        print()
+a1=[A_class(),A_class(),A_class(),A_class(),A_class()]  # list of objects
+# five times the constructor_method executes for every time class created(create 5 instances of A_class())
+print()
+a1=None # a1 = [obj1,obj2,obj3,obj4,obj5] only reference to those 5 objects is a1 gone → so they become eligible for garbage collection.
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Constructor_Method ....  # for every instance constructor method is called
+
+Constructor_Method ....
+
+Constructor_Method ....
+
+Constructor_Method ....
+
+Constructor_Method ....
+
+
+Destrcutor_Method:For cleaning_memory block
+
+Destrcutor_Method:For cleaning_memory block
+
+Destrcutor_Method:For cleaning_memory block
+
+Destrcutor_Method:For cleaning_memory block
+
+Destrcutor_Method:For cleaning_memory block
+
+
+End of an application
+
+Ex4:
+===
+import time 
+class A_class:
+    def __init__(self):
+        print("Constructor_Method ....")
+        print()
+    def __del__(self):
+        print("Destrucutor_Method:For cleaning_memory block")
+        print()
+a1=[A_class(),A_class(),A_class(),A_class(),A_class()]  # (list of instance objects created for class) holds in a1 variable[obj1,obj2,obj3,obj4,obj5]
+print()
+del a1   # first reference is deleted in list of reference objects and so on .....(GC called to destructor method to destroy the object)
+(first remove obj1 then again del a1 will remove the second object in list of objects and so on.......)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Constructor_Method ....
+
+Constructor_Method ....
+
+Constructor_Method ....
+
+Constructor_Method ....
+
+Constructor_Method ....
+
+
+Destructor_Method: For cleaning_memory block
+
+Destructor_Method: For cleaning_memory block
+
+Destructor_Method: For cleaning_memory block
+
+Destructor_Method: For cleaning_memory block
+
+Destructor_Method: For cleaning_memory block
+
+
+End of an application
+
+Ex4:(Same example)
+==================
+
+import time 
+class A_class:
+    def __init__(self):
+        print("Constructor_Method ....")
+        print()
+    def __del__(self):
+        print("Destrucutor_Method:For cleaning_memory block")
+        print()
+a1=[A_class(),A_class(),A_class(),A_class(),A_class()]
+print()
+del a1 # first reference is deleted in list of reference objects and so on .....(GC called to destructor method to destroy the object)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Constructor_Method ....
+
+Constructor_Method ....
+
+Constructor_Method ....
+
+Constructor_Method ....
+
+Constructor_Method ....
+
+
+Destructor_Method: For cleaning_memory block
+
+Destructor_Method: For cleaning_memory block
+
+Destructor_Method: For cleaning_memory block
+
+Destructor_Method: For cleaning_memory block
+
+Destructor_Method: For cleaning_memory block
+
+
+End of an application
+
+Note:
+=====
+-> a1 = A_class()   ->  constructor runs (a1 and object is there)
+
+-> a1 = None        -> destructor method for cleaning the memory block(a1 is there but object is destroyed).
+
+-> del a1           -> a1 name is removed, object is already gone, so nothing left.
+
+Setting a variable to None makes the object go away (if nothing else points to it).
+Deleting the variable removes the name itself.

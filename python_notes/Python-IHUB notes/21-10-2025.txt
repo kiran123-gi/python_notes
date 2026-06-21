@@ -1,0 +1,999 @@
+Web Scraping/Regular expression in Python:
+=========================================
+
+Regular expression:
+==================
+                  Python supports regular expression. It is also known as regex object. Regular expression/regex object can be represent as if we are using 
+                                                            ==========================                                  ===================================
+string as group of characters what we are searching for then we can go with regular expression/regex object. In Python we do have a predefine module named 
+===========================================================================================================            ===================================
+re module.
+=========
+
+In real time application we can use Regular expression/Regex object in following area's:(5):
+===========================================================================================
+->To write the business logic for client and server side for web application development.
+->To develop pattern matching application.
+->To develop interpreter and compilers/translators as well
+->To develop digital circuit based applications
+->To develop communication protocols like http/https/smtp/ftp
+
+
+Inside the re module we do have following functions:(inside the re module):
+==========================================================================
+
+->finditer() // by passing two parameter values finditer("Parameter","Targeted String")
+->start()
+->end()
+->group()
+
+->finditer():
+============
+                 It is a predefine function in Python while working with re module. The main objective of finditer() function is to perform the operations by passing two parameters to the finditer("Pattern","Targeted String").                       ============================================================                    ======================================================================
+
+
+->start():
+=========
+            It is a predefine function in Python while working with re module. The main objective of start() is to return the indexing position of our pattern where our pattern starts.                                                  ===================================================================                                                                    
+================================
+
+->end():
+=======
+          It return the end+1.
+
+->group():
+=========
+          It is return the targeted string.
+
+Ex1:
+===
+import time 
+import re  // regular expression or regex object
+C1=0             
+res1=re.finditer("ABC","ABCRRRREEEEABCFFFFFABC") # first is pattern for searching in the targeted string
+for x2 in res1:
+    C1+=1 # patterns counting
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 3 -- ABC(c ends with (2+1))
+11 -- 14 -- ABC
+19 -- 22 -- ABC
+
+Pattern is present: 3
+
+End of an application
+
+
+While working with regular expression we do have following character classes:(character classes can be represented by square brackets([])):
+==========================================================================================================================================
+[ABC]  ---------> A,B,C 
+[A-Z]   ------> Uppercase AtoZ (any)
+[a-z]    -----> Lowercase atoz (any)
+[0-9]    ----> Number from 0-9 (any)
+[a-zA-Z]  ---->Both uppercase and lowercase (any)
+[a-zA-Z0-9]  ----> Alpha numerical values from AtoZ/atoz/0to9 (any)
+[^a-zA-Z0-9]  ---->Only special characters
+[^ABC] ----------> except A,B,C all are considered (any)
+
+
+Ex1:
+==
+import time 
+import re 
+C1=0
+res1=re.finditer("[ABC]","ABCDERRR_abcd_12345   @gmail.com") # consider only uppercase A,B,C
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+1 -- 2 -- B
+2 -- 3 -- C
+
+Pattern is present: 3
+
+End of an application
+
+
+Ex2:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("[A-Z]","ABCDERRR_abcd_12345   @gmail.com") # consider all uppercase letters from A to Z
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+1 -- 2 -- B
+2 -- 3 -- C
+3 -- 4 -- D
+4 -- 5 -- E
+5 -- 6 -- R
+6 -- 7 -- R
+7 -- 8 -- R
+
+Pattern is present: 8
+
+End of an application
+
+
+Ex3:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("[a-z]","ABCDERRR_abcd_12345   @gmail.com") # consider all lowercase letters from a to z
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+9 -- 10 -- a
+10 -- 11 -- b
+11 -- 12 -- c
+12 -- 13 -- d
+23 -- 24 -- g
+24 -- 25 -- m
+25 -- 26 -- a
+26 -- 27 -- i
+27 -- 28 -- l
+29 -- 30 -- c
+30 -- 31 -- o
+31 -- 32 -- m
+
+Pattern is present: 12
+
+End of an application
+
+
+Ex4:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("[0-9]","ABCDERRR_abcd_12345   @gmail.com") # consider only numbers from 0 to 9(in targeted string)
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+14 -- 15 -- 1
+15 -- 16 -- 2
+16 -- 17 -- 3
+17 -- 18 -- 4
+18 -- 19 -- 5
+
+Pattern is present: 5
+
+End of an application
+
+
+Ex5:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("[a-zA-Z]","ABCDERRR_abcd_12345   @gmail.com") # consider both uppercase and lowercase letters
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+1 -- 2 -- B
+2 -- 3 -- C
+3 -- 4 -- D
+4 -- 5 -- E
+5 -- 6 -- R
+6 -- 7 -- R
+7 -- 8 -- R
+9 -- 10 -- a
+10 -- 11 -- b
+11 -- 12 -- c
+12 -- 13 -- d
+23 -- 24 -- g
+24 -- 25 -- m
+25 -- 26 -- a
+26 -- 27 -- i
+27 -- 28 -- l
+29 -- 30 -- c
+30 -- 31 -- o
+31 -- 32 -- m
+
+Pattern is present: 20
+
+End of an application
+
+Ex6:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("[a-zA-Z0-9]","ABCDERRR_abcd_12345   @gmail.com") # consider all alphanumerical values(upper, lower, digits)
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+1 -- 2 -- B
+2 -- 3 -- C
+3 -- 4 -- D
+4 -- 5 -- E
+5 -- 6 -- R
+6 -- 7 -- R
+7 -- 8 -- R
+9 -- 10 -- a
+10 -- 11 -- b
+11 -- 12 -- c
+12 -- 13 -- d
+14 -- 15 -- 1
+15 -- 16 -- 2
+16 -- 17 -- 3
+17 -- 18 -- 4
+18 -- 19 -- 5
+23 -- 24 -- g
+24 -- 25 -- m
+25 -- 26 -- a
+26 -- 27 -- i
+27 -- 28 -- l
+29 -- 30 -- c
+30 -- 31 -- o
+31 -- 32 -- m
+
+Pattern is present: 25
+
+End of an application
+
+
+
+Ex7:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("[^a-zA-Z0-9]","ABCDERRR_abcd_12345   @gmail.com")  # only special symbols are considered("_" is also considered)
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+8 -- 9 -- _
+13 -- 14 -- _
+19 -- 20 --
+20 -- 21 --
+21 -- 22 --
+22 -- 23 -- @
+28 -- 29 -- .
+
+Pattern is present: 7
+
+End of an application
+
+
+While working with regex object we do have following predefine classes:
+======================================================================
+
+\S  ---->  Except spaces
+\s  ----> Only spaces
+\d   ---->Only number from 0-9 
+\D  ----> Except digits 
+\w  ---->Alpha numerical value with _.
+\W   ----> Only special characters.(space, tab, newline)
+
+
+Note:
+=====
+In predefine classes we use "\D"(capital case) then use except digits.
+
+
+Ex1:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("\S","ABCDERRR_abcd_12345   @gmail.com") # except spaces all are consider
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+1 -- 2 -- B
+2 -- 3 -- C
+3 -- 4 -- D
+4 -- 5 -- E
+5 -- 6 -- R
+6 -- 7 -- R
+7 -- 8 -- R
+8 -- 9 -- _
+9 -- 10 -- a
+10 -- 11 -- b
+11 -- 12 -- c
+12 -- 13 -- d
+13 -- 14 -- _
+14 -- 15 -- 1
+15 -- 16 -- 2
+16 -- 17 -- 3
+17 -- 18 -- 4
+18 -- 19 -- 5
+22 -- 23 -- @
+23 -- 24 -- g
+24 -- 25 -- m
+25 -- 26 -- a
+26 -- 27 -- i
+27 -- 28 -- l
+28 -- 29 -- .
+29 -- 30 -- c
+30 -- 31 -- o
+31 -- 32 -- m
+
+Pattern is present: 29
+
+End of an application
+
+
+
+Ex2:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("\s","ABCDERRR_abcd_12345   @gmail.com") # consider only spaces
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+19 -- 20 --
+20 -- 21 --
+21 -- 22 --
+
+Pattern is present: 3
+
+End of an application
+
+
+Ex3:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("\D","ABCDERRR_abcd_12345   @gmail.com")  # except digits all are consider
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+1 -- 2 -- B
+2 -- 3 -- C
+3 -- 4 -- D
+4 -- 5 -- E
+5 -- 6 -- R
+6 -- 7 -- R
+7 -- 8 -- R
+8 -- 9 -- _
+9 -- 10 -- a
+10 -- 11 -- b
+11 -- 12 -- c
+12 -- 13 -- d
+13 -- 14 -- _
+19 -- 20 --
+20 -- 21 --
+21 -- 22 --
+22 -- 23 -- @
+23 -- 24 -- g
+24 -- 25 -- m
+25 -- 26 -- a
+26 -- 27 -- i
+27 -- 28 -- l
+28 -- 29 -- .
+29 -- 30 -- c
+30 -- 31 -- o
+31 -- 32 -- m
+
+Pattern is present: 27
+
+End of an application
+
+
+
+Ex4:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("\w","ABCDERRR_abcd_12345   @gmail.com")  # consider all alpha numeric values with "_"
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+1 -- 2 -- B
+2 -- 3 -- C
+3 -- 4 -- D
+4 -- 5 -- E
+5 -- 6 -- R
+6 -- 7 -- R
+7 -- 8 -- R
+8 -- 9 -- _
+9 -- 10 -- a
+10 -- 11 -- b
+11 -- 12 -- c
+12 -- 13 -- d
+13 -- 14 -- _
+14 -- 15 -- 1
+15 -- 16 -- 2
+16 -- 17 -- 3
+17 -- 18 -- 4
+18 -- 19 -- 5
+23 -- 24 -- g
+24 -- 25 -- m
+25 -- 26 -- a
+26 -- 27 -- i
+27 -- 28 -- l
+29 -- 30 -- c
+30 -- 31 -- o
+31 -- 32 -- m
+
+Pattern is present: 27
+
+End of an application
+
+
+Ex5:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("\W","ABCDERRR_abcd_12345   @gmail.com") # consider only special symbols(not "_")
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+19 -- 20 --
+20 -- 21 --
+21 -- 22 --
+22 -- 23 -- @
+28 -- 29 -- .
+
+Pattern is present: 5
+
+End of an application
+
+
+
+Quantifiers:
+============
+              Python supports following quantifiers which are as follows:
+
+A   ---->   Only A's
+A+  ----> Minimum one A's and more than one A's(1 or more)
+A*  ----> Minimum one A's and zero number of A's and end+1(0 or more)(Group A's considered)
+A?  ----> Minimum one A's and zero number of A's and end+1(0 or 1)(single A's)
+A{2,3} ----> AA/AAA 
+^A  ---->  Whether our pattern starts with A or not 
+A$  -----> Whether our pattern ends with A or not 
+.  -----> Complete pattern
+{2,} ------> 2 or more 
+
+Note:
+=====
+[.]  ----> only dots
+
+
+
+Ex1:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("A","ABCDAAEEERRRTTTTAAAFFFFAAAA")  # here search for single "A's"
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+4 -- 5 -- A
+5 -- 6 -- A
+16 -- 17 -- A
+17 -- 18 -- A
+18 -- 19 -- A
+23 -- 24 -- A
+24 -- 25 -- A
+25 -- 26 -- A
+26 -- 27 -- A
+
+Pattern is present: 10
+
+End of an application
+
+
+
+Ex2:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("A+","ABCDAAEEERRRTTTTAAAFFFFAAAA") # minimum one A's or more than one A's
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+4 -- 6 -- AA
+16 -- 19 -- AAA
+23 -- 27 -- AAAA
+
+Pattern is present: 4
+
+End of an application
+
+
+Ex3:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("A*","ABCDAAEEERRRTTTTAAAFFFFAAAA")  # consider minimum one A's and Zero number of A's(not A's also consider) and end+1(consider group of A's also)
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+1 -- 1 --
+2 -- 2 --
+3 -- 3 --
+4 -- 6 -- AA
+6 -- 6 --
+7 -- 7 --
+8 -- 8 --
+9 -- 9 --
+10 -- 10 --
+11 -- 11 --
+12 -- 12 --
+13 -- 13 --
+14 -- 14 --
+15 -- 15 --
+16 -- 19 -- AAA
+19 -- 19 --
+20 -- 20 --
+21 -- 21 --
+22 -- 22 --
+23 -- 27 -- AAAA
+27 -- 27 --
+
+Pattern is present: 22
+
+End of an application
+
+
+
+Ex4:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("A?","ABCDAAEEERRRTTTTAAAFFFFAAAA") # minimum one A's and Zero number of A's and end+1(but here single A's consider)
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+1 -- 1 --
+2 -- 2 --
+3 -- 3 --
+4 -- 5 -- A
+5 -- 6 -- A
+6 -- 6 --
+7 -- 7 --
+8 -- 8 --
+9 -- 9 --
+10 -- 10 --
+11 -- 11 --
+12 -- 12 --
+13 -- 13 --
+14 -- 14 --
+15 -- 15 --
+16 -- 17 -- A
+17 -- 18 -- A
+18 -- 19 -- A
+19 -- 19 --
+20 -- 20 --
+21 -- 21 --
+22 -- 22 --
+23 -- 24 -- A
+24 -- 25 -- A
+25 -- 26 -- A
+26 -- 27 -- A
+27 -- 27 --
+
+Pattern is present: 28
+
+End of an application
+
+
+
+Ex5:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer("A{2,3}","ABCDAAEEERRRTTTTAAAFFFFAAAA") # consider 2 A's and 3 A's(here n last four A's we get AAA)
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+4 -- 6 -- AA
+16 -- 19 -- AAA
+23 -- 26 -- AAA
+
+Pattern is present: 3
+
+End of an application
+
+
+Ex6:
+===
+import time 
+import re 
+C1=0
+res1=re.finditer(".","ABCDAAEEERRRTTTTAAAFFFFAAAA") # here we get complete data from the targeted string(single characters) 
+for x2 in res1:
+    C1+=1 
+    print(x2.start(),"--",x2.end(),"--",x2.group())
+print()
+print("Pattern is present:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+0 -- 1 -- A
+1 -- 2 -- B
+2 -- 3 -- C
+3 -- 4 -- D
+4 -- 5 -- A
+5 -- 6 -- A
+6 -- 7 -- E
+7 -- 8 -- E
+8 -- 9 -- E
+9 -- 10 -- R
+10 -- 11 -- R
+11 -- 12 -- R
+12 -- 13 -- T
+13 -- 14 -- T
+14 -- 15 -- T
+15 -- 16 -- T
+16 -- 17 -- A
+17 -- 18 -- A
+18 -- 19 -- A
+19 -- 20 -- F
+20 -- 21 -- F
+21 -- 22 -- F
+22 -- 23 -- F
+23 -- 24 -- A
+24 -- 25 -- A
+25 -- 26 -- A
+26 -- 27 -- A
+
+Pattern is present: 27
+
+End of an application
+
+Note:
+====
+-> [.] ---> consider only dots.
+
+
+While working with Regular expression we do have following types of functions which are as follows:(7):
+======================================================================================================
+->match()
+->fullmatch()
+->search()
+->findall()
+->sub()
+->subn()
+->split()
+
+
+->match():
+=========
+           It is a predefine function in Python. The main objective of match() is to match the pattern from indexing position(starting) and return that pattern.           ==================                ================================================================================================
+
+Ex1:
+===
+import time 
+import re 
+str1=input("Enter the String_Object:")
+res1=re.match(str1,"Django",re.I)  # here we use re.I or re.IGNORECASE(for considering both upper and lower case)take as true
+if(res1!=None):
+    print(str1,":Pattern is there ...")
+else:
+    print(str1,": Pattern is not there ...")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo17.py
+Enter the String_Object:Django
+Django :Pattern is there ...
+
+End of an application
+
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo17.py
+Enter the String_Object:django
+django :Pattern is there ...
+
+End of an application
+
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo17.py
+Enter the String_Object:jango
+jango : Pattern is not there ...
+
+End of an application
+
+
+
+->fullmatch():
+=============
+                It is a predefine function in Python. The main objective of fullmatch() function is match the complete pattern and return that pattern as per the application reqn.                                 ================================================================================================
+
+
+Ex1:
+===
+import time 
+import re 
+str1=input("Enter the String_Object:")
+res1=re.fullmatch(str1,"Django",re.I)  # for ignoring the case by using re.I
+if(res1!=None):
+    print(str1,":Pattern is there ...")  # here print str1 not res1
+else:
+    print(str1,": Pattern is not there ...")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo17.py
+Enter the String_Object:Django
+Django :Pattern is there ...
+
+End of an application
+
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo17.py
+Enter the String_Object:jango
+jango : Pattern is not there ...
+
+End of an application
+
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo17.py
+Enter the String_Object:Djang
+Djang : Pattern is not there ...
+
+End of an application
+
+
+Note:
+=====
+==============================================================================================================
+function	Matches...	                Example (pattern = "\d")    "123abc" Result	  "123" Result
+==============================================================================================================
+re.match()	From the start of the string	    "123abc"  ✅	            Match	      Match
+re.fullmatch()	The entire string	             "123abc" ❌	          No match	      Match
+
+Ex1:
+===
+
+import time
+import re
+res1 = re.match("[A]","ABCDEFabce_@gmail.com") # if we place re.I in case lowercase abc also matches.
+print(res1)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+<re.Match object; span=(0, 1), match='A'>
+
+<class 're.Match'>
+
+End of an application
+
+Ex2:
+====
+import time
+import re
+res1 = re.match("[abc]","ABCDEFabce_@gmail.com")
+print(res1)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+None
+
+<class 'NoneType'>
+
+End of an application
+
+fullmatch():
+============
+
+Ex1:
+====
+
+import time
+import re
+res1 = re.fullmatch("[A]","ABCDEFabce_@gmail.com")
+print(res1)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo17.py
+None
+
+<class 'NoneType'>
+
+End of an application
+
+Ex2:
+====
+
+import re
+
+pattern = "\d"
+print(re.fullmatch(pattern, "123"))     # ✅ Matches (entire string is digits)
+print(re.fullmatch(pattern, "123abc"))  # Not matches
+
+
+Note:
+=====
+
+-> match,full match ----> if pattern matches then <re.match> object is returned.(datatype is <class 're.Match'>
+-> match,full match ----> if pattern does not match then we get None.(datatype is <class 'NoneType'>
+
+
+
+
+
+
+
+
+

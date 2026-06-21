@@ -1,0 +1,524 @@
+Tuple data type:
+================
+Python supports Tuple data type. The main objective of Tuple data type if you want to represent more then one object or group of objects as single entity then we can go with Tuple data type. In Python Programming language Tuple data type can be define or declare using () and tuple().
+
+-> Has only few methods in tuple(index,count) and built-in functions(min,max,len,sum,sorted,reversed) but in reversed of a tuple we get reversed object      so we get actual tuple we use to convert into tuple or list.
+                      =====================================
+-> In tuple we use these methods we get Attribute Error:(append,extend,remove,clear,pop,sort,reverse,insert,copy) # tuple.copy() ---> Attribute error
+                                        ===============
+
+Ex1:   
+===
+import time 
+T1=()
+print(T1)
+print()
+print(type(T1))
+print()
+T2=tuple()
+print(T2)
+print()
+print(type(T2))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+T1=(1001)
+print(T1)
+print()
+print(type(T1)) # output is <class 'int'> here parenthesis is optional while working with tuple datatype.
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+==
+import time 
+T1=(1001,)
+print(T1)
+print()
+print(type(T1)) # output is <class 'tuple'> because comma indicates more than one objects.
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+T1=(1001,1002,1003)
+print(T1)
+print()
+print(type(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+T1=1001,1002,1003
+print(T1)
+print()
+print(type(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Note:
+====
+      While working with Tuple data type () are optional.
+
+
+Properties for Tuple data type:
+===============================
+->Insertion is preserved
+->Duplicate objects are allowed
+->Heterogeneous objects are allowed
+->Tuple is Immutable object(State_Less Object)
+->Tuple is not Dynamic or not Growable
+->Indexing and Slice operator is applicable for Tuple data type
+
+->Inseration is preserved(Input_Data==Output_Data):
+==================================================
+
+Ex1:
+===
+import time 
+T1=eval(input("Enter the Tuple_Data:"))
+print(T1)
+print()
+print(type(T1))
+print()
+print("===Fetching_Tuple_Data====")
+for a1 in T1:
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+C:\Users\Admin\Desktop>Python test1.py
+Enter the Tuple_Data:(1,2,3,4,5,6,7)
+(1, 2, 3, 4, 5, 6, 7)
+
+<class 'tuple'>
+
+===Fetching_Tuple_Data====
+1
+2
+3
+4
+5
+6
+7
+
+End of an application
+
+
+->Duplicate objects are allowed:
+================================
+
+Ex1:
+===
+import time 
+T1=eval(input("Enter the Tuple_Data:"))
+print(T1)
+print()
+print(type(T1))
+print()
+print("===Fetching_Tuple_Data====")
+for a1 in T1:
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the Tuple_Data:(1,2,3,4,5,6,7,1,2,3,4)
+(1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4)
+
+<class 'tuple'>
+
+===Fetching_Tuple_Data====
+1
+2
+3
+4
+5
+6
+7
+1
+2
+3
+4
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+
+->Heterogeneous objects are allowed:
+===================================
+
+Ex1:
+===
+import time 
+T1=eval(input("Enter the Tuple_Data:"))
+print(T1)
+print()
+print(type(T1))
+print()
+print("===Fetching_Tuple_Data====")
+for a1 in T1:
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+C:\Users\Admin\Desktop>Python test1.py
+Enter the Tuple_Data:(1001,"Mobile_1",23000.0,"Samsung")
+(1001, 'Mobile_1', 23000.0, 'Samsung')
+
+<class 'tuple'>
+
+===Fetching_Tuple_Data====
+1001
+Mobile_1
+23000.0
+Samsung
+
+End of an application
+
+->Tuple is Immutable object(State_Less object):
+==============================================
+
+Ex1:
+===
+import time 
+T1=(2001,2002,2003,2004,2005)
+print("====Before_Immutable_Operations====")
+print(T1)
+print()
+print(type(T1))
+print()
+print("====After_Immutable_Operations====")
+T1[0]=2011
+T1[1]=2012
+T1[2]=2013 
+T1[3]=2014 
+T1[4]=2015 
+print(T1)
+print()
+print(type(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+====Before_Immutable_Operations====
+(2001, 2002, 2003, 2004, 2005)
+
+<class 'tuple'>
+
+====After_Immutable_Operations====
+Traceback (most recent call last):
+  File "test1.py", line 9, in <module>
+    T1[0]=2011
+TypeError: 'tuple' object does not support item assignment
+
+C:\Users\Admin\Desktop>
+
+
+->Tuple is not Dynamic or not Growable:
+=======================================
+
+->max()
+->min()
+->len()
+
+Ex1:
+===
+import time 
+T1=(2001,2002,2003,2004,2005)
+print(T1)
+print()
+print(type(T1))
+print()
+print("Max_Object is:",max(T1))
+print()
+print("Min_Object is:",min(T1))
+print()
+print("Length/Size is:",len(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+T1=()
+print(T1)
+print()
+print("===Adding_Products===")
+T1.append(1001)  # AttributeError: 'tuple' object has no attribute 'append'
+print(T1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+T1=(1001,1002,1003,1004,1005)
+print(T1)
+print()
+print(type(T1))
+print()
+T1.remove(1001)  # Attribute Error
+print(T1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+T1=(1001,1002,1003,1004,1005)
+print("====Before_Operations====")
+print(T1)
+print()
+print("====After_Operations=====")
+T1.clear()  # Attribute Error
+print(T1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Indexing and slice operator is applicable:
+============================================
+
+Ex1:
+===
+import time 
+T1=(1001,"Mobile_1",25000.0,"Samsung")
+print()
+print("====Product_Information====")
+print("Pid is:",T1[0])
+print("Pname is:",T1[1])
+print("Price is:",T1[2])
+print("Company is:",T1[3])
+print()
+print("====Using_Slice_Operator====")
+print(T1[0:])
+print()
+print(T1[::-1])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+Q1)Where can we use List data type in real time applications?
+=============================================================
+We can use List data type in real time application to perform Dynamic operations such as inserting,updating,deleting the data as per the application 
+reqn.
+
+
+Q2)Where can use Tuple data type in real time applications?
+===========================================================
+We can use Tuple data type in real time applications to perform readability operations as per the application reqn.
+
+
+Interview_Question:
+===================
+Q1)What is List data type?
+
+Q2)What is Tuple data type?
+
+Q3)What is the common difference between List and Tuple data type?
+
+Feature	                                 List                                                     	 Tuple 
+Mutability	        Mutable (can be changed: add, remove, update)	                  Immutable (cannot be changed after creation)
+Syntax	                       Defined with [] (square brackets)	                         Defined with () (parentheses)
+Methods	                Many methods (append, extend, remove, sort, etc.)	               Very few methods (count, index)
+Performance	             Slower (because of mutability)	                                 Faster (lighter, immutable)
+Use as dict key	              ❌ Cannot be used (unhashable)	                           ✅ Can be used if all elements inside are hashable
+Typical use	            Collections of data that may change	                         Fixed collections, records, or function return values
+Example	                        fruits = ["apple", "banana"]	                                     point = (10, 20)
+
+Note:
+=====
+List = flexible, dynamic, commonly used.
+Tuple = fixed, lightweight, safe to use as dictionary key.
+
+->Set data type:
+===============
+Python supports Set data type. The main objective of Set data type if you want to represent one or more then one objects or group of objects as a single entity then we can go Set data type. In Python Programming Set data type can be define or declare using {}.
+
+
+Note:
+====
+        In Python Programming Language Set data type and Dict data type can be define or declare as {}.If we use {} By default PVM will consider as by default Dict data type.
+
+
+Ex1:
+===
+import time 
+T1=(1001,"Mobile_1",25000.0,"Samsung")
+print()
+print("====Product_Information====")
+print("Pid is:",T1[0])
+print("Pname is:",T1[1])
+print("Price is:",T1[2])
+print("Company is:",T1[3])
+print()
+print("====Using_Slice_Operator====")
+print(T1[0:])
+print()
+print(T1[::-1])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+S1={1001}
+print(S1)
+print()
+print(type(S1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Properties for Set data type:
+============================
+->Insertion is not preserved
+->Duplicate objects are not allowed
+->Heterogeneous objects are allowed
+->Set data type is Mutable Object(State_Full Object)
+->Set is a Dynamic or Growable
+->Indexing and slice operator not applicable for Set data type
+
+
+->Inseration is not preserved(Input_Data!=Output_Data):
+======================================================
+
+Ex1:
+===
+import time 
+S1=eval(input("Enter the Set_Data_Type:"))
+print(S1)
+print()
+print(type(S1))
+print()
+print("====Fetch_Data====")
+for x1 in S1:
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+C:\Users\Admin\Desktop>Python test1.py
+Enter the Set_Data_Type:{'A','B','C','D','E','F','G','I'}
+{'D', 'B', 'G', 'E', 'C', 'A', 'F', 'I'}
+
+<class 'set'>
+
+====Fetch_Data====
+D
+B
+G
+E
+C
+A
+F
+I
+
+End of an application
+
+
+->Duplicate objects are not allowed:
+===================================
+
+Ex1:
+===
+import time 
+S1=eval(input("Enter the Set_Data_Type:"))
+print(S1)
+print()
+print(type(S1))
+print()
+print("====Fetch_Data====")
+for x1 in S1:
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the Set_Data_Type:{'A','B','C','D','E','F','G','I','A','B','C'}
+{'A', 'C', 'B', 'E', 'I', 'F', 'G', 'D'}
+
+<class 'set'>
+
+====Fetch_Data====
+A
+C
+B
+E
+I
+F
+G
+D
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

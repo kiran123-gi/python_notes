@@ -1,0 +1,364 @@
+Iterative statements in Python:
+==============================
+Python supports Iterative statements. Following are the Iterative statements in python which are as follows
+
+->for loop
+->nested for loop
+->while loop
+->nested while loop
+
+
+Note:
+====
+         In python programming language do while loop is not supported 
+
+
+->for loop:
+===========
+               It is a iterative statement in Python. The main objective of for loop if you want to execute number of statements number of time if our data/information is in sequence then we can go with for loop
+
+for(condition):
+       -----
+
+Ex1:
+===
+import time 
+for x1 in range(10):
+    print("*")
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+for x1 in range(10):
+    print("*",end=" ")
+print()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+for L1 in [1001,"Mobile_1",23000,"Samsung"]:
+    print(L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+for T1 in (2001,2002,2003,2004,2005):
+    print(T1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+for S1 in {1001,"Jessica_1",27000,"Samsung"}:
+    print(S1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex6:
+===
+import time 
+for S1 in {"Pid":1001,"Pname":"Mobile_1","Price":23000.0,"Company":"Samsung"}.keys():
+    print(S1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex7:
+==
+import time 
+for S1 in {"Pid":1001,"Pname":"Mobile_1","Price":23000.0,"Company":"Samsung"}.values():
+    print(S1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex8:
+===
+import time 
+for S1,S2 in {"Pid":1001,"Pname":"Mobile_1","Price":23000.0,"Company":"Samsung"}.items():
+    print(S1,"---",S2)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex9:
+===
+import time 
+for S1 in {"Pid":1001,"Pname":"Mobile_1","Price":23000.0,"Company":"Samsung"}.items():
+    print(S1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex10:
+====
+import time 
+for str1 in "Agentic_AI Developer":
+    print(str1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex11:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007]
+for x1 in L1:
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex12:
+====
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007]
+for x1 in L1:
+    print(L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex13:
+====
+import time 
+L1=["A","B","C"]
+for x1 in L1:
+    print(L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex14:
+===
+import time 
+L1=[1001,1002,1003,1004,1005]
+for x1 in range(len(L1)):
+    print("Indexing_Values are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex15:
+===
+import time 
+L1=[1001,1002,1003,1004,1005]
+for x1 in range(len(L1)):
+    print("List_Objects:",L1[x1])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex16:
+====
+import time 
+L1=[1001,1002,1003,1004,1005]
+for x1 in range(len(L1)):
+    print(x1,"===",L1[x1])
+print()
+time.sleep(2)
+print("End of an application")
+
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1009] ---->Odd_Objects:
+=================================================
+
+
+form_1:
+=====
+import time 
+for L1 in [1001,1002,1003,1004,1005,1006,1007,1008,1009]:
+    if(L1%2==1):
+        print("Odd_Objects are:",L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_2:
+=====
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1009]
+for x1 in L1:
+    if(x1%2==1):
+        print("Odd_Objects are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_3:
+=====
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1009]
+for x1 in range(len(L1)):
+    if(L1[x1]%2==1):
+        print("Odd_Objects are:",L1[x1])
+print()
+time.sleep(2)
+print("End of an application")
+
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1009,1001,1002,1003] --->Sum of List
+=================================================
+
+form_1:
+=====
+import time 
+S1=0
+for x1 in [1001,1002,1003,1004,1005,1006,1007,1008,1009,1001,1002,1003]:
+    S1=S1+x1
+print("Sum of List is:",S1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_2:
+=====
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1009,1001,1002,1003]
+S2=0 
+for x1 in L1:
+    S2=S2+x1 
+print("Sum of List is:",S2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_3:
+=====
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1009,1001,1002,1003]
+S3=0 
+for x1 in range(len(L1)):
+    S3=S3+L1[x1]
+print("Sum of List is:",S3)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1009,1001,1002,1003] ----removes the duplicate objects
+===============================================================
+
+
+form_1:
+====
+import time 
+L2=[]
+for x1 in [1001,1002,1003,1004,1005,1006,1007,1008,1009,1001,1002,1003]:
+    if( x1 not in L2):
+        L2.append(x1)
+print("After_Operations:",L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_2:
+=====
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1009,1001,1002,1003] 
+L3=[] 
+for x1 in L1:
+    if(x1 not in L3):
+        L3.append(x1)
+print("Before_Operations:",L1)
+print()
+print("After_Operations:",L3)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_3:
+=====
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1009,1001,1002,1003] 
+L4=[] 
+for x1 in range(len(L1)):
+    if(L1[x1] not in L4):
+        L4.append(L1[x1])
+print("Before_Operations:",L1)
+print()
+print("After_Operations:",L4)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+1
+2
+3
+4
+5
+1  2   3   4  5
+
+Ex1:
+===
+import time 
+for x1 in range(1,6):
+    print(x1)
+for y1 in range(1,6):
+    print(y1,end=" ")
+print()
+print()
+time.sleep(2)
+print("End of an application")
+
+1  2  3  4   5
+1
+2
+3
+4
+5
+1  2   3   4  5
+
+
+Ex2:
+===
+import time 
+for x2 in range(1,6):
+    print(x2,end=" ")
+print()
+for x1 in range(1,6):
+    print(x1)
+for y1 in range(1,6):
+    print(y1,end=" ")
+print()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+L1=eval(input("Enter the List_Objects:"))
+S1=0
+for x1 in range(len(L1)):
+    S1=S1+x1 
+print("Sum of indexing_values are:",S1)
+print()
+time.sleep(2)
+print("End of an application")
+

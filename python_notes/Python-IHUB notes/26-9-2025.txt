@@ -1,0 +1,453 @@
+Ex1:
+===
+import time 
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+    def __str__(self):
+        return str(self.items)
+    def __iadd__(self,other):
+        return self.items+other.items
+p1=Product_Class(100)
+print("Number of items in p1 is:",p1)
+print()
+p2=Product_Class(400)
+print("Number of items in p2 is:",p2)
+print()
+p1+=p2 #  p1=p1+p2 
+print("The result_set is:",p1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Number of items in p1: 100
+
+Number of items in p2: 400
+
+The result_set is: 500
+
+End of an application
+
+Ex2:
+===
+import time 
+class Product_Class:
+    def __init__(self,items):
+        self.items=items 
+    def __str__(self):
+        return str(self.items)
+    def __imul__(self,other):   # By using magic methods it will be supported
+        return self.items*other.items
+p1=Product_Class(100)
+print("Number of items in p1 is:",p1)
+print()
+p2=Product_Class(400)
+print("Number of items in p2 is:",p2)
+print()
+p1*=p2   # assignment operators does not support in python operator overloading 
+print("The result_set is:",p1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Number of items in p1: 100
+
+Number of items in p2: 400
+
+The result_set is: 40000
+
+End of an application
+
+->Method overloading:
+=====================
+Method overloading can be represent as if we are using same_method_name with zero or more than one number of argument then it is said to be Method overloading.                                     ====================================================================
+
+
+Ex1:
+===
+import time 
+class A_class:
+    def m1(self):
+        print("0's number of argument")
+    def m1(self,X1):
+        print("1's number of argument")
+    def m1(self,X1,X2):
+        print("2's number of argument")
+    def m1(self,X1,X2,X3):
+        print("3's number of argument")
+a1=A_class()
+a1.m1()  # line 12 missing 3 required positional arguments
+print()
+a1.m1(100)
+a1.m1(100,200)
+a1.m1(100,200,300)  # only this executes but satisfy zero or more than one arguments also(alone only executes this line)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Traceback (most recent call last):
+  File "demo10.py", line 12, in <module>
+    a1.m1()
+TypeError: m1() missing 3 required positional arguments: 'X1', 'X2', and 'X3'
+
+
+Note:
+====
+      Python does not support method overloading. We can get this feature using default argument and variable length argument.
+                                                                          ===================================================
+
+Method overloading with default argument:
+=========================================
+
+Ex1:
+===
+import time 
+class A_class:
+    def m1(self,X1=None,X2=None,X3=None):
+        if(X1!=None and X2!=None and X3!=None):  # 3's number of argument
+            print("Sum of three number of argument:",X1+X2+X3)
+        elif(X1!=None and X2!=None):  # 2's number of argument
+            print("Sum of two number of argument:",X1+X2)
+        else:
+            print("Only allow three number_Argument and two number_Argument")
+a1=A_class()
+a1.m1(10,20,30)
+print()
+a1.m1(100,200)
+print()
+a1.m1(1000)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Sum of three number of argument: 60
+
+Sum of two number of argument: 300
+
+Only allow three number_Argument and two number_Argument
+
+End of an application
+
+Method overloading with variable_length argument:
+================================================
+
+Ex1:
+===
+import time 
+class A_class:
+    def m1(self,*X1): # takes the items in tuple format by default
+        print(X1)
+        print()
+a1=A_class()
+a1.m1()  # here no arguments we get empty tuple
+print()
+a1.m1(1001)
+print()
+a1.m1(1001,1002)
+print()
+a1.m1(1001,1002,1003)
+print()
+a1.m1(1001,1002,1003,1004)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+()
+
+
+(1001,)
+
+
+(1001, 1002)
+
+
+(1001, 1002, 1003)
+
+
+(1001, 1002, 1003, 1004)
+
+
+End of an application
+
+Ex2:
+===
+import time 
+class A_class:
+    def m1(self,*X1):
+        for a1 in X1:
+            print(a1)
+     
+a1=A_class()
+a1.m1()
+print()
+a1.m1(1001)
+print()
+a1.m1(1001,1002)
+print()
+a1.m1(1001,1002,1003)
+print()
+a1.m1(1001,1002,1003,1004)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+
+1001
+
+1001
+1002
+
+1001
+1002
+1003
+
+1001
+1002
+1003
+1004
+
+End of an application
+
+Ex3:
+===
+import time 
+class A_class:
+    def m1(self,*X1):
+        S1=0 
+        for a1 in X1:
+            S1=S1+a1 
+        print("Sum is:",S1)   
+a1=A_class()
+a1.m1()
+print()
+a1.m1(1001)
+print()
+a1.m1(1001,1002)
+print()
+a1.m1(1001,1002,1003)
+print()
+a1.m1(1001,1002,1003,1004)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Sum is: 0
+
+Sum is: 1001
+
+Sum is: 2003
+
+Sum is: 3006
+
+Sum is: 4010
+
+End of an application
+
+Ex4:
+===
+import time 
+class A_class:
+    def m1(self,*X1):
+        for a1 in X1:
+            print(a1)
+a1=A_class()
+a1.m1(1001,"Mobile_1",21000,"Samsung")
+print()
+a1.m1(1002,"Mobile_2",22000,"Samsung")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+1001
+Mobile_1
+21000
+Samsung
+
+1002
+Mobile_2
+22000
+Samsung
+
+End of an application
+
+Constructor overloading:
+========================
+Constructor overloading can be represent same_constructor_name with zero or more then more then one number of argument.
+                                         ==============================================================================
+Ex1:
+===
+import time 
+class B_class:
+    def __init__(self):
+        print("0_number of argument")
+    def __init__(self,x1):
+        print("1_number of argument")
+    def __init__(self,x1,x2):
+        print("2_number of argument")
+    def __init__(self,x1,x2,x3):
+        print("3_number of argument")
+b1=B_class()
+print()
+b1=B_class(1001)
+print()
+b1=B_class(1001,1002)
+print()
+b1=B_class(1001,1002,1003)  
+# only this is executed but all arguments are not satisfied(zero or more than one argument is not satisfied only three arguments satisfied)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+aceback (most recent call last):
+  File "demo10.py", line 11, in <module>
+    b1 = B_class()
+TypeError: __init__() missing 3 required positional arguments: 'X1', 'X2', and 'X3'
+
+Ex2:
+===
+import time 
+class B_class:
+    def __init__(self):
+        print("0_number of argument")
+    def __init__(self,x1):
+        print("1_number of argument")
+    def __init__(self,x1,x2):
+        print("2_number of argument")
+    def __init__(self,x1,x2,x3):
+        print("3_number of argument")
+b1=B_class(1001,1002,1003)  
+# output is coming but python does not support constructor overloading because only 3's arguments satisfied while other not satisfied.
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+3's number of argument
+
+End of an application
+
+Note:
+====
+       Python does not support constructor overloading. We can get this feature using default argument and variable length argument.
+                                                                                ===================================================
+Constructor overloading with default argument:
+==============================================
+
+Ex1:
+===
+import time 
+class B_class:
+    def __init__(self,a1=None,a2=None,a3=None):
+        print("Constructor_overloading with default argument")  # zero argument also executes this statement like this (b = B_class())
+b1=B_class(1,2,3)
+b1=B_class(1,2)
+b1=B_class(1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Constructor_overloading with default argument
+Constructor_overloading with default argument
+Constructor_overloading with default argument
+
+End of an application
+
+Constructor overloading using variable length argument:
+======================================================
+
+Ex1:
+===
+import time 
+class B_class:
+    def __init__(self,*a1):
+        print("Constructor_overloading with variable_length_argument")
+b1=B_class()  # for every object creation constructor_method executes
+b1=B_class(1)
+b1=B_class(1,2)
+b1=B_class(1,2,3)
+b1=B_class(1,2,3,4)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Constructor_overloading with variable_length_argument
+Constructor_overloading with variable_length_argument
+Constructor_overloading with variable_length_argument
+Constructor_overloading with variable_length_argument
+Constructor_overloading with variable_length_argument
+
+End of an application
+
+->Method overriding/Constructor overriding:
+===========================================
+Python supports Method overriding and Constructor overriding.
+
+
+Ex1:
+===
+import time 
+class Person_Class:
+    def __init__(self,name,age):
+        self.name=name 
+        self.age=age 
+    def m1(self):
+        print("Name is:",self.name)
+        print("Age is:",self.age)
+class Employee_Class(Person_Class):
+    def __init__(self,name,age,eid,esal,company):
+        super().__init__(name,age)  # overriding the constructor method of parent class in child class
+        self.eid=eid 
+        self.esal=esal 
+        self.company=company 
+    def m1(self):
+        super().m1()   # overriding the instance method of parent class in child class
+        print("Eid is:",self.eid)
+        print("Esal is:",self.esal)
+        print("Company is:",self.company)
+e1=Employee_Class("Jessica",24,1001,59000,"HCL")
+e1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Name is: Jessica
+Age is: 24
+Eid is: 1001
+Esal is: 59000
+Company is: HCL
+
+End of an application
+
+
+
+
+
+
+
+
+

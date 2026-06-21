@@ -1,0 +1,238 @@
+Ex1:
+===
+import time 
+Number=eval(input("Enter the number:"))
+for x1 in range(1,11):
+    print(Number,"X",x1,"=",Number*x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+L1=[13,14,15,16,17,75,76,89,83,505,506,507,508]
+
+if L1 objects < 20 add 2500 to that object
+if L1 objects>500 add 5000 to that object
+if L1>20 and L1<500 make as it is
+
+form_1:
+=====
+import time 
+L2=[]
+for x1 in [13,14,15,16,17,75,76,89,83,505,506,507,508]:
+    if(x1<20):
+        A1=x1+2500 
+        L2.append(A1)
+    elif(x1>500):
+        A2=x1+5000 
+        L2.append(A2) 
+    elif(x1>20 and x1<500):
+        A3=x1+0 
+        L2.append(A3)
+print("After_Operations:",L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_2:
+=====
+import time 
+L1=[13,14,15,16,17,75,76,89,83,505,506,507,508]
+L3=[] 
+for x1 in L1:
+    if(x1<20):
+        obj1=x1+2500 
+        L3.append(obj1)
+    elif(x1>500):
+        obj2=x1+5000 
+        L3.append(obj2)
+    elif(x1>20 and x1<500):
+        obj3=x1+0 
+        L3.append(obj3)
+print("Before_Operation our List is:",L1)
+print()
+print("After_Operations our List is:",L3)
+print()
+time.sleep(3)
+print("End of an application")
+
+
+form_3:
+====
+import time 
+L1=[13,14,15,16,17,75,76,89,83,505,506,507,508]
+L4=[] 
+for x1 in range(len(L1)):
+    if(L1[x1]<20):
+        obj1=L1[x1]+2500 
+        L4.append(obj1)
+    elif(L1[x1]>500):
+        obj2=L1[x1]+5000 
+        L4.append(obj2)
+    elif(L1[x1]>20 and L1[x1]<500):
+        obj3=L1[x1]+0 
+        L4.append(obj3)
+print("Before_Operations:",L1)
+print()
+print("After_Operations:",L4)
+print()
+time.sleep(3)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+n=eval(input("Enter the number of rows:"))
+L2=[]
+for x1 in range(1,n+1):
+    obj1=eval(input("Enter the Each_List_Object:"))
+    L2.append(obj1)
+print()
+print("Our List_data is:",L2)
+L3=sorted(L2)
+print()
+print("After_Sorting our List data:",L3)
+print()
+print("Largest_Object is:",L3[n-1])
+print()
+print("Second_Largest_Object is:",L3[n-2])
+print()
+print("Third_Largest_Object is:",L3[n-3])
+print()
+print("Fourth_Largest_Object is:",L3[n-4])
+print()
+print("Fifth_Largest_Object is:",L3[n-5])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time  
+L1=[1,2,3,4,5,6,7]
+L2=[] 
+for x1 in range(len(L1)):
+    if(L1[x1]%2==0):
+        A1=L1[x1]+1000 
+        L2.append(A1)
+    elif(L1[x1]%2==1):
+        A2=L1[x1]*10 
+        L2.append(A2)
+print("Before_Operations:",L1)
+print()
+print("After_Operations:",L2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_1:
+=====
+import time 
+C1=0 
+for str1 in "Application Developer":
+    if(str1 in("AEIOUaeiou")):
+        C1+=1 
+        print("Vowels are:",str1)
+print()
+print("Number of vowels are:",C1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_2:
+=====
+import time 
+str1=input("Enter the String_Objecr:")
+C2=0 
+for x1 in str1:
+    if(x1 in ("AEIOUaeiou")):
+        C2+=1 
+        print("Vowels are:",x1)
+print()
+print("Number of vowels are:",C2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_3:
+=====
+import time 
+str1=input("Enter the String_Objecr:")
+C3=0 
+for x1 in range(len(str1)):
+    if(str1[x1] in ("AEIOUaeiou")):
+        C3+=1 
+        print("Vowels are:",str1[x1])
+print()
+print("Number of vowels are:",C3)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+form_4:
+====
+import time 
+str1=input("Enter the String_Objecr:")
+C3=0 
+for x1 in range(len(str1)):
+    if(str1[x1] not in ("AEIOUaeiou")):
+        C3+=1 
+        print("Consonents are:",str1[x1])
+print()
+print("Number of consonents are:",C3)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+---
+import time 
+x = 129
+result = 0
+while(x>0):
+    result = (result*10)+x%10
+    x = x//10
+print(result)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:921(Reverse of a number without typecasting)
+    
+
+Ex4:
+---
+import time 
+x = 153
+length = len(str(x))
+result = 0
+while(x>0):
+    result += (x%10)**length
+    x = x//10
+print(result)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P: 153(1**3+5**3+3**3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,331 @@
+->Multiple Inheritance:(More than one parent classes to single child class)
+=======================
+Python supports Multiple Inheritance. It is the process or methodology from more than one parent class with single child class. Then it is said to be Multiple Inheritance.                                                  ========================================================
+
+class A_class: # Parent class
+      -----
+class B_class:
+       ----
+class C_class:
+       ----
+class D_class:
+          ----
+class S1_class(A_class,B_class,C_class,D_class):
+             ----
+
+
+Ex1:
+===
+import time 
+class A_class:
+    def m1(self): # this is m1 method
+        print("A_class Implementation")
+class B_class:
+    def m2(self):  # here we take different methods
+        print("B_class Implementation")
+class C_class:
+    def m3(self):
+        print("C_class Implementation")
+class D_class:
+    def m4(self):
+        print("D_class Implementation")
+class S1_class(A_class,B_class,C_class,D_class):
+    def m5(self):
+        print("S1_class Implementation")
+s1=S1_class()
+s1.m1()
+s1.m2()
+s1.m3()
+s1.m4()
+s1.m5()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+A_class Implementation
+B_class Implementation
+C_class Implementation
+D_class Implementation
+S1_class Implementation
+
+End of an application
+
+Note:
+====
+  -> While working with multiple inheritance if the methods are same then we can implement multiple inheritance using MRO algorithm.(Method Resolution Order).
+  -> While working with multiple inheritance inside the def method we should place pass then it is considered as a no implementation.
+                        ============================================================================================================
+
+MRO algorithm has two rules:
+============================
+->If the methods are same first it will search in child class. if there is no implementation in the child class then it will work based on order.
+
+->It follows left to right methodology.
+
+
+Ex2:
+===
+import time 
+class A_class:
+    def m1(self): # same method name 
+        print("A_class Implementation")
+class B_class:
+    def m1(self): # here also same method using
+        print("B_class Implementation")
+class C_class:
+    def m1(self): # here also same method(m1)
+        print("C_class Implementation")
+class D_class:
+    def m1(self):  # here also same method
+        print("D_class Implementation")
+class S1_class(A_class,B_class,C_class,D_class): # this is the order mro will follow if there is no implementation in the child class.
+    def m1(self):   # here also same method
+        print("S1_class Implementation")  
+# (same methods in multiple inheritance we declare so mro() first search the child (S1_class) if there is implementation that will execute otherwise it go on order)
+s1=S1_class()
+s1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+S1_class Implementation
+
+End of an application
+
+Ex3:
+===
+import time 
+class A_class:
+    def m1(self):
+        print("A_class Implementation")
+class B_class:
+    def m1(self):
+        print("B_class Implementation")
+class C_class:
+    def m1(self):
+        print("C_class Implementation")
+class D_class:
+    def m1(self):
+        print("D_class Implementation")
+class S1_class(A_class,D_class,C_class,B_class):pass  
+# here there is no implementation in child class then follow the order first A_class then A_class will execute only.
+s1=S1_class()
+s1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+A_class Implementation
+
+End of an application
+
+Ex4:
+===
+import time 
+class A_class:pass
+class B_class:
+    def m1(self):
+        print("B_class Implementation")
+class C_class:
+    def m1(self):
+        print("C_class Implementation")
+class D_class:
+    def m1(self):
+        print("D_class Implementation")
+class S1_class(A_class,D_class,C_class,B_class):pass
+# here there is no implementation then follow the order A_class also not implemented then D_class will execute.
+s1=S1_class()
+s1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+D_class Implementation
+
+End of an application
+
+Ex5:
+===
+import time 
+class A_class:pass
+class B_class:
+    def m1(self):
+        print("B_class Implementation")
+class C_class:
+    def m1(self):
+        print("C_class Implementation")
+class D_class:pass
+class S1_class(A_class,D_class,C_class,B_class):pass  # here all are not implemented then C_class will execute only
+s1=S1_class()
+s1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+C_class Implementation
+
+End of an application
+
+Ex6:
+===
+import time 
+class A_class:pass
+class B_class:
+    def m1(self):
+        print("B_class Implementation")
+class C_class:pass
+class D_class:pass
+class S1_class(A_class,D_class,C_class,B_class):pass  # here B_class will only execute
+s1=S1_class()
+s1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+B_class Implementation
+
+End of an application
+
+Ex7:
+===
+import time 
+class A_class:pass
+class B_class:pass
+class C_class:pass
+class D_class:pass
+class S1_class(A_class,D_class,C_class,B_class):pass
+s1=S1_class()  
+# here any methods are not implemented so it refers to the object class means (S1_class) next s1.m1() here we not define so we get 
+ AttributeError:'S1_class' object has no attribute 'm1'.
+========================================================
+s1.m1()                                                                           
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+AttributeError: 'S1_class' object has no attribute 'm1'
+
+->Hybrid Inheritance:
+=====================
+Python supports Hybrid Inheritance. It is a combination of Single/Multilevel/Hierarchical/Multiple Inheritance.
+                                            ===================================================================
+mro():
+====
+    It is a predefine function in Python. The main objective of mro() function is to know the mro of each class.
+                                                                ==============       ===========================
+Ex1:
+===
+import time  (mro_1 image example)
+class A_class:pass 
+class B_class(A_class):pass 
+class C_class(A_class):pass 
+class D_class(B_class,C_class):pass 
+print()
+print("====MRO OF A_CLASS====")  # to know the mro of each class by using mro() function
+print(A_class.mro())
+print()
+print("====MRO OF B_CLASS====")
+print(B_class.mro())
+print()
+print("====MRO OF C_CLASS====")
+print(C_class.mro())
+print()
+print("====MRO OF D_CLASS====")
+print(D_class.mro())
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+
+===MRO OF A_CLASS====
+[<class '__main__.A_class'>, <class 'object'>]
+
+====MRO OF B_CLASS====
+[<class '__main__.B_class'>, <class '__main__.A_class'>, <class 'object'>]
+
+====MRO OF C_CLASS====
+[<class '__main__.C_class'>, <class '__main__.A_class'>, <class 'object'>]
+
+===MRO OF D_CLASS====
+[<class '__main__.D_class'>, <class '__main__.B_class'>, <class '__main__.C_class'>, <class '__main__.A_class'>, <class 'object'>]
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+
+Ex2:
+===
+import time 
+class A_class:pass   # default with object class(from left to right)
+class B_class:pass 
+class C_class:pass 
+class X_class(A_class,B_class):pass 
+class Y_class(B_class,C_class):pass   
+class Z_class(X_class,Y_class,C_class):pass 
+print()
+print("====MRO OF A_CLASS====")
+print(A_class.mro())
+print()
+print("====MRO OF B_CLASS===")
+print(B_class.mro())
+print()
+print("===MRO OF C_CLASS===")
+print(C_class.mro())
+print()
+print("====MRO OF X_CLASS=====")
+print(X_class.mro())
+print()
+print("===MRO OF Y_CLASS====")
+print(Y_class.mro())
+print()
+print("===MRO OF Z_CLASS====")
+print(Z_class.mro())
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+=======
+
+C:\Users\Admin\Desktop>Python test1.py
+
+====MRO OF A_CLASS====
+[<class '__main__.A_class'>, <class 'object'>]
+
+====MRO OF B_CLASS===
+[<class '__main__.B_class'>, <class 'object'>]
+
+===MRO OF C_CLASS===
+[<class '__main__.C_class'>, <class 'object'>]
+
+====MRO OF X_CLASS=====
+[<class '__main__.X_class'>, <class '__main__.A_class'>, <class '__main__.B_class'>, <class 'object'>]
+
+===MRO OF Y_CLASS====
+[<class '__main__.Y_class'>, <class '__main__.B_class'>, <class '__main__.C_class'>, <class 'object'>]
+
+===MRO OF Z_CLASS====
+[<class '__main__.Z_class'>, <class '__main__.X_class'>, <class '__main__.A_class'>, <class '__main__.Y_class'>, <class '__main__.B_class'>, <class '__main__.C_class'>, <class 'object'>]
+
+End of an application

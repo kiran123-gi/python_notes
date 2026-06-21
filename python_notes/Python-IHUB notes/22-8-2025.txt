@@ -1,0 +1,279 @@
+for with else block:
+===================
+Python supports for with else block. The main objective of for with else block  
+if break inside the for loop is satisfied then else block will not be executed 
+and if break inside the for loop is not satisfied then only else block will execute.
+
+Ex1:
+===
+import time 
+L1=[1001,1002,1003,17000,12,14,17,19,21]
+for x1 in range(len(L1)):
+    if(L1[x1]>15000):
+        print("Welcome to Django|Flask with Generative AI application")
+        break 
+    else:
+        print("The values are:",L1[x1]) # here break is satisfied so else block will not execute
+else:
+    print("For with Else block") 
+print()
+time.sleep(3)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+L1=[1001,1002,1003,12,14,17,19,21]
+for x1 in range(len(L1)):
+    if(L1[x1]>15000):
+        print("Welcome to Django|Flask with Generative AI application")
+        break 
+    else:
+        print("The values are:",L1[x1])   # here else block will execute because break is not executed inside for loop
+else:
+    print("For with Else block")
+print()
+time.sleep(3)
+print("End of an application")
+
+
+->continue statement:
+====================
+It is a transfer statement in Python. The main objective of continue statement 
+is skip the current iteration even_though condition is satisfied continue for next iteration.
+
+Ex1:
+===
+import time 
+for x1 in range(15):
+    if(x1==9):
+        print("Welcome to Django|Flask with Generative AI Applications")
+        continue 
+    else:
+        print("The values are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+L1=[1,2,3,4,5,6,7,100,11,12,13,14]
+for x1 in range(len(L1)):
+    if(L1[x1]>78):
+        print("Welcome to Generative AI applications using Django/Flask")
+        continue 
+    else:
+        print("The values are:",L1[x1])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+for x1 in range(10):
+    if(x1%2==0):
+        continue
+    print("Odd_Numbers are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+for x1 in range(10):
+    if(x1%2==0):
+        continue
+    else:
+        print("Odd_Numbers are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+for x1 in range(10):
+    if(x1%2==1):
+        continue
+    else:
+        print("Even_Numbers are:",x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex6:
+===
+import time 
+L1=[1,2,3,4,5,6,7,100,11,12,13,14]
+for x1 in range(len(L1)):
+    if(L1[x1]>78):
+        print("Welcome to Generative AI applications using Django/Flask")
+        continue 
+    else:
+        print("The values are:",L1[x1])
+else:
+    print("For_with_Else block")
+print()
+time.sleep(2)
+print("End of an application")  
+
+# Note:  Continue is not used in For with Else block because if condition satisfied or not satisfied both times else block will execute. So there is no need
+------   declare continue because there is no use here in real world applications it is important.
+
+
+Ex7:
+===
+import time 
+L1=[1,2,3,4,5,6,7,11,12,13,14]
+for x1 in range(len(L1)):
+    if(L1[x1]>78):
+        print("Welcome to Generative AI applications using Django/Flask")
+        continue 
+    else:
+        print("The values are:",L1[x1])
+else:
+    print("For_with_Else block")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+pass statement:
+==============
+pass is a transfer statement in Python. Which means nothing or empty.
+
+
+def Function_Name():
+      ----
+if(__name__=="__main__"):
+        Function_Name()
+
+
+Problem_1:
+=======
+import time 
+def Test_Case1():
+def Test_Case2():
+def Test_Case3():
+def Test_Case4():
+def Test_Case5():
+if(__name__=="__main__"):
+    Test_Case1()
+    Test_Case2()
+    Test_Case3()
+    Test_Case4()
+    Test_Case5() 
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P: Indentation Error
+
+
+Ex1:
+===
+import time 
+def Test_Case1():
+    pass
+def Test_Case2():
+    pass
+def Test_Case3():
+    pass
+def Test_Case4():
+    pass
+def Test_Case5():
+    pass
+if(__name__=="__main__"):
+    Test_Case1()
+    Test_Case2()
+    Test_Case3()
+    Test_Case4()
+    Test_Case5() 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+def Test_Case1():
+    print("This is Service_One ....")
+def Test_Case2():
+    pass
+def Test_Case3():
+    pass
+def Test_Case4():
+    pass
+def Test_Case5():
+    pass
+if(__name__=="__main__"):
+    Test_Case1()
+    Test_Case2()
+    Test_Case3()
+    Test_Case4()
+    Test_Case5() 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+Number=eval(input("Enter the number:"))
+if(Number%2==0):
+    print("Even_Number:")
+else:
+    pass
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+Number=eval(input("Enter the number:"))
+if(Number%2==0):
+    pass
+else:
+    print("Odd_Number")
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex5:
+===
+import time 
+for x1 in range(10):
+    print(x1)
+    for y1 in range(10):
+        pass 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex6:
+===
+import time 
+for x1 in range(10):  (Outer for loop is pass but iterations happened)
+    pass
+    for y1 in range(10): # for each iteration of outer for loop inner for loop will execute.
+        print(y1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+

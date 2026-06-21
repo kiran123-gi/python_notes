@@ -1,0 +1,407 @@
+->Functional Programming Language:
+=================================
+
+Q1)What is Function?
+===================
+A function can be represent as piece of code or block of unit. The main objective  of
+functions is to provide the code reusability which means once write call any number of 
+times. In Python Programming Language we do have two types of functions which are as 
+follows                                          ======================
+
+->Predefine function(Built-in functions)
+->User define function
+
+->Predefine function:
+====================
+Predefine function can be represent as a function which is created at time of developing the Python Programming language then it is said to be Predefine
+function in Python.                               ======================================================================
+
+->print()   -> filter()
+->id()      -> map()
+->zip()     -> reduce()
+->eval()    -> min()
+
+
+->User define function:
+======================
+User define function can be represent as a function is created or developed by 
+developers/programmers then it is said to be User define function. In Python User_define
+function can define or declare using def keyword followed by the function_name.
+
+
+What is __name__=="__main__":
+============================
+It is a method in Python. The main objective of this method is to execute one or more then one functions or piece of code/block of unit Either directly or Indirectly(calling function with another function in oops).
+
+Note:
+=====
+Case 1:
+======
+With if __name__ == "__main__": # best approach
+# file: example1.py
+def greet(name):
+    print(f"Hello, {name}!")
+
+if __name__ == "__main__":
+    greet("Alice")
+
+Running directly (python example1.py) → Prints Hello, Alice!
+
+Importing (import example1) → Nothing runs automatically.
+You can still call example1.greet("Bob").
+
+Here, the code is safe to import. It only runs the greet("Alice") line when executed directly.
+
+Case 2:
+=======
+Without if __name__ == "__main__":
+# file: example2.py
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Alice")   # No protection
+
+
+Running directly (python example2.py) → Prints Hello, Alice!
+
+Importing (import example2) → ALSO prints Hello, Alice! immediately (unwanted side effect).
+Here, just importing the module executes the function — which is usually not what you want.
+
+Key Difference:
+==============
+With if __name__ == "__main__": → Code runs only when the file is executed directly. Safe to import.
+
+Without it → Code runs every time the file is imported, which can cause bugs, duplicated output, or unexpected behavior.
+
+
+
+def Function_Name():---->Called function
+          ------
+if(__name__=="__main__"):
+     Function_Name() ---->Calling function
+
+Note: In Python, to declare the function names should follow Use snake_case → all lowercase letters, with words separated by underscores.(best approach)
+----
+
+Ex1:
+===
+import time 
+def Test_Case1():
+    print("Welcome to Python for Functional Programming Language")
+if(__name__=="__main__"):
+    Test_Case1()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+def Test_Case1():
+    print("Welcome to Python for Functional Programming Language")
+if(__name__=="__main__"):
+    Test_Case1()
+    print()
+    Test_Case1()
+    print()
+    Test_Case1()
+    print()
+    Test_Case1()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Formal parameters
+->Actual parameters
+
+
+->Formal parameters:
+====================
+Formal parameters can be represent as  if we are using one or more than one
+variable as parameter at time of creating a function then it is said to  Formal parameters.
+========                         ===================
+->Actual parameters:
+===================
+->Actual parameters can be represent as if we are using one or more than 
+one value at the time of calling the functions then it is said to be Actual parameters.
+    =====                =====================
+Ex1:
+===
+import time 
+def Test_Product_Case1(Pid,Pname,Price,Company,M_date,Exp_date): # Formal Parameters
+    print("===Product_information===")
+    print("Pid is:",Pid)
+    print("Pname is:",Pname)
+    print("Price is:",Price)
+    print("Company is:",Company)
+    print("M_date is:",M_date)
+    print("Exp_date is:",Exp_date)
+if(__name__=="__main__"):
+    Test_Product_Case1(1001,"Mobile_1",23000,"Samsung","2025","2026")  # Actual Parameters
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+def Test_Product_Case1(Pid,Pname,Price,Company,M_date,Exp_date):
+    print("===Product_information===")
+    print("Pid is:",Pid)
+    print("Pname is:",Pname)
+    print("Price is:",Price)
+    print("Company is:",Company)
+    print("M_date is:",M_date)
+    print("Exp_date is:",Exp_date)
+if(__name__=="__main__"):
+    Test_Product_Case1(1001,"Mobile_1",23000,"Samsung","2025","2026")
+    print()
+    Test_Product_Case1(1002,"Mobile_2",24000,"Samsung","2026","2027")
+    print()
+    Test_Product_Case1(1003,"Mobile_3",26000,"Samsung","2028","2029")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+def Test_Case1(): #(reading the data from the keyboard)
+    Pid=int(input("Enter the Pid:"))
+    Pname=input("Enter the Pname:")
+    Price=float(input("Enter the Price:"))
+    Company=input("Enter the Company:")
+    print()
+    print("===Product_Details=====")
+    print(Pid," ",Pname," ",Price," ",Company)
+if(__name__=="__main__"):
+    Test_Case1()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+def Test_Case1(Pid,Pname,Price,Company):
+    Pid=int(input("Enter the Pid:"))
+    Pname=input("Enter the Pname:")
+    Price=float(input("Enter the Price:"))
+    Company=input("Enter the Company:")
+    print()
+    print("===Product_Details=====")
+    print(Pid," ",Pname," ",Price," ",Company)
+if(__name__=="__main__"):
+    Test_Case1(Pid=None,Pname=None,Price=None,Company=None) # none value will replaced with what we entered in terminal 
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex5:
+---
+import time
+def test_product_case(Pid,Pname,Price,Company):
+    Pid=int(input("Enter the Pid:"))
+    Pname=input("Enter the Pname:")
+    Price=float(input("Enter the Price:"))
+    Company=input("Enter the Company:")
+    print()
+    print("===Product_Details=====")
+    print(Pid," ",Pname," ",Price," ",Company)
+
+if(__name__=="__main__"):
+    test_product_case(Pid,Pname,Price,Company)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P: NameError: name 'Pid' is not defined
+---
+
+
+Working on return keyword:
+=========================
+->return is a keyword in Python. The main objective of return keyword a function can return another function.
+                                                                      ======================================
+->If we use return keyword inside a function that function must be called inside the print() function or Assign new variable.(# this is best practice).
+            ================================================================================================================
+->If we do not use return keyword inside a function then we called the function inside the print() function or Assign a new variable then we get output is None.(By default)                                                      ===================================================================================
+=================
+
+
+Ex1:
+===
+import time 
+def Test_Case1():
+    return "Welcome to First stage of recursion ..."
+if(__name__=="__main__"):
+    print(Test_Case1())
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+def Test_Case1():
+    return "Welcome to First stage of recursion ..."
+if(__name__=="__main__"):
+    X1=Test_Case1()
+    print(X1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+def Test_Case1():
+    print("Welcome to Generative_AI application Development")
+    print()
+    return "We need Python with AI Developers"
+if(__name__=="__main__"):
+    Test_Case1()
+    print()
+    Test_Case1()
+    print()
+    Test_Case1()
+    print()
+    Test_Case1()
+    print()
+    print(Test_Case1())
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+----
+Welcome to Generative_AI application Development
+
+
+Welcome to Generative_AI application Development
+
+
+Welcome to Generative_AI application Development
+
+
+Welcome to Generative_AI application Development
+
+
+Welcome to Generative_AI application Development
+
+We need Python with AI Developers
+
+End of an application
+
+
+Ex4:
+===
+import time 
+def Test_Case1():
+    print("Welcome to Generative_AI application Development")
+    print()
+if(__name__=="__main__"):
+    Test_Case1()
+    print()
+    Test_Case1()
+    print()
+    Test_Case1()
+    print()
+    Test_Case1()
+    print()
+    print(Test_Case1()) # (None because there is no return placed in function creation so that none is there)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+----
+
+Welcome to Generative_AI application Development
+
+
+Welcome to Generative_AI application Development
+
+
+Welcome to Generative_AI application Development
+
+
+Welcome to Generative_AI application Development
+
+
+Welcome to Generative_AI application Development
+
+None
+
+
+Ex5:
+===
+import time 
+def Test_Case1():
+    pass
+if(__name__=="__main__"):
+    print(Test_Case1())  #(None) is output
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex6:
+===
+import time 
+def Test_Case1(X1,X2):
+    print("X1_value is:",X1)
+    print()
+    print("X2_value is:",X2)
+    print()
+    return X1+X2
+if(__name__=="__main__"):
+    obj1=Test_Case1(10,90)
+    print("Sum is:",obj1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex7:
+===
+import time 
+def Test_Case1(X1,X2,X3):
+    return X1+X2*X3
+if(__name__=="__main__"):
+    a1=Test_Case1(10,20,30)
+    print("The result_set is:",a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex8:
+====
+import time 
+def Test_Case1(X1,X2,X3):
+    return X1+X2*X3
+if(__name__=="__main__"):
+    a1=Test_Case1(10,20)
+    print("The result_set is:",a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:  TypeError: Required 3 Postional arguments, only 2 given
+====
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,361 @@
+test1.py:
+========
+class Train_Information:
+    def __init__(self,tno,tname,arr_time,dept_time,date,source,destination):
+        self.tno=tno 
+        self.tname =tname 
+        self.arr_time=arr_time 
+        self.dept_time=dept_time 
+        self.date=date
+        self.source=source 
+        self.destination=destination 
+    def m1(self):
+        print("-----Train_Information----") 
+        print("Tno is:",self.tno)
+        print("Tname is:",self.tname)
+        print("Arr_time is:",self.arr_time) 
+        print("Dept_time is:",self.dept_time)
+        print("Date is:",self.date)
+        print("Source is:",self.source)
+        print("Destination is:",self.destination)
+
+
+test2.py:
+========
+import time 
+from test1 import * 
+import pickle
+f1=open("F7.txt","wb") # store the data in file in binary format(pickling)
+n=eval(input("Enter the number of rows:"))
+for x1 in range(n):
+    tno=int(input("Enter the tno:"))
+    tname=input("Enter the tname:")
+    arr_time=input("Enter the arr_time:")
+    dept_time=input("Enter the dept_time:")
+    date=input("Enter the date:")
+    source=input("Enter the source:")
+    destination=input("Enter the destination:")
+    t1=Train_Information(tno,tname,arr_time,dept_time,date,source,destination)
+    pickle.dump(t1,f1) # t1 is object, f1 is filename(binary data is created)
+print("Pickling_Process is done ....")
+print()
+f1.close()
+print()		
+time.sleep(3)
+print("End of an application")
+
+
+test3.py:
+========
+import time 
+from test1 import * 
+import pickle 
+f1=open("F7.txt","rb")
+while True: # while loop is used to read the more number of data
+    try:
+        obj1=pickle.load(f1)
+        obj1.m1() 
+    except EOFError as e:
+        print("Exception_Name is:",e)
+        break # to break the loop
+    print()
+f1.close()  # compulsory file will be closed
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Tname is: HE
+Arr_time is: 11:30 AM
+Dept_time is: 12:00 PM
+Date is: 11/10/2025
+Source is: Hyderabad
+Destination is: AP
+
+-----Train_Information-----
+Tno is: 54321
+Tname is: AP E
+Arr_time is: 10:00 AM
+Dept_time is: 1:30 PM
+Date is: 05/09/2025
+Source is: AP
+Destination is: Hyderabad
+
+-----Train_Information-----
+Tno is: 9876
+Tname is: ME
+Arr_time is: 8:30 AM
+Dept_time is: 2:00 PM
+Date is: 24/05/2025
+Source is: Mumbai
+Destination is: Hyderabad
+
+Exception_Name is: Ran out of input
+
+End of an application
+
+Note:
+=====
+-> In pickling and unpickling the data stored in files in binary format.
+                               ========================================
+-> In Picking write mode is used to store the data in a file.(wb)
+              ==========
+-> In unpickling read mode is used to read the data from the file.(rb)
+                 =========
+
+Working on csv files:(Excel format tables like rows and columns):
+================================================================
+Python supports csv module. It is a predefine module in Python. The main objective of csv module is to work on csv files and their data/information as per
+                                                                                    ======================================================================
+the application reqn. Inside the csv module we do have following predefine functions are there.
+                             =======================================================
+
+->writer():It is used to write the csv file.
+                      =====================
+->reader():It is used to read the csv file.
+                      ====================
+->writerow():It is used to create a new csv file with their data/information.
+                        ====================================================
+
+Ex1:
+===
+import time 	
+import csv              # compulsory used to get the borders of the csv file(import the csv module)
+with open("F1.csv","w",newline="") as f1: # automatically file is closed
+    obj1=csv.writer(f1)
+    obj1.writerow(["Eid","Ename","Esal","Design","Company"]) # used to create a new csv file.
+    n=eval(input("Enter the number of rows:"))
+    for x1 in range(n):
+        Eid=int(input("Enter the Eid:"))
+        Ename=input("Enter the Ename:")
+        Esal=float(input("Enter the Esal:"))
+        Design=input("Enter the Design:")
+        Company=input("Enter the Company:")
+        obj1.writerow([Eid,Ename,Esal,Design,Company])
+    print()
+    print("A csv file is created successfully ...")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+In a file data is created like this
+Eid,Ename,Esal,Design,Company
+1001,Mobile_1,23000.0,Python Developer,TCS
+1002,Mobile_2,24000.0,Full Stack Developer,Capgemini
+1003,Mobile_3,25000.0,Python with AI Developer,HCL
+
+
+Ex2:
+===
+import time 
+import csv 
+with open("F1.csv","r",newline="") as f1:
+    obj1=csv.reader(f1) # reading the csv file without using pandas (here we use reader())
+    print(obj1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo15.py
+<_csv.reader object at 0x00000187BF2BD0A0>
+
+End of an application
+
+Ex3:
+===
+import time 
+import csv 
+with open("F1.csv","r",newline="") as f1:
+    obj1=csv.reader(f1)
+    obj2=list(obj1) # the data in list format(convert the writer object in list to get actual data)
+    print(obj2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+[['Eid', 'Ename', 'Esal', 'Design', 'Company'] ['1001', 'Mobile_1', '23000.0', 'Python Developer', 'TCS'] ['1002', 'Mobile_2', '24000.0', 'Full Stack Developer', 'Capgemini'] ['1003', 'Mobile_3', '25000.0', 'Python with AI Developer', 'HCL']]
+
+End of an application
+
+Note:
+=====
+A csv file is a two dimensional data.
+              ==================
+
+Ex4:
+===
+import time 
+import csv 
+with open("F1.csv","r",newline="") as f1:
+    obj1=csv.reader(f1) # here we will get the reader object
+    obj2=list(obj1)     # covert the reader object into list
+    for x1 in obj2: # two dimensional so using two for loops  
+        for x2 in x1:
+            print(x2,end=" ")
+        print()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Eid
+Ename
+Esal
+Design
+Company
+1001
+Mobile_1
+23000.0
+Python Developer
+TCS
+1002
+Mobile_2
+24000.0
+Full Stack Developer
+Capgemini
+1003
+Mobile_3
+25000.0
+Python with AI Developer
+HCL
+
+End of an application
+
+Note:
+=====
+A csv file is a two dimensional format only.
+   ===================================
+
+->Zipping and Unzipping in Python:
+=================================
+
+Zipping:(to convert one or more than one files in zip folder for write using the zipping)
+========
+           Python supports Zipping methodology. It is process or methodology to convert one or more than one any files into zip_folder_format. The main                                     
+                                                      =======================================================================================
+objective of zipping methodology in Python to decrease the size of the file. To implement zipping methodology in Python we do have a module name zipfile 
+             ==============================================================
+inside the zipfile module we do have a class named as ZipFile('File_name','mode',ZIP_DEFLATED).
+==============================================================================================
+
+Ex1:
+===
+import time 
+from zipfile import * 
+f1=ZipFile("zip_1.zip","w",ZIP_DEFLATED)
+f1.write("number.txt") # these files are created.
+f1.write("otp.txt")
+f1.write("email.txt")
+print()
+print("A Zip_Folder is created successfully")
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+A Zip_Folder is created successfully
+
+End of an application
+
+In that Visual Studio Code we have
+zip_1.zip file is created.
+
+ ->Unzipping:(to read the files with their content)
+=============
+            Python supports Unzipping. It is process or methodology to read the files with their content from the zip_folder. In Python we do have a module 
+                                             ==============================================================================                         
+named as zipfile inside zipfile module we do have ZipFile(file_name,m,ZIP_STORED).
+=================================================================================
+
+namelist():Converts the Python Objects into List_Form.
+                        =============================
+
+Ex1:
+===
+import time 
+from zipfile import * 
+f1=ZipFile("zip_1.zip","r",ZIP_STORED)
+res1=f1.namelist() # to get the names of the files
+print(res1)
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+['number.txt', 'otp.txt', 'email.txt']
+
+End of an application
+
+
+Ex2:
+===
+import time 
+from zipfile import * 
+f1=ZipFile("zip_1.zip","r",ZIP_STORED)
+res1=f1.namelist() # python files in list format
+for x1 in res1:
+    print("File_Name is:",x1)
+    print("----------------")
+    f2=open(x1,'r')  # to read the data from the file first open the file with mode in one variable then perform the read() function
+    x3=f2.read() 
+    print(x3)
+    print()
+print()
+print("Complete files with their_information read successfully")
+print()
+f1.close()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+File_Name is: number.txt
+-----------------
++91-8765432191
++91-8762432192
++91-8765432193
++91-8765432194
++91-8765432195
+
+File_Name is: otp.txt
+-----------------
+123456
+876540
+654321
+876542
+987210
+
+
+File_Name is: email.txt
+-----------------
+abc@gmail.com
+Abc@gmail.com
+ABC@gmail.com
+aBC@gmail.com
+
+Complete files with their_information read successfully
+
+End of an application
+   
+Note:
+=====
+-> Zipping -> convert one or more than one files into zip folder format.(write mode)
+
+-> Unzipping -> to read the files with their content in zip folder format by using namelist() function to get all the files in list format.(read mode)
+                By using the for loop we can access all the files one by one.
+           
+    

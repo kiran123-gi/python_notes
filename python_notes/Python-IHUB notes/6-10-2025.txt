@@ -1,0 +1,273 @@
+Assertion:
+==========
+           Python supports Assertions. Assertion is nothing but implementing the debugging operations. Debugging can be represent as find and fix the errors as per the application reqn.                        =================================================                             ==========================
+
+In Python Programming Language we do have two types of assertions which are as follows:
+                                          =======================
+->Simple Assertion
+->Augmented Assertion
+
+
+In real world applications assertion can be implemented in following area's:
+===========================================================================
+->Assertion can be implemented in Development Phase 
+->Assertion can be implemented in Testing Phase
+->Assertion cannot be implemented in Production Phase
+
+In Python Programming Language we do have a reserved keyword named as assert to implement assertion in Python.
+                                            =======================================================
+->Simple Assertion:
+==================
+                  Simple Assertion can be represent as "displaying an assertion error". 
+                                                       ==============================
+->Augmented Assertion:
+======================
+                  Augmented Assertion can be represent as "displaying an assertion error with meaning full message".
+                                                          ========================================================
+Ex1:
+===
+import time 
+Eid=1001 
+print()
+Eid>1001  
+# this line we get problem(1001 is not greater than 1001) but PVM executes the code line by line and not display the error(It's not correct for developers for developing the application)
+print("Eid is:",Eid)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+
+Eid is: 1001
+
+End of an application
+
+Ex2:
+===
+import time 
+Eid=1001 
+print()
+assert Eid>1001 # This is called Simple assertion (to display an assertion error by using assert keyword)
+print("Eid is:",Eid) # not execute this line when using assert keyword when error occurs it does not execute other statements
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+
+Traceback (most recent call last):
+  File "demo13.py", line 4, in <module>
+    assert Eid>1001
+AssertionError
+
+Ex3:
+===
+import time 
+Eid=1001 
+print()
+assert Eid>1001,"Dear User How 1001 > 1001 sorry ...." # This is called Augmented assertion(to display an assertion error with meaning full message)
+print("Eid is:",Eid)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ File "demo13.py", line 4, in <module>
+    assert Eid>1001,"Dear User How 1001 > 1001 sorry ...."
+AssertionError: Dear User How 1001 > 1001 sorry ....
+
+Developer's Code:
+================
+import time 
+def Test_Square_Case1(X1):
+    return X1**X1 # To perform square root(wrong use exponential here)
+if(__name__=="__main__"):
+    print(Test_Square_Case1(2))
+    print()
+    print(Test_Square_Case1(3))
+    print()
+    print(Test_Square_Case1(4))
+    print()
+    print(Test_Square_Case1(5))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+4
+
+27
+
+256
+
+3125
+
+End of an application
+
+Note:
+=====
+But we get the squares of each number so output is wrong.
+
+Tester's Code:
+=============
+import time 
+def Test_Square_Case1(X1):
+    return X1**X1 
+assert Test_Square_Case1(3)==9," Square of 3 is 9" # Tester's code(displaying the assertion error with meaning full message)
+assert Test_Square_Case1(4)==16," Square of 4 is 16"
+assert Test_Square_Case1(5)==25," Square of 5 is 25"
+if(__name__=="__main__"):
+    print(Test_Square_Case1(2))
+    print()
+    print(Test_Square_Case1(3))
+    print()
+    print(Test_Square_Case1(4))
+    print()
+    print(Test_Square_Case1(5))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+File "demo13.py", line 4, in <module>
+    assert Test_Square_Case1(3)==9,"Square of 3 is 9"
+AssertionError: Square of 3 is 9
+
+Developer's Code:
+================
+import time 
+def Test_Square_Case1(X1):
+    return X1*X1 # this is correct code to display the output of squares of each number
+assert Test_Square_Case1(3)==9," Square of 3 is 9"
+assert Test_Square_Case1(4)==16," Square of 4 is 16"
+assert Test_Square_Case1(5)==25," Square of 5 is 25"
+if(__name__=="__main__"):
+    print(Test_Square_Case1(2))
+    print()
+    print(Test_Square_Case1(3))
+    print()
+    print(Test_Square_Case1(4))
+    print()
+    print(Test_Square_Case1(5))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+4
+
+9
+
+16
+
+25
+
+End of an application
+
+Developer's Code:
+================
+import time 
+def Test_Add_Case1(X1,X2):
+    return X1*X2 # to perform addition so developers code is wrong so test the code and display an assertion error
+if(__name__=="__main__"):
+    print(Test_Add_Case1(10,20))
+    print()
+    print(Test_Add_Case1(20,30))
+    print()
+    print(Test_Add_Case1(15,10))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+200
+
+600
+
+150
+
+End of an application
+
+Tester' Code :
+=============
+import time 
+def Test_Add_Case1(X1,X2):
+    return X1*X2 
+assert Test_Add_Case1(10,20)==30,"Sum is 10+20=30"
+assert Test_Add_Case1(20,30)==50,"Sum is 20+30=50"
+assert Test_Add_Case1(15,10)==25,"Sum is 15+10=25"
+if(__name__=="__main__"):
+    print(Test_Add_Case1(10,20))
+    print()
+    print(Test_Add_Case1(20,30))
+    print()
+    print(Test_Add_Case1(15,10))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ File "demo13.py", line 4, in <module>
+    assert Test_Add_Case1(10,20)==30,"Sum is 10+20=30" # condition false then assertion will display
+AssertionError: Sum is 10+20=30             # display the first assertion error and stop the execution
+
+Developer's Code:
+=================
+import time 
+def Test_Add_Case1(X1,X2):
+    return X1+X2 
+assert Test_Add_Case1(10,20)==30,"Sum is 10+20=30"
+assert Test_Add_Case1(20,30)==50,"Sum is 20+30=50"
+assert Test_Add_Case1(15,10)==25,"Sum is 15+10=25"
+if(__name__=="__main__"):
+    print(Test_Add_Case1(10,20))
+    print()
+    print(Test_Add_Case1(20,30))
+    print()
+    print(Test_Add_Case1(15,10))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+30
+
+50
+
+25
+
+End of an application
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

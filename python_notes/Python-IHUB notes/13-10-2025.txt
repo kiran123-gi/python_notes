@@ -1,0 +1,518 @@
+Object Serialization and Object Deserialization:
+===============================================
+
+Object Serialization:
+====================
+                     Python supports Object Serialization. It is the Process or methodology to convert the Python Object into JavaScript JSON Object. In 
+                                                                                            ========================================================
+Python we do have a module named as json module inside the json module we do have a function named as dump(object,filename).
+                    =======================================================================================================
+
+
+Python Objects                                                                                                  JavaScript JSON 
+================================================================================================================================
+Int,Float                                                                                                        Number 
+True/False                                                                                                     true/false 
+List/Tuple/Set                                                                                               	an array
+Dict                                                                                                            an object
+None                                                                                                              null
+=================================================================================================================================
+
+
+Ex1:
+===
+import time 
+import json
+D1={}
+D1['Pid']=1001 
+D1['Pname']="Mobile_1"
+D1['Price']=23000.0 
+D1['Company']="Samsung"
+D1['Pro_Status']=True 
+D1['Pro_Avail']=None 
+with open("F11.txt","w") as f:
+    json.dump(D1,f)  # here not assign a variable
+    print("OS is done successfully")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+OS is done successfully
+
+End of an application  # A new file is created and stores the data in json format like this({"Pid": 1001, "Pname": "Mobile_1", "Price": 23000, "Company": "Samsung", "Pro_Status": true, "Pro_Avail": null})
+                       #(lowercase)      #(null)
+
+Object Deserialization:
+=======================
+            Python supports Object Deserialization. It is process or methodology to  convert the JSON Object into Python Object then it is said to be Object 
+                                                          ==================================================================================================
+Deserialization. In Python we do have a module named as json module inside the json module we do have a function named as load(f).
+===============                       ===========================================================================================
+
+
+Ex1:
+===
+import time 
+import json
+D1={}
+D1['Pid']=1001 
+D1['Pname']="Mobile_1"
+D1['Price']=23000.0 
+D1['Company']="Samsung"
+D1['Pro_Status']=True 
+D1['Pro_Avail']=None 
+with open("F11.txt","r") as f: # for the above file also perform the object deserialization(with open("F3.txt","r") as f)
+    a1=json.load(f)  # here w can assign a variable
+    print(a1)
+    print()
+    print(type(a1))
+    print()
+    for x1,x2 in a1.items():
+        print(x1,"---",x2)
+    print()
+    print("Object Deserialization is done successfully....")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+{'Pid': 1001, 'Pname': 'Mobile_1', 'Price': 23000, 'Company': 'Samsung', 'Pro_Status': True, 'Pro_Avail': None}
+
+<class 'dict'>
+
+Pid --- 1001
+Pname --- Mobile_1
+Price --- 23000
+Company --- Samsung
+Pro_Status --- True
+Pro_Avail --- None
+
+Object Deserialization is done successfully
+
+End of an application
+
+Note:
+=====
+-> Object Serialization -> write mode(dump(obj,filename) function)
+
+-> Object Deserialization -> read mode(load(filename) function)
+
+
+Exception handling in Python:
+============================
+In Programming Language we do have two types of Errors which are as follows:
+                                   ===================
+->Syntax Error 
+->Runtime Error(An exception)
+
+
+->Syntax Error:
+==============
+             Syntax Error can be represent as if we are not following the rules of any programming language then it is said to be Syntax Error.
+                          =================================================================================
+Ex1:
+===
+import time 
+str1=input("Enter the String_Object:")
+if(str1=="A")  # here column is missing so we get syntax error
+     print(str1,": It is uppercase character")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+  File "test1.py", line 3
+    if(str1=="A")
+                ^
+SyntaxError: invalid syntax
+
+
+->Runtime Error(An exception):
+=============================
+Runtime error is also known an exception. An exception/Run time error can be represent as unexpected or unwanted events that disturb the flow of execution then it is said to be Runtime Error/An exception.                     ====================================================================================
+
+
+Note:
+====
+       An exception can be occurred via Memory management/By end user.
+
+
+What is an exception in Python:
+==============================
+An Exception is a class in Python. The main objective of an exception is to provide the graceful termination or normal termination.
+                 =======                                                 =========================================================
+
+
+Ex1:
+===
+import time 
+print('Python Developer')
+print()
+print('Full Stack Python Developer')
+print()
+print('AI Engineer')
+print()
+print('Python with Generative AI Developer')
+print()
+print(1000//0) # here we get ZeroDivisionError then rest of the statements are not executed.
+print()
+print("JavaScript Developer")
+print()
+print("SQL/PLSQL Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Python Developer
+
+Full Stack Python Developer
+
+AI Engineer
+
+Python with Generative AI Developer
+
+Traceback (most recent call last):
+  File "test1.py", line 10, in <module>
+    print(1000//0)
+ZeroDivisionError: integer division or modulo by zero
+
+C:\Users\Admin\Desktop>
+
+
+Working with try|except block:
+=============================
+
+try:
+=== 
+     try is a keyword in Python. The main objective of try block is to put the all risky code/application logic inside the try block.
+                                                       =============================================================================
+except:
+=====
+         except is keyword in Python. The main objective of except block is to provide the graceful termination/normal termination as per the application reqn.                                                     ===============================================================================================
+
+try:
+    -----
+except:
+      -----
+
+
+Ex1:
+===
+import time 
+try:
+    X1=int(input("Enter the value of X1:"))
+    X2=int(input("Enter the value of X2:"))
+    res1=X1//X2 
+    print("The result_set is:",res1)
+except BaseException as e:
+    print("Exception_Name is:",e)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Enter the value of X1:20
+Enter the value of X2:10
+The result_set is: 2
+
+End of an application
+
+Enter the value of X1:1000
+Enter the value of X2:0
+Exception_Name is: integer division or modulo by zero
+
+End of an application
+
+
+Ex2:
+===
+import time 
+try:
+    X1=int(input("Enter the value of X1:"))
+    X2=int(input("Enter the value of X2:"))
+    res1=X1//X2 
+    print("The result_set is:",res1)
+except Exception as e: # same as BaseException
+    print("Exception_Name is:",e)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Enter the value of X1:1000
+Enter the value of X2:0
+Exception_Name is: integer division or modulo by zero
+
+End of an application
+
+Ex3:
+===
+import time 
+try:
+    X1=int(input("Enter the value of X1:"))
+    X2=int(input("Enter the value of X2:"))
+    res1=X1//X2 
+    print("The result_set is:",res1)
+except ArithmeticError as e: # same as BaseException,Exception,ArithemticEror
+    print("Exception_Name is:",e)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Enter the value of X1:1000
+Enter the value of X2:0
+Exception_Name is: integer division or modulo by zero
+
+End of an application
+
+
+Ex4:
+===
+import time 
+try:
+    X1=int(input("Enter the value of X1:"))
+    X2=int(input("Enter the value of X2:"))
+    res1=X1//X2 
+    print("The result_set is:",res1)
+except ZeroDivisionError: # (to display a meaningful message we don't use "e")
+    print(X2," : Dear User how can we divide a number with 0 ....")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Enter the value of X1:1000
+Enter the value of X2:0
+0  : Dear User how can we divide a number with 0 ....
+
+End of an application
+
+
+Q1)Can we use more then one except block with single try block?
+==============================================================
+Yes, we can use more then one except block with single try block. The main objective of this approach is to display the meaningful output for application
+=========================================================================================================================================================
+development.
+===========
+
+try:
+   ---
+except:
+     ---
+except:
+     ---
+except:
+        ----
+
+
+Ex1:
+===
+import time 
+try:
+    X1=int(input("Enter the value of X1:"))
+    X2=int(input("Enter the value of X2:"))
+    res1=X1//X2 
+    print("The result_set is:",res1)
+except ArithmeticError: # python is interpreted programming language so first we write ArithmeticError
+    print("ArithmeticError ...")
+except ZeroDivisionError:
+    print("ZeroDivisionError ...")
+except ValueError:
+    print(" ValueError ...")
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+Enter the value of X1:1000
+Enter the value of X2:0
+ArithmeticError ...
+
+End of an application
+
+Ex2:
+===
+import time 
+try:
+    X1=int(input("Enter the value of X1:"))
+    X2=int(input("Enter the value of X2:"))
+    res1=X1//X2 
+    print("The result_set is:",res1)
+except ZeroDivisionError:
+    print("ZeroDivisionError ...")
+except ArithmeticError:
+    print("ArithmeticError ...")
+except ValueError: # ValueError will be display why we divide the number with string like this (1000/ten)
+    print(" ValueError ...")
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+Enter the value of X1:1000
+Enter the value of X2:ten
+ ValueError ...
+
+End of an application
+
+Working on default except block:
+================================
+Default except can be represent as if we are using except block with no exception class then it is  said to be default except block. While working with 
+                                   ================================================================================================
+default except block default except block must be in the last position.
+                     =================================================      
+
+Ex1:
+===
+import time 
+try:
+    X1=int(input("Enter the value of X1:"))
+    X2=int(input("Enter the value of X2:"))
+    res1=X1//X2 
+    print("The result_set is:",res1)
+except ZeroDivisionError:
+    print("ZeroDivisionError ...")
+except:  # default exception with no exception class is not placed in the middle(always placed in the last position)
+    print(" ValueError ...")
+except ArithmeticError: # except with exception class
+    print("ArithmeticError ...")
+print()
+time.sleep(3)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+  File "test1.py", line 8
+    print("ZeroDivisionError ...")
+         ^
+SyntaxError: default 'except:' must be last
+
+C:\Users\Admin\Desktop>
+
+Ex2:
+===
+import time 
+try:
+    X1=int(input("Enter the value of X1:"))
+    X2=int(input("Enter the value of X2:"))
+    res1=X1//X2 
+    print("The result_set is:",res1)
+except ZeroDivisionError:
+    print("ZeroDivisionError ...")
+except ArithmeticError:
+    print("ArithmeticError ...")
+except:
+    print("ValueError ...")  # here we don't get syntax error(default except is placed in last position)
+print()
+time.sleep(3)
+print("End of an application")
+
+
+Q2)Can we use more then one exception classes  with single except block?
+========================================================================
+Yes 
+
+
+Ex1:
+===
+import time 
+try:
+    X1=int(input("Enter the value of X1:"))
+    X2=int(input("Enter the value of X2:"))
+    res1=X1//X2 
+    print("The result_set is:",res1)
+except(ArithmeticError,ZeroDivisionError,ValueError as e): # here we use inside "as e" so we get 
+# (use more than one exception classes in single except block(when use multiple exceptions in except block place "as e" outside of exception classes))
+    print("Exception_Name is:",e)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+File "demo17.py", line 7
+    except(ArithmeticError,ZeroDivisionError,ValueError as e):
+                                                         ^
+SyntaxError: invalid syntax
+
+Ex2:
+==
+import time 
+try:
+    X1=int(input("Enter the value of X1:"))
+    X2=int(input("Enter the value of X2:"))
+    res1=X1//X2 
+    print("The result_set is:",res1)
+except(ArithmeticError,ZeroDivisionError,ValueError) as e: # this is the correct way to write multiple exception classes in a single except block
+    print("Exception_Name is:",e)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Enter the value of X1:1000
+Enter the value of X2:0
+Exception_Name is: integer division or modulo by zero
+
+End of an application
+
+
+Working on finally block:
+========================
+finally is a keyword in Python. Finally block will be executed if the exception is handled or not handled except one case if we use os._exit(0)(PVM will be shutdown). The main objective of finally block is meant cleaning activity/resource deallocation.                             ==============================
+=========      ================================================================================
+
+os._exit(0) ----> PVM will be shutdown (to perform os we need to import the os module)
+
+0 ---->status code
+
+Note:
+====
+      status code can be 0/Positive number/Negative number as well.
+      ============================================================
+
+try:
+   ---
+except:
+     ---
+finally:
+     ----
+
+Note:
+=====
+Finally block is always executed if an exception occurs or not occurred in a try block.
+                                    ===================================================
+
+
+
+
+
+
+
+
+
+
+                                                                                                                        

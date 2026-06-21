@@ -1,0 +1,390 @@
+Ex1:
+===
+import time 
+def Test_Case1(X1,X2):
+    return X1+X2 # only addition will be performed
+    return X1*X2 
+    return X1/X2 
+    return X1//X2 
+    return X1-X2 
+    return X1%X2 
+    return X1**X2 
+if(__name__=="__main__"):
+    print(Test_Case1(10,5))
+    print()
+    print(Test_Case1(100,20))
+    print()
+    print(Test_Case1(50,5))
+    print()
+    print(Test_Case1(30,3))
+    print()
+    print(Test_Case1(90,9))
+    print()
+    print(Test_Case1(1000,2))
+print()
+time.sleep(2)
+print("End of an application")
+
+Note: In Python, inside function we place only one return keyword.
+====
+
+Ex2:
+===
+import time 
+def Test_Case1(X1,X2):
+    return (X1+X2,X1*X2,X1/X2,X1//X2,X1-X2,X1%X2,X1**X2)
+if(__name__=="__main__"):
+    obj1=Test_Case1(10,5)
+    print(obj1)
+    print()
+    print(type(obj1))  # tuple datatype
+    print()
+    for obj2 in obj1:
+        print(obj2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+While working with functional programming Language we do have following 
+types of arguments
+
+->Positional argument
+->Default argument
+->Keyword argument
+->Variable length argument 
+->Keyword variable length argument
+
+
+->Positional argument:
+=====================
+Positional arguments can be represent as It is combination of formal parameters 
+and actual parameters. Positional argument work based on positions as per  the
+application reqn.
+
+Ex1:
+===
+import time 
+def Test_Case1(X1,X2,X3):  # here used variables
+    print("X1_value is:",X1)
+    print()
+    print("X2_value is:",X2)
+    print()
+    print("X3_value is:",X3)
+if(__name__=="__main__"):
+    Test_Case1(101,102,103) # here pass values
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+def Test_Case1(X3,X2,X1):
+    print("X1_value is:",X1)
+    print()
+    print("X2_value is:",X2)
+    print()
+    print("X3_value is:",X3)
+if(__name__=="__main__"):
+    Test_Case1(101,102,103)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Default argument:
+==================
+Default argument can be represent as if we are using one or more than one 
+formal parameters with their values then it is said to be Default argument.
+
+Note:
+====
+     While working with default argument. Default argument must be placed last position
+otherwise we will get the syntax error.
+
+
+Ex1:
+===
+import time 
+def Test_Student_Case1(Sid=1001,Sname,Subject,Mark):  
+(# Default arguments always placed last position after the non-default arguments.(both in formal and actual))
+    print("====Student_Details=====")
+    print("Sid is:",Sid)
+    print("Sname is:",Sname)
+    print("Subject is:",Subject)
+    print("Marks are:",Mark)
+if(__name__=="__main__"):
+    Test_Student_Case1("Jessica_1","Python with Generative AI",75)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+  File "test1.py", line 2
+    def Test_Student_Case1(Sid=1001,Sname,Subject,Mark):
+                          ^
+SyntaxError: non-default argument follows default argument
+
+C:\Users\Admin\Desktop>
+
+Ex2:
+===
+import time 
+def Test_Student_Case1(Subject,Mark,Sid=1001,Sname="Jessica_1"):
+    print("====Student_Details=====")
+    print("Sid is:",Sid)
+    print("Sname is:",Sname)
+    print("Subject is:",Subject)
+    print("Marks are:",Mark)
+if(__name__=="__main__"):
+    Test_Student_Case1("Python with Generative AI",75)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+def Test_Student_Case1(Sid=1001,Sname="Jessica_1",Subject="Python with AI",Mark=87):
+    print("====Student_Details=====")
+    print("Sid is:",Sid)
+    print("Sname is:",Sname)
+    print("Subject is:",Subject)
+    print("Marks are:",Mark)
+if(__name__=="__main__"):
+    Test_Student_Case1()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+def Test_Student_Case1(Sid=1001,Sname="Jessica_1",Subject="Python with AI",Mark=87):
+    print("====Student_Details=====")
+    print("Sid is:",Sid)
+    print("Sname is:",Sname)
+    print("Subject is:",Subject)
+    print("Marks are:",Mark)
+if(__name__=="__main__"):
+    Test_Student_Case1(1002,"Jessica_2","Python with Agentic AI",93)   
+(# here updated values are printed which means actual parameter values stored in default parameters)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P: 
+==== 
+====Student_Details=====
+Sid is: 1002
+Sname is: Jessica_2
+Subject is: Python with Agentic AI
+Marks are: 93
+
+End of an application
+
+Ex5:
+===
+import time 
+def Test_Case1(X1,X2,X3=100):
+    return X1+X2+X3 
+if(__name__=="__main__"):
+    obj1=Test_Case1(10,20)
+    print("Sum is:",obj1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex6:
+===
+import time 
+def Test_Case1(X1,X2,X3=100):
+    return X1+X2+X3 
+if(__name__=="__main__"):
+    obj1=Test_Case1(10,20,30)
+    print("Sum is:",obj1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex7:
+===
+import time 
+def Test_Case1(X1=15,X2=15,X3=20):
+    return X1+X2+X3 
+if(__name__=="__main__"):
+    obj1=Test_Case1()
+    print("Sum is:",obj1)   (# output is 50)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex8:
+===
+import time 
+def Test_Case1(X1=15,X2=15,X3=20):
+    return X1+X2+X3 
+if(__name__=="__main__"):
+    obj1=Test_Case1(1,2,3)  # (output is 6)
+    print("Sum is:",obj1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Keyword argument:
+==================
+            Keyword argument can be represent as if we are using one or more than 
+one actual parameters with values then it is said to be Keyword argument. 
+
+Note:
+====
+(Keyword arguments given in actual parameters).
+(Default arguments given in formal parameters but placed last position after non-default arguments).
+
+Ex1:
+===
+import time 
+def Test_Employees_Case1(Eid,Ename,Esal,Company):
+    print("===Employees_Details===")
+    print("Eid is:",Eid)
+    print("Ename is:",Ename)
+    print("Esal is:",Esal)
+    print("Company is:",Company)
+if(__name__=="__main__"):
+    Test_Employees_Case1(Eid=1001,Ename="Rahul_1",Esal=23000,Company="HCL")
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+def Test_Product_Case1(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samung"):
+    print("====Product_Details=====")
+    print(Pid," ",Pname," ",Price," ",Company)
+if(__name__=="__main__"):
+    Test_Product_Case1(Pid=1002,Pname="Mobile_2",Price=25000,Company="Samsung_1")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Variable length argument:
+==========================
+Variable length argument can be represent as * followed by the variable_name. The main 
+objective of variable length argument is to read zero or more than one number of argument
+and perform the operations. Variable length argument return the data in Tuple format.(by default)
+
+
+Ex1:
+===
+import time 
+def Test_Case1(*X1):
+    print(X1)
+if(__name__=="__main__"):
+    Test_Case1()  # zero arguments
+    print()
+    Test_Case1(1000)
+    print()
+    Test_Case1(1000,2000)
+    print()
+    Test_Case1(1000,2000,3000)
+    print()
+    Test_Case1(1000,2000,3000,4000)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+===
+()
+
+(1000,)
+
+(1000, 2000)
+
+(1000, 2000, 3000)
+
+(1000, 2000, 3000, 4000)
+
+End of an application
+
+
+Ex2:
+===
+import time 
+def Test_Case1(*X1):
+    for obj1 in X1:
+        print(obj1)
+   
+if(__name__=="__main__"):
+    Test_Case1()
+    print()
+    Test_Case1(1000)
+    print()
+    Test_Case1(1000,2000)
+    print()
+    Test_Case1(1000,2000,3000)
+    print()
+    Test_Case1(1000,2000,3000,4000)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+def Test_Case1(*X1):
+    S1=0 
+    for a1 in X1:
+        S1=S1+a1 
+    print("Sum of arguments is:",S1)
+if(__name__=="__main__"):
+    Test_Case1()
+    print()
+    Test_Case1(1000)
+    print()
+    Test_Case1(1000,2000)
+    print()
+    Test_Case1(1000,2000,3000)
+    print()
+    Test_Case1(1000,2000,3000,4000)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+def Test_Case1(*X1):
+    for obj1 in X1:
+        print(obj1)
+if(__name__=="__main__"):
+    Test_Case1(1001,"Mobile_1",23000,"Samsung")
+    print()
+    Test_Case1(1002,"Mobile_2",24000,"Samsung")
+    print()
+print("End of an application")
+
+
+->Keyword variable length argument:
+==================================
+Keyword variable length argument can be represent as ** followed by the variable_name. The 
+main objective keyword variable length argument is represent the data in Dict format or
+key and value format and perform the operations as per the application reqn.
+
+   
+   
+   

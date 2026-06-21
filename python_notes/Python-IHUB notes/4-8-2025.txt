@@ -1,0 +1,387 @@
+CLA in Python:
+==============
+Python supports CLA which stands for Command line argument. CLA or command line
+argument can be represent as if we are using one or more then one arguments at time of 
+executing the Python Script or Program then it is said to be CLA in Python. To implement
+CLA in Python we do have a module named as sys module inside the sys module we do have a 
+variable named as argv variable
+
+->argv variable stores the data in List not an array
+->While working with argv variable file is placed at indexing position and
+all arguments are bydefault string type.
+->While working with argv variable indexing is applicable
+->While working with argv variable slice operator is applicable
+->All argv arguments by default string we need typecasting as per the application
+reqn
+->If you want to read full name with spaces we must use "" not ''.  Ex:  python myscript.py "John Doe"(✅) or if we use python myscript.py 'John Doe'(❌) (it will print as it is like 'John Doe' with quotes).
+
+
+Ex1:
+===
+import time 
+from sys import * or import sys
+print(argv)   or   # print(sys.argv)
+print()
+print(type(argv))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+from sys import * 
+print(argv)
+print()
+print(type(argv))
+print()
+print("====Using_Indexing====")
+print(argv[0])
+print(argv[1])
+print(argv[2])
+print(argv[3])
+print(argv[4])
+print(argv[5])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+from sys import * 
+print(argv)
+print()
+print(type(argv))
+print()
+print("====Using_Slice_Operator====")
+print(argv[1:])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+from sys import * 
+print(argv)
+print()
+print(type(argv))
+print()
+print("====+====")
+print(argv[1]+argv[2]+argv[3])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+from sys import * 
+print(argv)
+print()
+print(type(argv))
+print()
+print("====+====")
+print(int(argv[1]+argv[2]+argv[3]))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex6:
+==
+import time 
+from sys import * 
+print(argv)
+print()
+print(type(argv))
+print()
+print("====+====")
+print(int(argv[1])+int(argv[2])+int(argv[3]))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex7:
+===
+import time 
+from sys import * 
+print(argv)
+print()
+print(type(argv))
+print()
+S1=0 
+for x1 in argv[1:]:
+    S1=S1+x1 
+print("Sum of list is:",S1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex7:
+===
+import time 
+from sys import * 
+print(argv)
+print()
+print(type(argv))
+print()
+S1=0 
+for x1 in argv[1:]:
+    x2=int(x1)
+    S1=S1+x2  
+print("Sum of list is:",S1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex8:
+===
+import time 
+from sys import * 
+print("My Full_Name is:",argv[1])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Comprehension:
+================
+Python supports Comprehensions. Comprehension can be represent as if we are
+using one or more then one expression with one or more then one condition then it is said to 
+be Comprehension. Comprehension is applicable for following  data types
+
+->List Comprehension
+->Tuple Comprehension
+->Set Comprehension
+->Dict Comprehension
+
+
+->List Comprehension:
+====================
+
+Ex1:
+===
+import time
+L1=[x*x for x in range(1,15)]
+print(L1)
+print()
+print(type(L1))
+print()
+for x2 in L1:
+    print("Square of a number is:",x2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time
+L1=[x*x for x in range(1,15) if x%2==0]
+print(L1)
+print()
+print(type(L1))
+print()
+for x2 in L1:
+    print("Square of a number is:",x2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time
+L1=[x*x+10000 for x in range(1,15) if x%2==0]
+print(L1)
+print()
+print(type(L1))
+print()
+for x2 in L1:
+    print("Square of a number is:",x2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time
+L1=[x*x+10000 for x in range(1,15) if x%2==0]
+print(L1)
+print()
+print(type(L1))
+print()
+for x2 in L1:
+    print("Square of a number is:",x2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Tuple Comprehension:
+======================
+Python supports Tuple Comprehension. It returns the Generator Object and Generator class.
+
+Ex1:
+===
+import time
+T1=(y1*y1 for y1 in range(1,11))
+print(T1)
+print()
+print(type(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+<generator object <genexpr> at 0x0000024A72C0B9A8>
+
+<class 'generator'>
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+Ex2:
+===
+import time
+T1=(y1*y1 for y1 in range(1,11))
+print(*T1)
+print()
+print(type(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time
+T1=(y1*y1 for y1 in range(1,11))
+for x1 in T1:
+    print(x1)
+print()
+print(type(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Set Comprehension:
+===================
+
+Ex1:
+===
+import time
+S1={x1+100 for x1 in range(1,11)}
+print(S1)
+print()
+print(type(S1))
+print()
+for x1 in S1:
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time
+S1={x1+100 for x1 in range(1,11) if x1%2==1}
+print(S1)
+print()
+print(type(S1))
+print()
+for x1 in S1:
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+->Dict Comprehension:
+=====================
+
+Ex1:
+===
+import time
+D1={obj1:obj1*obj1 for obj1 in range(5,21)}
+print(D1)
+print()
+print(type(D1))
+print()
+print("Number","===","Square of Number")
+for a1,a2 in D1.items():
+    print(a1,"===",a2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time
+D1={obj1:obj1*obj1 for obj1 in range(5,21) if obj1%2==0}
+print(D1)
+print()
+print(type(D1))
+print()
+print("Number","===","Square of Number")
+for a1,a2 in D1.items():
+    print(a1,"===",a2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time
+D1={obj1:obj1*obj1 for obj1 in range(5,21) if obj1%2==1}
+print(D1)
+print()
+print(type(D1))
+print()
+print("Number","===","Square of Number")
+for a1,a2 in D1.items():
+    print(a1,"===",a2)
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time
+D1={obj1:obj1*obj1+1000 for obj1 in range(5,21) if obj1%2==1}
+print(D1)
+print()
+print(type(D1))
+print()
+print("Number","===","Square of Number")
+for a1,a2 in D1.items():
+    print(a1,"===",a2)
+print()
+time.sleep(2)
+print("End of an application")
+
+Interview_Question:
+=============
+Q1)What is List Comprehension explain with various examples?
+Q2)What is Dict Comprehension explain with various examples?
+Q3)What is the difference between List(ex: shopping list) and Dict(ex: item:price) Comprehension?
+
+Note:
+=====
+By default tuple comprehension returns the generator object.
+
+
+

@@ -1,0 +1,365 @@
+->Immutable Object(State_less Object) & Mutable Object(State_full Object):
+=========================================================================
+
+Immutable Object(State_less Object):
+====================================
+Once we create an object we can not make the changes or we cannot modify the Python objects then it is said to Immutable object(State_Less Object).Following
+data types are Immutable objects in Python.
+
+->Integer data type
+->Floating data type
+->Complex data type
+->Boolean data type
+->String data type
+->Tuple data type
+->Bytes data type
+->Frozenset data type
+
+
+Ex1:
+===
+import time 
+str1="software Developer"
+print("====Before_Immutable_Operations====")
+print(str1)
+print()
+print(type(str1))
+print()
+print("====After_Immutable_Operations====")
+str1[0]="S"
+print(str1)
+print()
+print(type(str1))
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+C:\Users\Admin\Desktop>Python test1.py
+====Before_Immutable_Operations====
+software Developer
+
+<class 'str'>
+
+====After_Immutable_Operations====
+Traceback (most recent call last):
+  File "test1.py", line 9, in <module>
+    str1[0]="S"
+TypeError: 'str' object does not support item assignment
+
+C:\Users\Admin\Desktop>
+
+
+Mutable Object(State_Full Object):
+=================================
+Once we create an object we can make the changes or we can modify the Python Object as per the application reqn. Following data types are Mutable object in Python which are as follows
+
+->List data type
+->Set data type
+->Dict data type
+->Bytearray data type
+
+
+->List data type:
+================
+Python supports List data type. The main objective of List data type if you want to represent one or more then one objects or group of objects as a single entity then we can go with List data type. In Python we can define or declare List data type using [] and list().
+
+Ex1:
+===
+import time 
+L1=[]
+print(L1)
+print()
+print(type(L1))
+print()
+L2=list()
+print(L2)
+print()
+print(type(L2))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+L1=[1001]
+print(L1)
+print()
+print(type(L1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+L1=[1001,1002,1003]
+print(L1)
+print()
+print(type(L1))
+print()
+time.sleep(2)
+print("End of an application")
+
+Properties List data type:
+=========================
+->Insertion is preserved
+->Duplicate objects are allowed
+->Heterogeneous objects are allowed
+->List is a Mutable Object
+->List is Dynamic or Growable
+->Indexing and Slice operator is applicable
+
+
+->Insertion is preserved(Input_Data==Output_Data):
+==================================================
+
+Ex1:
+===
+import time 
+L1=eval(input("Enter the List_Data:"))
+print(L1)
+print()
+print(type(L1))
+print()
+print("====Fetching_List_Objects===")
+for x1 in L1:
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+Enter the List_Data:[1,2,3,4,5,6,7]
+[1, 2, 3, 4, 5, 6, 7]
+
+<class 'list'>
+
+====Fetching_List_Objects===
+1
+2
+3
+4
+5
+6
+7
+
+End of an application
+
+
+->Duplicate objects are allowed:
+===============================
+
+Ex2:
+===
+import time 
+L1=eval(input("Enter the List_Data:"))
+print(L1)
+print()
+print(type(L1))
+print()
+print("====Fetching_List_Objects===")
+for x1 in L1:
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the List_Data:[1,2,3,4,5,6,7,1,2,3]
+[1, 2, 3, 4, 5, 6, 7, 1, 2, 3]
+
+<class 'list'>
+
+====Fetching_List_Objects===
+1
+2
+3
+4
+5
+6
+7
+1
+2
+3
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+
+->Heterogeneous objects are allowed:
+===================================
+
+Ex1:
+===
+import time 
+L1=eval(input("Enter the List_Data:"))
+print(L1)
+print()
+print(type(L1))
+print()
+print("====Fetching_List_Objects===")
+for x1 in L1:
+    print(x1)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+C:\Users\Admin\Desktop>Python test1.py
+Enter the List_Data:[1001,"Jessica_1",29000.0,"Application Developer","TCS"]
+[1001, 'Jessica_1', 29000.0, 'Application Developer', 'TCS']
+
+<class 'list'>
+
+====Fetching_List_Objects===
+1001
+Jessica_1
+29000.0
+Application Developer
+TCS
+
+End of an application
+
+->List is a Mutable Object(State_Full Object):
+=============================================
+
+Ex1:
+===
+import time 
+L1=['A','B','C','D','E']
+print("====Before_Mutable_Operations=====")
+print(L1)
+print()
+print(type(L1))
+print()
+print("====After_Mutable_Operations======")
+L1[0]="Apple"
+L1[1]="Bannana"
+L1[2]="Carrot"
+L1[3]="Dragon_Fruit"
+L1[4]="Eggs"
+print(L1)
+print()
+print(type(L1))
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+====Before_Mutable_Operations=====
+['A', 'B', 'C', 'D', 'E']
+
+<class 'list'>
+
+====After_Mutable_Operations======
+['Apple', 'Bannana', 'Carrot', 'Dragon_Fruit', 'Eggs']
+
+<class 'list'>
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+
+->List is a Dynamic or Growable:
+===============================
+List data type is a Dynamic or Growable which means we can increase or decrease the length of the list using following functions:
+                                                           ===========================================
+->append():It is used to add only one object at time
+->remove():It is used to remove only one object at time
+
+Ex1:
+===
+import time 
+L1=[]
+print(L1)
+print()
+print("===Adding_Product_Details===")
+L1.append(1001,"Mobile_1")
+print(L1)
+
+
+OUTPUT:
+======
+[]
+
+===Adding_Product_Details===
+Traceback (most recent call last):
+  File "test1.py", line 6, in <module>
+    L1.append(1001,"Mobile_1")
+TypeError: append() takes exactly one argument (2 given)
+
+
+Ex1:
+===
+import time 
+L1=[]
+print(L1)
+print()
+print("===Adding_Product_Details===")
+L1.append(1001)
+L1.append("Mobile_1")
+L1.append(25000.0)
+L1.append("Samsung")
+print(L1)
+print()
+print("====Removing_Objects====")
+L1.remove(1001)
+L1.remove("Mobile_1")
+L1.remove(25000.0)
+L1.remove("Samsung")
+print(L1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Indexing and slice operator is applicable for List data type:
+==============================================================
+
+Ex1:
+===
+import time 
+L1=[1001,"Laptop_1",93000.0,"Dell"]
+print()
+print("====Product_Details====")
+print("Pid is:",L1[0])
+print("Pname is:",L1[1])
+print("Price is:",L1[2])
+print("Company is:",L1[3])
+print()
+print("====Using_Slice_Operator====")
+print(L1[0:])
+print()
+print(L1[::-1])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+
+
+
+
+
+
+
+
+
+
+

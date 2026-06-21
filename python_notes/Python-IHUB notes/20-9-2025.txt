@@ -1,0 +1,273 @@
+Composition and Aggregation:
+===========================
+
+Composition:
+===========
+Composition is a also known Strong relationship. The relationship between an instance variable and object is called Composition/Strong relationship.
+                            ===================                             ======================================================================
+Aggregation:
+===========
+Aggregation is also known as Weak relationship. The relationship between a static variable and object is called Aggregation/Weak relationship.
+                             =================                             ==================================================================
+
+Ex1:
+===
+import time 
+class Product_Details:
+    Company_Name="Samsung" # static variable
+    def __init__(self):
+        self.Pid=1001   # instance variables
+        self.Pname="Mobile_1"
+        self.Price=23000.0 
+    def m1(self):
+        print("===Product_Details===")
+        print("Pid is:",self.Pid)
+        print("Pname is:",self.Pname)
+        print("Price is:",self.Price)
+p1=Product_Details() # (relationship between instance variables and object is called Strong Relationship/Composition)
+p1.m1()
+print("Company_Name is:",Product_Details.Company_Name) 
+# static variables can be accessed by class name(relationship between static variables and object is called Aggregation/Weak Relationship)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+====Product_Details====
+Pid is: 1001
+Pname is: Mobile_1
+Price is: 23000.0
+Company is: Samsung
+
+End of an application
+
+->Inheritance:
+==============
+Python supports Inheritance. It is the process or methodology to extend from one class to another class as per the application reqn. The main objective of Inheritance is to provide the code reusability. In Python Programming Language we do have following types of Inheritance which are as follows:
+               ===============================
+
+->Single Inheritance
+->Multilevel Inheritance
+->Hierarchical Inheritance
+->Multiple Inheritance
+->Hybrid Inheritance
+
+
+->Single Inheritance:
+====================
+Python supports Single Inheritance. It is the process or methodology to extend from one parent class to one child class then it is said to be Single Inheritance. Following is the syntax for Single Inheritance:                   ========================================
+
+
+class A_class:
+        -----
+class B_class(A_class): # (B_class extends A_class properties and methods)
+          -----
+
+
+Ex1:
+===
+import time 
+class A_class:  # A_class
+    def m1(self): 
+        print("It is a Parent_class ...")
+class B_class(A_class): # B_class extends A_class only one sub_class is called a single inheritance.
+    def m2(self):
+        print("It is a Child_class ...")
+a1=A_class()
+a1.m1()
+print()
+b1=B_class()
+b1.m1()
+b1.m2()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+It is a Parent_class ...
+
+It is a Parent_class ...
+It is a Child_class ...
+
+End of an application
+
+->Multilevel Inheritance:
+======================== 
+Python supports Multi_level Inheritance. It is the process or methodology to extend from one class to another continuously as per the application reqn then it is said  Multi_Level Inheritance.                                                  ======================================                            Following is the syntax for Multilevel Inheritance which are as follows:
+
+class A_class:
+       ----
+class B_class(A_class):
+       ----
+class C_class(B_class):
+           ----
+class D_class(C_class):
+            -----
+class E_class(D_class):
+          -----
+
+
+Ex1:
+===
+import time 
+class A_class: # A_class
+    def m1(self):
+        print("A_class Implementation")
+class B_class(A_class): # B_class extends A_class(in JavaScript)
+    def m2(self):
+        print("B_class Implementation")
+class C_class(B_class):  # C_class extends B_class ...... is called multilevel inheritance.
+    def m3(self):
+        print("C_class Implementation")
+class D_class(C_class):
+    def m4(self):
+        print("D_class Implementation")
+class E_class(D_class):
+    def m5(self):
+        print("E_class Implementation")
+a1=A_class()
+a1.m1()
+print()
+b1=B_class()
+b1.m1()
+b1.m2()
+print()
+c1=C_class()
+c1.m1()
+c1.m2()
+c1.m3()
+print()
+d1=D_class()
+d1.m1()
+d1.m2()
+d1.m3()
+d1.m4()
+print()
+e1=E_class()
+e1.m1()
+e1.m2()
+e1.m3()
+e1.m4()
+e1.m5()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+A_class Implementation
+
+A_class Implementation
+B_class Implementation
+
+A_class Implementation
+B_class Implementation
+C_class Implementation
+
+A_class Implementation
+B_class Implementation
+C_class Implementation
+D_class Implementation
+
+A_class Implementation
+B_class Implementation
+C_class Implementation
+D_class Implementation
+E_class Implementation
+
+End of an application
+
+Ex2:
+===
+import time 
+class A_class:
+    def m1(self):
+        print("A_class Implementation")
+class B_class(A_class):
+    def m2(self):
+        print("B_class Implementation")
+class C_class(B_class):
+    def m3(self):
+        print("C_class Implementation")
+class D_class(C_class):
+    def m4(self):
+        print("D_class Implementation")
+class E_class(D_class):
+    def m5(self):
+        print("E_class Implementation")
+e1=E_class()
+e1.m1()
+e1.m2()
+e1.m3()
+e1.m4()
+e1.m5()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+A_class Implementation
+B_class Implementation
+C_class Implementation
+D_class Implementation
+E_class Implementation
+
+End of an application
+
+
+->Hierarchical Inheritance:(More than one child classes with single parent class)
+===========================
+Python supports Hierarchical Inheritance. It is the process or methodology to extend from one parent class into more than one child classes then it is said to be Hierarchical Inheritance.                                                           ==================================================
+
+Syntax:
+=======
+
+class Father_Class:
+          -----
+class Son_1(Father_Class):
+          -----
+class Son_2(Father_Class):
+             -----
+
+
+Ex1:
+===
+import time 
+class Father_Class: # parent class
+    def m1(self):
+        print("Father_Class Implementation")
+class Son_1(Father_Class): # child1 class inherits parent class
+    def m2(self):
+        print("Son_1 class Implementation")
+class Son_2(Father_Class):  # child2 class inherits parent class
+    def m3(self):
+        print("Son_2 class Implementation")
+f1=Father_Class()
+f1.m1()
+print()
+s1=Son_1()
+s1.m1()
+s1.m2()
+print()
+s2=Son_2()
+s2.m1()
+s2.m3()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Father_Class Implementation
+
+Father_Class Implementation
+Son_1 class Implementation
+
+Father_Class Implementation
+Son_2 class Implementation
+
+End of an application
+

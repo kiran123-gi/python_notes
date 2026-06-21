@@ -1,0 +1,442 @@
+->Static method:
+===============
+->Static method can be define or declare using @staticmethod decorator.
+                                               =======================
+ Syntax:         @staticmethod
+ =======         def m3(): # (for static method we do not require parameter)
+                     ----
+->The main objective of Static method is meant for general utility purpose or instance use.
+                                                   =======================================
+->We can access the Static method using following ways:
+    
+                                    ->Using Object reference variable
+                                    ->Using Class name
+
+Ex1:
+===
+import time 
+class A_class:
+    @staticmethod 
+    def m3():
+        print("Static_Method Implementation ...")
+a1=A_class()
+a1.m3()
+print()
+A_class.m3()
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+Static_Method Implementation ...
+
+Static_Method Implementation ...
+
+End of an application
+
+Ex2:
+===
+import time 
+class Add_class:
+    @staticmethod 
+    def m2(X1,X2):
+        print("Sum is:",X1+X2)
+a1=Add_class()
+print()
+a1.m2(120,180)
+print()
+Add_class.m2(200,300)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Sum is: 300
+
+Sum is: 500
+
+End of an application
+
+Note:
+=====
+While working with static method we must explicitly pass arguments if required.
+
+Ex3:
+===
+import time 
+class A_class:
+    def __init__(self):
+        print("This is constructor_Block")
+    def m1(self):
+        print("This is Instance_Method")
+    @classmethod 
+    def m2(cls):
+        print("This is Class_Method")
+    @staticmethod 
+    def m3():
+        print("This is Static_Method")
+a1=A_class()  # once object is created then constructor will be executed only once
+print()
+a1.m1()       # Instance method is accessed by using object reference variable
+print()
+a1.m2()
+A_class.m2()  # class method can be accessed by both object and class name
+print()
+a1.m3()
+A_class.m3()  # static method can also be accessed by both object and class name
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+This is Constructor_Block
+
+This is Instance_Method
+
+This is Class_Method
+This is Class_Method
+
+This is Static_Method
+This is Static_Method
+
+End of an application
+
+Ex4:
+===
+import time 
+class Product_Class:
+    def __init__(self):  # constructor_method is only used for declare the variables or application variables.
+        self.Pid=1001    # (this is called instance variable)
+        self.Pname="Mobile_1"
+        self.Price=25000.0 
+        self.Company="Samsung"
+    def m1(self):         # Instance method is used for writing the business logic
+        print("===Product_Information====")
+        print("Pid is:",self.Pid)
+        print("Pname is:",self.Pname)
+        print("Price is:",self.Price)
+        print("Company is:",self.Company)
+p1=Product_Class()
+p1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+===Product_Information
+Pid is: 1001
+Pname is: Mobile_1
+Price is: 25000.0
+Company is: Samsung
+
+End of an application
+
+Ex5:
+===
+import time 
+class Product_Class:
+    def __init__(self,Pid,Pname,Price,Company): # here we define all arguments as parameters  
+        self.Pid=Pid       # here we do not give values give that parameter name(instance variable)
+        self.Pname=Pname
+        self.Price=Price
+        self.Company=Company
+    def m1(self):
+        print("===Product_Information====")
+        print("Pid is:",self.Pid)
+        print("Pname is:",self.Pname)
+        print("Price is:",self.Price)
+        print("Company is:",self.Company)
+p1=Product_Class(1001,"Mobile_1",27000,"Samsung")  # here we are passing values
+p1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+===Product_Information
+Pid is: 1001
+Pname is: Mobile_1
+Price is: 25000.0
+Company is: Samsung
+
+End of an application
+
+Ex6:
+===
+import time 
+class Product_Class:
+    def __init__(self,Pid,Pname,Price,Company):
+        self.Pid=Pid 
+        self.Pname=Pname
+        self.Price=Price
+        self.Company=Company
+    def m1(self):
+        print("===Product_Information====")
+        print("Pid is:",self.Pid)
+        print("Pname is:",self.Pname)
+        print("Price is:",self.Price)
+        print("Company is:",self.Company)
+p1=Product_Class(1001,"Mobile_1",27000,"Samsung")  # for every object product information is printed
+p1.m1()
+print()
+p2=Product_Class(1002,"Mobile_2",29000,"Samsung")
+p2.m1()
+print()
+p3=Product_Class(1003,"Mobile_3",31000,"Samsung")
+p3.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+===Product_Information
+Pid is: 1001
+Pname is: Mobile_1
+Price is: 25000.0
+Company is: Samsung
+
+===Product_Information
+Pid is: 1002
+Pname is: Mobile_2
+Price is: 27000.0
+Company is: Samsung
+
+===Product_Information
+Pid is: 1003
+Pname is: Mobile_3
+Price is: 29000.0
+Company is: Samsung
+
+End of an application
+
+Ex7:
+===
+import time 
+class Employee_Class:
+    def __init__(self):
+        self.Eid=int(input('Enter the Eid:'))  # reading the data from the keyboard
+        self.Ename=input('Enter the Ename:')
+        self.Esal=float(input('Enter the Esal:'))
+        self.Company=input('Enter the Company:')
+    def m1(self):
+        print("===Employee_Details===")
+        print(self.Eid," ",self.Ename," ",self.Esal," ",self.Company)
+e1=Employee_Class()
+e1.m1()  # accessing the instance method by object
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Enter the Eid:1001
+Enter the Ename:Jessica_1
+Enter the Esal:25000.0
+Enter the Company:TCS
+====Employee_Details====
+1001   Jessica_1   25000.0   TCS
+
+End of an application
+
+Ex8:
+===
+import time 
+class Employee_Class:
+    def __init__(self,Eid,Ename,Esal,Company): 
+(# initially none value then automatically updated the data reading from the keyboard(this concept also used in functional programming)
+        self.Eid=int(input('Enter the Eid:'))
+        self.Ename=input('Enter the Ename:')
+        self.Esal=float(input('Enter the Esal:'))
+        self.Company=input('Enter the Company:')
+    def m1(self):
+        print("===Employee_Details===")
+        print(self.Eid," ",self.Ename," ",self.Esal," ",self.Company)
+e1=Employee_Class(Eid=None,Ename=None,Esal=None,Company=None) 
+(# here we do not declare none value to that Eid variable we get NameError: name 'Eid' is not defined)
+e1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Enter the Eid:1001
+Enter the Ename:Jessica_1
+Enter the Esal:25000.0
+Enter the Company:TCS
+====Employee_Details====
+1001   Jessica_1   25000.0   TCS
+
+End of an application
+
+Ex9:
+===
+import time 
+class A_class:
+    def __init__(self):
+        self.obj1=1200 
+        self.obj2=1600 
+        self.res1=self.obj1+self.obj2  # here print the value
+        print(self.res1)
+a1=A_class()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+2800
+
+End of an application
+
+Ex10:
+====
+import time 
+class A_class:
+    def __init__(self):
+        self.obj1=1200 
+        self.obj2=1600 
+        self.res1=self.obj1+self.obj2 
+        return self.res1  # so here when we use return keyword that value is not returned 'int' only return 'None' value.
+      
+a1=A_class()
+print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+TypeError: __init__() should return None, not 'int'
+
+Note:
+=====
+That's why constructor method is used only for declaring the variables or application variables.
+
+
+Ex11:
+====
+import time 
+class A_class:
+    def __init__(self): # declaring variables
+        self.obj1=1200 
+        self.obj2=1600 
+    def m1(self):  # instance method is used for writing the business logic only(this is correct approach)
+        self.res1=self.obj1+self.obj2 
+        print("Sum is:",self.res1)  # writing separate this is also acceptable
+a1=A_class()
+a1.m1()
+print()
+time.sleep(2)
+print('End of an application')
+
+O/P:
+====
+Sum is: 2800
+
+End of an application
+
+Ex12:
+====
+import time 
+class A_class:
+    def __init__(self):
+        self.obj1=1200 
+        self.obj2=1600 
+    def m1(self):
+        self.res1=self.obj1+self.obj2
+        return self.res1   # this is also working fine
+        
+a1=A_class()
+print("Sum is:",a1.m1())  # when we use return keyword we can call the instance method inside print or assign variable to it.
+print()       (# we can write this in another way a = a1.m1())
+time.sleep(2)
+print('End of an application')
+
+O/P:
+====
+Sum is: 2800
+
+End of an application
+
+While working with Object oriented Programming Language we do have following types of
+variables:
+=====================================================================================
+->Instance variable or non static variable
+->Static variable 
+->Local variable 
+->Default variable
+
+
+->Instance variable or non static variable:
+===========================================
+We can define or declare instance variable or non static variable inside the class using self followed by variable name and outside the class using object reference variable.                                               ========================================================================================
+===================
+
+Instance variable can be define or declare in the following methods:
+===================================================================
+->Inside the constructor using self followed by the variable_name 
+->Inside the Instance method(Non static method) using self followed by the variable_name
+->Outside the Class using Object reference variable 
+
+
+->Defining or declaring
+->Accessing or Printing
+->Deleting 
+->Updating 
+
+
+__dict__:
+=========
+         It is a method in Python which is used to represent the data in key and value format.
+                                                                         ====================
+
+->Defining or declaring a instance variable/non static variable:(by using self):
+===============================================================================
+
+Ex1:
+===
+import time 
+class A1_class:
+    def __init__(self):
+        self.A1=1001 # instance variables created inside the class constructor method
+        self.A2=1002 
+        self.A3=1003 
+        self.A4=1004
+    def m1(self):
+        self.B1=2001 # instance variables created inside the class instance method
+        self.B2=2002 
+        self.B3=2003 
+        self.B4=2004
+a1=A1_class()
+print(a1.__dict__) # constructor method called data should stored in key and value format in dict
+print()
+a1.m1()
+print(a1.__dict__) # instance method variables stored in key and value format in dict
+a1.C1=3001  # instance variables created outside of class
+a1.C2=3002 
+a1.C3=3003 
+a1.C4=3004 
+print(a1.__dict__)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+{'A1': 1001, 'A2': 1002, 'A3': 1003, 'A4': 1004}
+
+{'A1': 1001, 'A2': 1002, 'A3': 1003, 'A4': 1004, 'B1': 2001, 'B2': 2002, 'B3': 2003, 'B4': 2005}
+
+{'A1': 1001, 'A2': 1002, 'A3': 1003, 'A4': 1004, 'B1': 2001, 'B2': 2002, 'B3': 2003, 'B4': 2005, 'C1': 3001, 'C2': 3002, 'C3': 3003, 'C4': 3004}
+
+End of an application
+
+
+

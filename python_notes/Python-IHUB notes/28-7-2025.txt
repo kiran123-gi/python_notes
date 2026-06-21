@@ -1,0 +1,577 @@
+Dict data type:
+===============
+Python supports Dict data type. The main objective of dict data type if you want to represent one or more then one object or group of objects as single entity as a key and value pair.In Python Dict data type can be define or declare using {} and dict().
+
+Ex:
+===
+D1={key:value}
+
+Ex1:
+===
+import time 
+D1={}
+print(D1," ",type(D1))
+print()
+D2=dict()
+print(D2," ",type(D2))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+D1={"Pid":1001,"Pname":"Mobile_1","Price":23000,"Company":"Samsung"}
+print(D1)
+print()
+print(type(D1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+D1={'Pid':1001,'Pname':"Mobile_1",'Price':23000,'Company':"Samsung"}
+print(D1)
+print()
+print(type(D1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+D1={Pid:1001,'Pname':"Mobile_1",'Price':23000,'Company':"Samsung"}
+print(D1)
+print()
+print(type(D1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+D1={'Pid':1001,'Pname':"Mobile_1",'Price':23000,'Company':"Samsung"}
+print(D1)
+print()
+print(type(D1))
+print()
+print("====Updating_Dict====")
+D1['M_date']="21/2/2025"
+D1['Exp_Date']="21/2/2026"
+print(D1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex6:
+===
+import time 
+D1={'Pid':1001,'Pname':"Mobile_1",'Price':23000,'Company':"Samsung"}
+print(D1)
+print()
+print(type(D1))
+print()
+print("====Product_Information====")
+print("Pid is:",D1['Pid'])
+print("Pname is:",D1['Pname'])
+print("Price is:",D1['Price'])
+print("Company is:",D1['Company'])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex7:
+===
+import time 
+D1={'Pid':1001,'Pname':"Mobile_1",'Price':23000,'Company':"Samsung",'Pid':1002}
+print(D1)
+print()
+print(type(D1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex8:
+===
+import time 
+D1={1:1001,2:1002,3:1003,4:1004}
+print(D1)
+print()
+print(type(D1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex9:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print(D1)
+print()
+print(type(D1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+While working with Dict data type we do have following predefine functions
+which are as follows
+
+->keys()
+->values()
+->items()
+->copy()
+->clear()
+->popitem()
+->pop()
+->get()
+->update()
+->sorted()
+
+->keys():
+========
+              It is used to fetch the keys from the dict data type as per the
+application reqn.
+
+Ex1:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print(D1)
+print()
+print(type(D1))
+print()
+print("====Keys====")
+for x1 in D1.keys():
+    print(x1)
+print()
+print(D1.keys())
+print()
+time.sleep(2)
+print("End of an application")
+
+->values():
+==========
+           It is used to fetch the values from the dict data type
+
+
+Ex1:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print(D1)
+print()
+print(type(D1))
+print()
+print("====Values====")
+for x1 in D1.values():
+    print(x1)
+print()
+print(D1.values())
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->items():
+=======
+               It is used  to fetch the key and values at time as per the application
+reqn.
+
+Ex1:
+==
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print(D1)
+print()
+print(type(D1))
+print()
+print("====Keys|Values====")
+for a1,a2 in D1.items():
+    print(a1,"===",a2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print(D1)
+print()
+print(type(D1))
+print()
+print("====Keys|Values====")
+for a1 in D1.items():
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print(D1)
+print()
+print(type(D1))
+print()
+print("====Keys|Values====")
+print(D1.items())
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->copy():
+=======
+                It is used to copy the complete key & values from one dict to another
+dict data type.
+
+Ex1:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print("Before_Operations:",D1)
+print()
+D2=D1.copy()
+print("After_Operations:",D2)
+print()
+time.sleep(2)
+print("End of an application")
+
+->clear():
+======
+            It is used to clear the complete dict data as per the application 
+reqn
+
+Ex1:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print("Before_Operations:",D1)
+print()
+D2=D1.clear()
+print("After_Operations:",D2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print("Before_Operations:",D1)
+print()
+D1.clear()
+print("After_Operations:",D1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->popitem():
+=========
+             It is used to remove/delete the last key and value pair as per the
+application reqn.
+
+Ex1:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print("Before_Operations:",D1)
+print()
+D2=D1.popitem()
+print("Deleted key|value are:",D2)
+print()
+print("After_Operations:",D1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->pop():
+=====
+          It is a predefine function in Python. The main objective of pop() function is to remove particular key and values from the dict data type
+
+Ex1:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print("Before_Operations:",D1)
+print()
+D2=D1.pop("Pname")
+print("Deleted key|value are:",D2)
+print()
+print("After_Operations:",D1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->get():
+======
+         It is used to get the values from the dict data type by passing the parameter as key.
+
+Ex1:
+===
+import time 
+D1=dict(Pid=1001,Pname="Mobile_1",Price=23000,Company="Samsung")
+print(D1)
+print()
+print(type(D1))
+print()
+print("Price is:",D1['Price'])
+print()
+D2=D1.get('Price') 
+print("Price is:",D2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->update():
+========
+                   It is used to update one or more then one key and value pair as per the application reqn.
+                                 ==============================================
+Ex1:
+===
+import time 
+D1={}
+print(D1)
+print()
+D1.update({"Pid":1001})
+print(D1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+D1={}
+print(D1)
+print()
+D1.update({"Pid":1001,"Pname":"Mobile_1","Price":23000})
+print(D1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+->sorted():
+===========
+          It is used to sort the 
+                         ->keys
+                          ->values
+                          ->both key and values as well
+             from ascending to decending order
+
+
+Ex1:
+===
+import time 
+D1={5:123,3:121,0:45,2:23}.keys()
+print(D1)
+print()
+D2=sorted(D1)
+print(D2)
+print()
+D2=sorted(D1,reverse=True)
+print(D2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+D1={5:123,3:121,0:45,2:23}.values()
+print(D1)
+print()
+D2=sorted(D1)
+print(D2)
+print()
+D2=sorted(D1,reverse=True)
+print(D2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+D1={5:123,3:1212121,0:4521,2:23}.items()
+print(D1)
+print()
+D2=sorted(D1)
+print(D2)
+print()
+D2=sorted(D1,reverse=True)
+print(D2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Bytes data type:
+=================
+Python supports Bytes data type. The main objective of Bytes data type if you
+want to work on audio/video/semi structure file then we can go with Bytes data type.
+Bytes data type is a immutable object.
+
+
+Note:
+====
+       While working with Bytes data type the range must be from (0 to 256-1)=255
+
+
+Ex1:
+===
+import time 
+L1=[101,102,103,104,105,2500,1,2,3,4,5]
+res1=bytes(L1)
+print(res1)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Traceback (most recent call last):
+  File "test1.py", line 3, in <module>
+    res1=bytes(L1)
+ValueError: bytes must be in range(0, 256)
+
+C:\Users\Admin\Desktop>
+
+
+Ex2:
+===
+import time 
+L1=[101,102,103,104,105,255,1,2,3,4,5]
+res1=bytes(L1)
+print(res1)   # get the result in encrypted format
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+L1=[101,102,103,104,105,255,1,2,3,4,5]
+res1=bytes(L1)
+print(*res1)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+L1=[101,102,103,104,105,255,1,2,3,4,5]
+res1=bytes(L1)
+for x1 in res1:
+    print(x1)
+print()
+print(type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+L1=[101,102,103,104,105,255,1,2,3,4,5]
+res1=bytes(L1)
+print("====Before_Immutable_Object=====")
+print(res1)
+print()
+print(*res1)
+print()
+print(type(res1))
+print()
+print("====After_Immutable_Operations====")
+res1[0]=111 
+res1[1]=112
+res1[2]=113 
+print(res1)
+print()
+print(*res1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Bytearray data type:
+=====================
+Python supports Bytearray data type. It is exactly same as Byte data type
+
+           ->Bytes data type is a immutable object
+           ->Bytearray data type is mutable object
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+   
+
+
+
+
+
+         
+
+
+
+
+
+ 
+   
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,166 @@
+Web Scraping in Python:
+=======================
+                       Python supports Web Scarping. It is the process or methodology to fetch the real time application data from real world applications. 
+                              =====================     ==================================================================================================
+To implement Web Scarping in Python we do have a module named as urllib, urllib.request.
+   ====================================================================================
+
+Ex1:
+===
+import time 
+import re 
+import urllib 
+import urllib.request
+obj1=['https://www.amazon.in/'] # pass the url of what site is accessing that url
+for x1 in obj1:
+    print("Searching_for:",x1)
+    print("---------------------")
+    obj2=urllib.request.urlopen(x1)
+    obj3=obj2.read()  
+# whenever we want to extract the data from real time applications means websites or ecommerce that data is in bytes format.
+    obj4=re.findall("<title>.*</title>",str(obj3),re.I) # so here we convert that data in string format                                                                
+    print(obj4[0]) # means we get the title of the amazon services
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Searching_for: https://www.amazon.in/
+-------------------------------------
+<title>Online Shopping site in India: Shop Online for Mobiles, Books, Watches, Shoes and More - Amazon.in</title>
+
+End of an application
+
+
+
+Ex2:
+===
+import time 
+import re 
+import urllib 
+import urllib.request
+obj1=['https://www.amazon.in/']
+for x1 in obj1:
+    print("Searching_for:",x1)
+    print("---------------------")
+    obj2=urllib.request.urlopen(x1)
+    obj3=obj2.read()
+    print(obj3)
+    print()
+    print(type(obj3))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Searching_for: https://www.amazon.in/
+-------------------------------------
+lots of data we get in bytes
+
+<class 'bytes'>
+
+End of an application
+
+
++91 8106961963 ---->regex object ---->[+]{1}[9]{1}[1]{1}[' '][6-9]{1}\d{9}
+
+
+Ex3:
+===
+import time 
+import re 
+import urllib 
+import urllib.request
+obj1=['https://qualitythought.in/contact-us/']
+for x1 in obj1:
+    print("Searching_for:",x1)
+    print("---------------------")
+    obj2=urllib.request.urlopen(x1)
+    obj3=obj2.read()
+    obj4=re.findall("[+]{1}[9]{1}[1]{1}[' '][6-9]{1}\d{9}",str(obj3),re.I) # the data get inside the list because using findall() function
+    for x3 in obj4:
+        print(x3)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+=====
+Searching_for: https://qualitythought.in/contact-us/
+----------------------------------------------------
++91 9963486280
++91 9963486280
++91 8106961963
+
+End of an application
+
+
+
+info@qualitythought.in  -----> regex object ----> [a-z]{4}@[a-z]*[.]in
+
+
+Ex1:
+===
+import time 
+import re 
+import urllib 
+import urllib.request
+obj1=['https://qualitythought.in/contact-us/']
+for x1 in obj1:
+    print("Searching_for:",x1)
+    print("---------------------")
+    obj2=urllib.request.urlopen(x1)
+    obj3=obj2.read()
+    obj4=re.findall("[a-z]{4}@[a-z]*[.]in",str(obj3),re.I)
+    for x3 in obj4:
+        print(x3)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Searching_for: https://qualitythought.in/contact-us/
+----------------------------------------------------
+info@qualitythought.in
+info@qualitythought.in
+
+End of an application
+
+
+
++919030597347  -----> regex object ---->[+]{1}[9]{1}[1]{1}[6-9]{1}\d{9}
+
+
+Ex1:
+==
+import time 
+import re 
+import urllib 
+import urllib.request
+obj1=['https://qualitythought.in/contact-us/']
+for x1 in obj1:
+    print("Searching_for:",x1)
+    print("---------------------")
+    obj2=urllib.request.urlopen(x1)
+    obj3=obj2.read()
+    obj4=re.findall("[+]{1}[9]{1}[1]{1}[6-9]{1}\d{9}",str(obj3),re.I)  # by default we get the data in list by using findall() function
+    for x3 in obj4:
+        print(x3)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Searching_for: https://qualitythought.in/contact-us/
+---------------------------------------
++919030597347
+
+End of an application
+
+
+
+

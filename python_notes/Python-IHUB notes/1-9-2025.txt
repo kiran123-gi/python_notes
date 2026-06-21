@@ -1,0 +1,100 @@
+Packages in Python:
+===================
+
+Q1)What is Module?/files
+Q2)What is Package?/folder
+Q3)What is Library?
+Q4)What is Framework?
+
+Q1)What is Module?
+==================:
+A module can be represent as if it contains variables,functions,methods,classes,objects then it is said to a Module in Python. Our Python Program/Python Script itself is a module.         =======================================================
+
+Ex:
+   Module
+    test1.py  ---->It is module.
+
+Q2)What is Package?
+==================:
+A package can be represent as collection of one or more then one module then it is said to be a Package.
+                              =========================================
+Ex:
+==
+    Package
+          test1.py
+          test2.py
+          test3.py
+
+Note:
+=====
+->  It usually contains an __init__.py file (can be empty, or used to initialize the package).(so we identify as it is python package)
+
+Q3)What is Library?
+==================:
+A library can be represent as collection of one or more than one packages then it is said to be a library.
+                              ===========================================
+
+Ex:
+    Libary:
+          Package_1
+                t1.py
+                t2.py
+          Package_2
+                 t1.py
+                 t2.py
+
+Backend Library : numpy/pandas/flask
+Frontend Library : React
+
+
+Q4)What is Framework?
+====================:
+A framework can be represent as collection of one or more than one Libraries  then it is said to be Framework.
+                                ============================================
+Ex:
+     Framework
+            Libary_1
+                   Package
+                         test1.py
+                          test2.py
+           Libary_2
+                   Package
+                         test1.py
+                          test2.py
+
+
+Backend Framework: Django & Django_rest_framework & FastAPI
+Frontend Framework : Bootstrap Latest version/Angular Framework
+
+
+Packages in Python:
+==================
+->Package is a collection of one or more then one module 
+
+->In Python we can identify that it is package with a file named __init__.py which is empty file
+
+->Package is nothing but  a folder/directory
+
+->As per the application reqn we can create more than one package.
+
+
+Note:
+=====
+Difference between Library and framework?
+=========================================:
+
+Library                                                                                        Framework
+=======                                                                                        ==========
+A set of ready-made functions or tools.                                               A bigger structure for building applications.
+
+You control the program → you call the library when you need it.                    The framework controls the program → it calls your code at the right 
+                                                                                      You must follow its rules and structure.
+Ex:                                                                                                                                                                                
+===
+import math                                                                          Ex:
+print(math.sqrt(25))                                                                 ===
+                                                                                       you write a view() function, but Django calls it when someone                                                         
+                                                                                          visits your website.
+             
+Think: "I am the boss, I call the library."                                           Think: "The framework is the boss, it calls me."
+

@@ -1,0 +1,476 @@
+->Static variable:
+==================
+Static variable can be define or declare inside the class and outside the methods. We can access the
+Static variable using class_name followed by the static variable_name.
+
+
+Ex1:
+==
+import time 
+class A_class:
+ 
+   Pid=1001   # it is called a class variable (accessed by using class name and object reference variable)
+(# defining or declaring the static variable inside the class we can access the static variable but it is not correct because we can access the static variables using class_name it is not applicable)
+    def __init__(self):
+        pass 
+    def m1(self):
+        pass 
+    @classmethod 
+    def m2(cls):
+        pass 
+    @staticmethod 
+    def m3():
+        pass 
+a1=A_class()
+print("Pid is:",a1.Pid) # output is came but it is not correct way to access static variables.
+print()
+print("Pid is:",A_class.Pid) # static variables can be access by using class_name followed by static variable name(correct)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Pid is: 1001
+
+Pid is: 1001
+
+End of an application
+
+->Static variable can be define or declare in the following area's:
+==================================================================
+
+->Static variable can be define or declare inside the constructor_method by using class_name followed by the variable_name.
+
+->Static variable can be define or declare inside the Instance method by using class_name followed by the variable_name.
+
+->Static variable can be define or declare inside the class method using in two ways:-
+
+                                                     .Using cls variable
+                                                     .Using class_name variable
+
+->Static variable can be define or declare inside the static method by using class_name followed by the variable_name
+
+->Static variable can be define or declare outside the class by using class_name followed by the variable_name.
+
+
+->Defining or Declaring
+->Accessing or Printing
+->Deleting
+->Updating
+
+
+->Defining or Declaring:
+========================
+
+Ex1:
+===
+import time 
+class A_class:
+    def __init__(self):
+        A_class.A1=101   
+(# but the static variables are declared by using class_name then we cannot access the variables by using object reference variable only by class name we can access this value)
+        A_class.A2=102 
+        A_class.A3=103 
+        A_class.A4=104 
+a1=A_class()
+print(a1.__dict__)  (# by accessing the static variables using object reference variable is not applicable)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+{}
+
+End of an application
+
+Ex2:
+===
+import time 
+class A_class:
+    def __init__(self):
+        A_class.A1=101 
+        A_class.A2=102 
+        A_class.A3=103 
+        A_class.A4=104 
+    def m1(self):
+        A_class.B1=201 
+        A_class.B2=202 
+        A_class.B3=203 
+        A_class.B4=204
+    @classmethod 
+    def m2(cls):
+        cls.C1=301 
+        cls.C2=302 
+        A_class.C3=303 
+        A_class.C4=304
+    @staticmethod 
+    def m3():
+        A_class.D1=401 
+        A_class.D2=402 
+        A_class.D3=403 
+        A_class.D4=404
+a1=A_class()
+print(A_class.__dict__)  # (we can access the static variables by using class_name)
+print()
+a1.m1()
+print(A_class.__dict__)
+print()
+a1.m2()
+print(A_class.__dict__)
+print()
+a1.m3()
+print(A_class.__dict__)
+A_class.E1=501 
+A_class.E2=502 
+A_class.E3=503 
+A_class.E4=504 
+A_class.E5=505 
+print(A_class.__dict__)  #(every time the dict will be updated)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+{'__module__': '__main__', '__init__': <function A_class.__init__ at 0x00000167760A6A60>, 'm1': <function A_class.m1 at 0x00000167760A6AE8>, 'm2': <classmethod object at 0x00000167760AD748>, 'm3': <staticmethod object at 0x00000167760AD780>, '__dict__': <attribute '__dict__' of 'A_class' objects>, '__weakref__': <attribute '__weakref__' of 'A_class' objects>, '__doc__': None, 'A1': 101, 'A2': 102, 'A3': 103, 'A4': 104}
+
+{'__module__': '__main__', '__init__': <function A_class.__init__ at 0x00000167760A6A60>, 'm1': <function A_class.m1 at 0x00000167760A6AE8>, 'm2': <classmethod object at 0x00000167760AD748>, 'm3': <staticmethod object at 0x00000167760AD780>, '__dict__': <attribute '__dict__' of 'A_class' objects>, '__weakref__': <attribute '__weakref__' of 'A_class' objects>, '__doc__': None, 'A1': 101, 'A2': 102, 'A3': 103, 'A4': 104, 'B1': 201, 'B2': 202, 'B3': 203, 'B4': 204}
+
+{'__module__': '__main__', '__init__': <function A_class.__init__ at 0x00000167760A6A60>, 'm1': <function A_class.m1 at 0x00000167760A6AE8>, 'm2': <classmethod object at 0x00000167760AD748>, 'm3': <staticmethod object at 0x00000167760AD780>, '__dict__': <attribute '__dict__' of 'A_class' objects>, '__weakref__': <attribute '__weakref__' of 'A_class' objects>, '__doc__': None, 'A1': 101, 'A2': 102, 'A3': 103, 'A4': 104, 'B1': 201, 'B2': 202, 'B3': 203, 'B4': 204, 'C1': 301, 'C2': 302, 'C3': 303, 'C4': 304}
+
+{'__module__': '__main__', '__init__': <function A_class.__init__ at 0x00000167760A6A60>, 'm1': <function A_class.m1 at 0x00000167760A6AE8>, 'm2': <classmethod object at 0x00000167760AD748>, 'm3': <staticmethod object at 0x00000167760AD780>, '__dict__': <attribute '__dict__' of 'A_class' objects>, '__weakref__': <attribute '__weakref__' of 'A_class' objects>, '__doc__': None, 'A1': 101, 'A2': 102, 'A3': 103, 'A4': 104, 'B1': 201, 'B2': 202, 'B3': 203, 'B4': 204, 'C1': 301, 'C2': 302, 'C3': 303, 'C4': 304, 'D1': 401, 'D2': 402, 'D3': 403, 'D4': 404}
+
+{'__module__': '__main__', '__init__': <function A_class.__init__ at 0x00000167760A6A60>, 'm1': <function A_class.m1 at 0x00000167760A6AE8>, 'm2': <classmethod object at 0x00000167760AD748>, 'm3': <staticmethod object at 0x00000167760AD780>, '__dict__': <attribute '__dict__' of 'A_class' objects>, '__weakref__': <attribute '__weakref__' of 'A_class' objects>, '__doc__': None, 'A1': 101, 'A2': 102, 'A3': 103, 'A4': 104, 'B1': 201, 'B2': 202, 'B3': 203, 'B4': 204, 'C1': 301, 'C2': 302, 'C3': 303, 'C4': 304, 'D1': 401, 'D2': 402, 'D3': 403, 'D4': 404, 'E1': 501, 'E2': 502, 'E3': 503, 'E4': 504, 'E5': 505}
+
+End of an application
+
+->Accessing or Printing:
+========================
+
+Ex1:
+===
+import time 
+class A_class:
+    def __init__(self):
+        A_class.A1=101 
+        A_class.A2=102 
+        A_class.A3=103 
+        A_class.A4=104 
+        print(A_class.A1,A_class.A2,A_class.A3,A_class.A4) # accessing the static variables inside the constructor method
+    def m1(self):
+        A_class.B1=201 
+        A_class.B2=202 
+        A_class.B3=203 
+        A_class.B4=204
+        print(A_class.B1,A_class.B2,A_class.B3,A_class.B4)
+    @classmethod 
+    def m2(cls):
+        cls.C1=301 
+        cls.C2=302 
+        A_class.C3=303 
+        A_class.C4=304
+        print(cls.C1,cls.C2,A_class.C3,A_class.C4)
+    @staticmethod 
+    def m3():
+        A_class.D1=401 
+        A_class.D2=402 
+        A_class.D3=403 
+        A_class.D4=404
+        print(A_class.D1,A_class.D2,A_class.D3,A_class.D4)
+a1=A_class()
+print()
+a1.m1()
+print()
+a1.m2()
+print()
+a1.m3()
+print()
+A_class.E1=501 
+A_class.E2=502 
+A_class.E3=503 
+A_class.E4=504 
+A_class.E5=505 
+print(A_class.E1,A_class.E2,A_class.E3,A_class.E4)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+101 102 103 104
+
+201 202 203 204
+
+301 302 303 304
+
+401 402 403 404
+
+501 502 503 504
+
+End of an application
+
+->Deleting the Static variable:
+===============================
+We can delete the static variable by using del keyword followed by the variable_name.
+                                           =========================================
+Ex1:
+===
+import time 
+class A_class:
+    def __init__(self):
+        A_class.A1=101 
+        A_class.A2=102 
+        A_class.A3=103 
+        A_class.A4=104 
+        del A_class.A3,A_class.A4
+    
+    def m1(self):
+        A_class.B1=201 
+        A_class.B2=202 
+        A_class.B3=203 
+        A_class.B4=204
+        del A_class.B1,A_class.B2,A_class.B3
+    @classmethod 
+    def m2(cls):
+        cls.C1=301 
+        cls.C2=302 
+        A_class.C3=303 
+        A_class.C4=304
+        del A_class.C3,A_class.C4
+    @staticmethod 
+    def m3():
+        A_class.D1=401 
+        A_class.D2=402 
+        A_class.D3=403 
+        A_class.D4=404 
+        del A_class.D1,A_class.D2
+     
+a1=A_class()
+print(A_class.__dict__)
+print()
+a1.m1()
+print(A_class.__dict__)
+print()
+a1.m2()
+print(A_class.__dict__)
+print()
+a1.m3()
+print(A_class.__dict__)
+print()
+A_class.E1=501 
+A_class.E2=502 
+A_class.E3=503 
+A_class.E4=504 
+A_class.E5=505 
+del A_class.E1,A_class.E2,A_class.E3
+print(A_class.__dict__)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+# for static variables using class name with dict the output will look like this module..........
+{'__module__': '__main__', '__init__': <function A_class.__init__ at 0x0000019D04866A60>, 'm1': <function A_class.m1 at 0x0000019D04866AE8>, 'm2': <classmethod object at 0x0000019D0486D828>, 'm3': <staticmethod object at 0x0000019D0486D860>, '__dict__': <attribute '__dict__' of 'A_class' objects>, '__weakref__': <attribute '__weakref__' of 'A_class' objects>, '__doc__': None, 'A1': 101, 'A2': 102}
+
+{'__module__': '__main__', '__init__': <function A_class.__init__ at 0x0000019D04866A60>, 'm1': <function A_class.m1 at 0x0000019D04866AE8>, 'm2': <classmethod object at 0x0000019D0486D828>, 'm3': <staticmethod object at 0x0000019D0486D860>, '__dict__': <attribute '__dict__' of 'A_class' objects>, '__weakref__': <attribute '__weakref__' of 'A_class' objects>, '__doc__': None, 'A1': 101, 'A2': 102, 'B4': 204}
+
+{'__module__': '__main__', '__init__': <function A_class.__init__ at 0x0000019D04866A60>, 'm1': <function A_class.m1 at 0x0000019D04866AE8>, 'm2': <classmethod object at 0x0000019D0486D828>, 'm3': <staticmethod object at 0x0000019D0486D860>, '__dict__': <attribute '__dict__' of 'A_class' objects>, '__weakref__': <attribute '__weakref__' of 'A_class' objects>, '__doc__': None, 'A1': 101, 'A2': 102, 'B4': 204, 'C1': 301, 'C2': 302}
+
+{'__module__': '__main__', '__init__': <function A_class.__init__ at 0x0000019D04866A60>, 'm1': <function A_class.m1 at 0x0000019D04866AE8>, 'm2': <classmethod object at 0x0000019D0486D828>, 'm3': <staticmethod object at 0x0000019D0486D860>, '__dict__': <attribute '__dict__' of 'A_class' objects>, '__weakref__': <attribute '__weakref__' of 'A_class' objects>, '__doc__': None, 'A1': 101, 'A2': 102, 'B4': 204, 'C1': 301, 'C2': 302, 'D3': 403, 'D4': 404}
+
+{'__module__': '__main__', '__init__': <function A_class.__init__ at 0x0000019D04866A60>, 'm1': <function A_class.m1 at 0x0000019D04866AE8>, 'm2': <classmethod object at 0x0000019D0486D828>, 'm3': <staticmethod object at 0x0000019D0486D860>, '__dict__': <attribute '__dict__' of 'A_class' objects>, '__weakref__': <attribute '__weakref__' of 'A_class' objects>, '__doc__': None, 'A1': 101, 'A2': 102, 'B4': 204, 'C1': 301, 'C2': 302, 'D3': 403, 'D4': 404, 'E4': 504, 'E5': 505}
+
+End of an application
+
+
+->Updating the static variable:
+===============================
+
+Ex1:
+===
+import time 
+class B_class:
+    Esal=19500 # static variable
+    def __init__(self):
+        B_class.Esal=21500 
+    def m1(self):
+        B_class.Esal=23500 
+    @classmethod 
+    def m2(cls):
+        B_class.Esal=25600 
+    @staticmethod 
+    def m3():
+        B_class.Esal=30000 
+b1=B_class()
+b1.m1()
+print()
+b1.m2() # static variables declared method called by using class name
+b1.m3()
+print()
+B_class.Esal=36500 
+print("Esal is:",B_class.Esal)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+# here only constructor method only execute (because remaining not execute by calling with object reference variable is not applicable).
+
+Esal is: 36500
+
+End of an application
+
+->Local variable:
+=================
+We can define or declare local variable in the following methods.
+                         =======================================
+                           ->Inside the constructor
+                           ->Inside the Instance method/Non static method 
+                           ->Inside the Class_method 
+                           ->Inside the Static method
+
+The scope of the Local variable we can access with_in the method only.
+                                =====================================
+
+Ex1:
+===
+import time 
+class A_class:
+    def __init__(self):
+        A=1000 
+        B=2000 
+        C=3000 
+        D=4000 
+        print(A,B,C,D)
+    def m1(self):
+        a1=1001 
+        a2=1002 
+        a3=1003 
+        a4=1004 
+        print(a1,a2,a3,a4)
+    @classmethod 
+    def m2(cls):
+        b1=2001 
+        b2=2002 
+        b3=2003 
+        b4=2004 
+        print(b1,b2,b3,b4)
+    @staticmethod 
+    def m3():
+        c1=3001 
+        c2=3002 
+        c3=3003 
+        c4=3004 
+        print(c1,c2,c3,c4)
+a1=A_class()
+print()
+a1.m1()
+print()
+a1.m2()
+print()
+a1.m3()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+1000 2000 3000 4000
+
+1001 1002 1003 1004
+
+2001 2002 2003 2004
+
+3001 3002 3003 3004
+
+End of an application
+
+Ex2:
+===
+import time 
+class A_class:
+    def __init__(self):
+        A=1000 
+        B=2000 
+        C=3000 
+        D=4000 
+    def m1(self):
+        print(A,B,C,D)     
+a1=A_class()
+a1.m1()
+print()
+time.sleep(2) 
+print("End of an application")
+
+O/P:
+====
+ File "demo7.py", line 12, in <module>
+    a.m1()
+  File "demo7.py", line 9, in m1
+    print(A,B,C,D)
+NameError: name 'A' is not defined
+
+Note:
+=====
+Local variables cannot accessed in another method.
+
+
+->Default variable:
+===================
+self is a default variable. The main objective of default variable is to define or declare instance variable/non static variable inside the constructor and access them for operations inside the Instance method.                 ====================================================================================
+=====================================================
+
+Ex1:
+===
+import time 
+class A_class:
+    def __init__(self):
+        self.Pid=1001 
+        self.Pname="Mobile_1"
+        self.Price=23000 
+        self.Company="Samsung"
+    def m1(self):
+        print("---Product_Information----")
+        print(self.Pid,self.Pname,self.Price,self.Company)
+a1=A_class()
+a1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+----Product_Information----
+1001 Mobile_1 23000 Samsung
+
+End of an application
+
+Note:
+=====
+Default variables are declared in constructor method and can be accessed in the instance method.
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+    
+    
+
+
+
+
+
+

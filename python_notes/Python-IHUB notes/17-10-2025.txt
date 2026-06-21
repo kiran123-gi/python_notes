@@ -1,0 +1,507 @@
+Q1)How to update the record?
+============================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    sql="update P1 set Price=Price+10000 where Pid=1002"
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute(sql)
+    con.commit()
+    print("Record is updated successfully...")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+MariaDB [Python_48_Batch]> select * from P1;
++------+----------+-------+---------+
+| Pid  | Pname    | Price | Company |
++------+----------+-------+---------+
+| 1002 | Mobile_2 | 37000 | Samsung |
+| 1003 | Mobile_3 | 29000 | Samsung |
+| 1004 | Mobile_4 | 31000 | Samsung |
+| 1005 | Mobile_5 | 33000 | Samsung |
+| 1006 | Mobile_6 | 37000 | Samsung |
+| 1007 | Mobile_7 | 12000 | Samsung |
+| 1008 | Mobile_8 | 13000 | Samsung |
++------+----------+-------+---------+
+7 rows in set (0.001 sec)
+
+MariaDB [Python_48_Batch]>
+
+
+
+Q2)How to delete/remove the complete table_data?
+===============================================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    sql="truncate table P1"
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute(sql)
+    print("Complete data is deleted/removed successfully from the table")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+MariaDB [Python_48_Batch]> select * from P1;
+Empty set (0.002 sec)
+
+MariaDB [Python_48_Batch]> desc P1;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| Pid     | int(11)     | YES  |     | NULL    |       |
+| Pname   | varchar(25) | YES  |     | NULL    |       |
+| Price   | int(11)     | YES  |     | NULL    |       |
+| Company | varchar(25) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+4 rows in set (0.026 sec)
+
+MariaDB [Python_48_Batch]>
+
+
+Q3)How to delete/remove the table?
+==================================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    sql="drop table P1"
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute(sql)
+    print("table is deleted successfully")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
++---------+-------------+------+-----+---------+-------+
+4 rows in set (0.026 sec)
+
+MariaDB [Python_48_Batch]> show tables;
+Empty set (0.001 sec)
+
+MariaDB [Python_48_Batch]> desc P1;
+ERROR 1146 (42S02): Table 'python_48_batch.p1' doesn't exist
+MariaDB [Python_48_Batch]>
+
+
+
+Q4)How to delete/remove database?
+=================================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    sql="drop database Python_48_Batch"
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute(sql)
+    print("DB is removed/deleted successfully")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->Logging Module In Python:
+===========================
+                                       Python supports Logging Module. The main objective of logging module is to trace the information. Information can be
+                                                                           ============================================================
+Student_Information/Employee_Information/Product_Information/Customer_Information. To implement logging module in python we do have logging module inside 
+=================================================================================                                        ================================
+the logging module we do have a class named as basicConfig().
+============================================================
+
+While working with Logging Module we do have following Levels(6) which are as follows:
+                                  ===================================================
+->CRITICAL   ----->   50 
+->ERROR      ----->   40
+->WARNING    ----->   30 
+->INFO       ----->   20
+->DEBUG      ----->   10
+->NOTSET     ----->    0
+
+
+Ex1:
+===
+import time 
+import logging 
+logging.basicConfig(filename="A11.txt",level=logging.DEBUG)
+print("---Welcome to Logging_Module---")
+logging.debug("Debug_Information")
+logging.info("Info_Information")
+logging.warning("Warning_Information")
+logging.error("Error_Information")
+logging.critical("Critical_Information")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---Welcome to Logging_Module---
+
+End of an application
+
+In All.txt file the data like this   # we get all using the debug level
+----------------------------------
+DEBUG:root:Debug_Information
+INFO:root:Info_Information
+WARNING:root:Warning_Information
+ERROR:root:Error_Information
+CRITICAL:root:Critical_Information
+
+
+Ex2:
+===
+import time 
+import logging 
+logging.basicConfig(filename="A11.txt",level=10) # level=10 means debug
+print("---Welcome to Logging_Module---")
+logging.debug("Debug_Information")
+logging.info("Info_Information")
+logging.warning("Warning_Information")
+logging.error("Error_Information")
+logging.critical("Critical_Information")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---Welcome to Logging_Module---
+
+End of an application
+
+In All.txt file the previous and newly data like this
+-----------------------------------------------------
+DEBUG:root:Debug_Information
+INFO:root:Info_Information
+WARNING:root:Warning_Information
+ERROR:root:Error_Information
+CRITICAL:root:Critical_Information
+DEBUG:root:Debug_Information
+INFO:root:Info_Information
+WARNING:root:Warning_Information
+ERROR:root:Error_Information
+CRITICAL:root:Critical_Information
+
+
+Ex3:
+===
+import time 
+import logging 
+logging.basicConfig(filename="A11.txt",level=logging.DEBUG,filemode="w")
+print("---Welcome to Logging_Module---")
+logging.debug("Debug_Information")
+logging.info("Info_Information")
+logging.warning("Warning_Information")
+logging.error("Error_Information")
+logging.critical("Critical_Information")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---Welcome to Logging_Module---
+
+End of an application
+
+In All.txt file the previous data will be hide then new data will be added by using write mode(filemode="w")
+------------------------------------------------------------------------------------------------------------
+DEBUG:root:Debug_Information
+INFO:root:Info_Information
+WARNING:root:Warning_Information
+ERROR:root:Error_Information
+CRITICAL:root:Critical_Information
+
+
+Ex4:
+===
+import time 
+import logging 
+logging.basicConfig(filename="A11.txt",filemode="w")
+print("---Welcome to Logging_Module---")
+logging.debug("Debug_Information")
+logging.info("Info_Information")
+logging.warning("Warning_Information")
+logging.error("Error_Information")
+logging.critical("Critical_Information")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---Welcome to Logging_Module---
+
+End of an application
+
+In All.txt file if we not using the level then we get only warning, error and critical only
+------------------------------------------------------------------------------------------
+WARNING:root:Warning_Information
+ERROR:root:Error_Information
+CRITICAL:root:Critical_Information
+
+Ex5:
+===
+import time 
+import logging 
+logging.basicConfig(filename="A11.txt",level=logging.CRITICAL,filemode="w")
+print("---Welcome to Logging_Module---")
+logging.debug("Debug_Information")
+logging.info("Info_Information")
+logging.warning("Warning_Information")
+logging.error("Error_Information")
+logging.critical("Critical_Information")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---Welcome to Logging_Module---
+
+End of an application
+
+In All.txt file the data will only critical appear by using the (level=logging.CRITICAL
+CRITICAL:root:Critical_Information
+
+
+Ex6:
+===
+import time 
+import logging 
+logging.basicConfig(format="%(levelname)s",level=logging.DEBUG) # we use this syntax to display in the terminal(by using format="%(levelname)s") to get level names only
+print("---Welcome to Logging_Module---")
+logging.debug("Debug_Information")
+logging.info("Info_Information")
+logging.warning("Warning_Information")
+logging.error("Error_Information")
+logging.critical("Critical_Information")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---Welcome to Logging_Module---
+DEBUG
+INFO
+WARNING
+ERROR
+CRITICAL
+
+End of an application
+
+Ex7:
+===
+import time 
+import logging 
+logging.basicConfig(format="%(message)s",level=logging.DEBUG) # by using the (format="%(message)s") we get complete message
+print("---Welcome to Logging_Module---")
+logging.debug("Debug_Information")
+logging.info("Info_Information")
+logging.warning("Warning_Information")
+logging.error("Error_Information")
+logging.critical("Critical_Information")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---Welcome to Logging_Module---
+Debug_Information
+Info_Information
+Warning_Information
+Error_Information
+Critical_Information
+
+End of an application
+
+
+
+Ex8:
+===
+import time 
+import logging 
+logging.basicConfig(format="%(asctime)s",level=logging.DEBUG) # by using this (format="%(asctime)s") we get date and time
+print("---Welcome to Logging_Module---")
+logging.debug("Debug_Information")
+logging.info("Info_Information")
+logging.warning("Warning_Information")
+logging.error("Error_Information")
+logging.critical("Critical_Information")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---Welcome to Logging_Module---
+2025-10-21 10:55:43,468
+2025-10-21 10:55:43,480
+2025-10-21 10:55:43,480
+2025-10-21 10:55:43,480
+2025-10-21 10:55:43,480
+
+End of an application
+
+
+Ex9:
+===
+import time 
+import logging 
+logging.basicConfig(format="%(levelname)s:%(message)s:%(asctime)s",level=logging.DEBUG,datefmt="%d/%m/%Y %I:%M:%S %p") # in hours format
+print("---Welcome to Logging_Module---")
+logging.debug("Debug_Information")
+logging.info("Info_Information")
+logging.warning("Warning_Information")
+logging.error("Error_Information")
+logging.critical("Critical_Information")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---Welcome to Logging_Module---
+DEBUG:Debug_Information:21/10/2025 10:59:28 AM
+INFO:Info_Information:21/10/2025 10:59:28 AM
+WARNING:Warning_Information:21/10/2025 10:59:28 AM
+ERROR:Error_Information:21/10/2025 10:59:28 AM
+CRITICAL:Critical_Information:21/10/2025 10:59:28 AM
+
+End of an application
+
+
+
+Ex10:
+====
+import time 
+import logging 
+logging.basicConfig(filename="A12.txt",level=logging.DEBUG,format="%(levelname)s:%(message)s:%(asctime)s",datefmt="%d/%m/%Y %I:%M:%S %p",filemode="w")
+print("---A new request came----")
+try:
+    X1=int(input("Enter the X1_value:"))
+    X2=int(input("Enter the X2_value:"))
+    res1=X1//X2 
+    print("The result_set is:",res1) 
+except ZeroDivisionError as e:
+    print("Exception_Name is:",e)
+    logging.exception(e)      # when we get exception we use logging module use this line(logging.exception(e))
+except ValueError as e:
+    print("Exception_Name is:",e)
+    logging.exception(e)
+print()
+print("A request is processed successfully ...")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+---A new request came----
+Enter the X1_value:1000
+Enter the X2_value:0
+Exception_Name is: integer division or modulo by zero
+
+A request is processed successfully ...
+
+End of an application
+
+---A new request came----
+Enter the X1_value:1000
+Enter the X2_value:20
+The result_set is: 50
+
+A request is processed successfully ...
+
+End of an application
+
+---A new request came----
+Enter the X1_value:1000
+Enter the X2_value:ten
+Exception_Name is: invalid literal for int() with base 10: 'ten'
+
+A request is processed successfully ...
+
+End of an application
+
+
+In A12.txt file like this:
+--------------------------
+ERROR:invalid literal for int() with base 10: 'ten':21/10/2025 11:03:30 AM
+Traceback (most recent call last):
+  File "demo17.py", line 7, in <module>
+    X2=int(input("Enter the X2_value:"))
+ValueError: invalid literal for int() with base 10: 'ten'
+
+
+
+
+
+
+
+
+

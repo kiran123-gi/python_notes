@@ -1,0 +1,101 @@
+Python with AWS Integrations:
+============================
+->Why cloud computing
+->What is cloud computing
+->What is AWS
+->Working on Instances
+->Working on S3 Bucket 
+->Working Lambda function
+->Working on Deployment of the applications/Softwares on the AWS
+->Working on Boto_3 API Developement
+
+
+Three Live Project with end to end coding:
+==========================================
+->Angular & Django & Django_rest_framework ---->AWS
+->ReactJS & Django & Django_rest_framework ----> AWS
+->Desktop Applications with Data visualization  ----> AWS
+
+
+
+Q1)What are the softwares do we require to Learn Full Stack Python Development with AI/Generative AI(DSA & AWS)?
+===============================================================================================================
+->Python 3.7.0
+->IDET:Visual Studio code/Pycharm/Anaconda Python/Atom/Subline_text
+
+
+
+->Python Programming Language:
+=============================
+
+Q1)How to create a new Python File?
+===================================
+We can create a new Python File using .py extension with any_name.
+
+
+Python_Valid_File_Names:
+=======================
+demo1.py
+ihub1.py
+priya1.py
+rahul1.py
+
+
+Python_In_valid_File_Names:
+==========================
+1234567.py
+ihub    1234.py
+
+
+->print()
+->id()
+->type()
+
+
+->print():
+=========
+           It is a predefine function in Python. The main objective of print() function is to display the message/content on the console/application console with '' or "" or'''''' or """"""" or variable_name.
+
+Ex1:
+===
+print('Core Python Sessions are going on at IHUB')
+print("Core Python Sessions are going on at IHUB")
+print('''Core Python Sessions are going on at IHUB''')
+print("""Core Python Sesssions are goinhg on ay IHUB""")
+Pid=1001 
+print(Pid)
+
+
+OUTPUT:
+======
+Microsoft Windows [Version 10.0.19045.6093]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Admin\Desktop\Python with Agentic_AI>Python demo1.py
+Core Python Sessions are going on at IHUB
+Core Python Sessions are going on at IHUB
+Core Python Sessions are going on at IHUB
+Core Python Sesssions are goinhg on ay IHUB
+1001
+
+C:\Users\Admin\Desktop\Python with Agentic_AI>python demo1.py
+Core Python Sessions are going on at IHUB
+Core Python Sessions are going on at IHUB
+Core Python Sessions are going on at IHUB
+Core Python Sesssions are goinhg on ay IHUB
+1001
+
+C:\Users\Admin\Desktop\Python with Agentic_AI>py demo1.py
+Core Python Sessions are going on at IHUB
+Core Python Sessions are going on at IHUB
+Core Python Sessions are going on at IHUB
+Core Python Sesssions are goinhg on ay IHUB
+1001
+
+C:\Users\Admin\Desktop\Python with Agentic_AI>
+
+
+
+
+
+

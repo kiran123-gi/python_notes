@@ -1,0 +1,350 @@
+->Decorators in Python:
+======================
+Python supports Decorators. Decorators are functions. It can be represent as a function can be used as parameter to another function to provide the 
+                                       =============                           ====================================================================
+additional functionality to the application without disturbing existing function as per the application reqn. In Python Programming language decorators can 
+================================================================================
+be define or declare as @any_decorator_name.
+                        ===================
+
+Ex1:
+===
+import time 
+def Test_Case2(func): # decorator function (using func parameter)
+    def inner(name):  # decorator function will require inside the inner function(condition is true)
+        if(name=="Python"):  # if this condition is true then the decorator function will execute
+            print(name,": Meant for General Purpose application development")
+        else:
+            func(name) #  if the condition is false then the existing function will execute
+    return inner  # inner function completes and return the "None" implicitly
+@Test_Case2 # creating new function using decorator
+def Test_Case1(name):  # existing function
+    print("Name of the language is:",name)
+if(__name__=="__main__"):
+    Test_Case1("Python") # calls the inner function in decorator
+print()
+time.sleep(3)
+print("End of an application")
+
+Note:
+=====
+Test_Case1("Python") is executed — but now Test_Case1 points to inner, so this calls inner("Python")
+
+O/P:
+===
+Python : Meant for General Purpose application development
+
+End of an application
+
+Ex2:
+===
+import time 
+def Test_Case2(func):
+    def inner(name):
+        if(name=="python"): # false
+            print(name,": Meant for General Purpose application development")
+        else:
+            func(name) # this calls the original function Test_Case1(name)
+    return inner
+@Test_Case2
+def Test_Case1(name):
+    print("Name of the language is:",name)
+if(__name__=="__main__"):
+    Test_Case1("Python")
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+Name of the language is: Python
+
+End of an application
+
+Ex3:
+===
+import time 
+def Test_Case2(Test_Case1): # we can pass exact function_name as a parameter to the decorator function
+    def inner(name): # assign the Python in name
+        if(name=="Python"): # condition is true
+            print(name,": Meant for General Purpose application development")
+        else:
+            Test_Case1(name)
+    return inner
+@Test_Case2
+def Test_Case1(name):
+    print("Name of the language is:",name)
+if(__name__=="__main__"):
+    Test_Case1("Python") # this calls the inner function
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+Python : Meant for General Purpose application development
+
+End of an application
+
+Ex4:
+===
+import time 
+def Test_Case2(Test_Case1): # decorator function
+    def inner(name): # condition true then inner statements will execute otherwise executing the original function
+        if(name=="Python"):
+            print(name,": Meant for General Purpose application development")
+        elif(name=="JavaScript"):
+            print(name,":Meant for Client_Side validation")
+        elif(name=="SQL"):
+            print(name,":Meant for Database_operations")
+        else:
+            Test_Case1(name)
+    return inner
+@Test_Case2
+def Test_Case1(name): # original function
+    print("Name of the language is:",name)
+if(__name__=="__main__"):
+    Test_Case1("Python") # multiple times call the inner function
+    print()
+    Test_Case1("JavaScript")
+    print()
+    Test_Case1("SQL")
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+Python : Meant for General Purpose application development
+
+JavaScript : Meant for Client_Side validation
+
+SQL : Meant for Database_operations
+
+End of an application
+
+Ex5:
+===
+import time 
+def Test_Case2(Test_Case1):
+    def inner(name):
+        if(name=="Python"):
+            print(name,": Meant for General Purpose application development")
+        elif(name=="JavaScript"):
+            print(name,":Meant for Client_Side validation")
+        elif(name=="sQL"):  # condition is false so original function executes and return "None" implicitly
+            print(name,":Meant for Database_operations")
+        else:
+            Test_Case1(name)
+    return inner
+@Test_Case2
+def Test_Case1(name):
+    print("Name of the language is:",name)
+if(__name__=="__main__"):
+    Test_Case1("Python")
+    print()
+    Test_Case1("JavaScript")
+    print()
+    Test_Case1("SQL")
+print() # prints empty line
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+Python : Meant for General Purpose application development
+
+JavaScript : Meant for Client_Side validation
+
+Name of the language is: SQL
+
+End of an application
+
+Ex6:
+===
+import time 
+def Test_Case2(Test_Case1): # decorator function
+    def inner(X1,X2): # same variables in inner and original function
+        if(X2==0):
+            print("Dear User: How can divide a number with 0. Sorry ...")
+        else:
+            Test_Case1(X1,X2)  # if the condition is false then original function executes
+    return inner
+
+@Test_Case2
+def Test_Case1(X1,X2): # original function
+    print("The floor_division is:",X1//X2)
+if(__name__=="__main__"):
+    Test_Case1(10,5)
+    print()
+    Test_Case1(1000,100)
+    print()
+    Test_Case1(120,5)
+    print()
+    Test_Case1(2000,0) # cannot divide a number with 0 we get Zero division error (using decorator we can show the message)
+    print()
+    Test_Case1(30,3)
+    print()
+    Test_Case1(40,2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+The floor_division is: 2
+
+The floor_division is: 10
+
+The floor_division is: 24
+
+Dear user: How can divide a number with 0. Sorry ...
+
+The floor_division is: 10
+
+The floor_division is: 20
+
+End of an application
+
+Ex7:
+===
+import time 
+def Test_Login_Component_Case2(Test_Register_Component):
+    def inner(Fname,Lname,Username,P1,P2,Email):
+        if(Username=="jessica_12345" and P1=="JA_12345"): # condition is true then decorator inner function executes
+            print(Username," ",P1,": Login successfully")
+        else:
+            Test_Register_Component(Fname,Lname,Username,P1,P2,Email) # false executes the original function
+    return inner
+@Test_Login_Component_Case2
+def Test_Register_Component(Fname,Lname,Username,P1,P2,Email):
+    print("===New_User_Detials===")
+    print("Fname is:",Fname)
+    print("Lname is:",Lname)
+    print("Username is:",Username)
+    print("Password is:",P1)
+    print("Confirm_Password is:",P2)
+    print("Email_Address is:",Email)
+if(__name__=="__main__"):
+    Test_Register_Component("Jessica","Adam","jessica_12345","JA_12345","JA_12345","jessica_1@gmail.com")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+jessica_12345   JA_12345 : Login Successfully
+
+End of an application
+
+Ex8:
+===
+import time 
+def Test_Login_Component_Case2(Test_Register_Compoment):
+    def inner(Fname,Lname,Username,P1,P2,Email):
+        if(Username=="Jessica_12345" and P1=="JA_12345"): 
+# condition false because in Jessica "J" is capital then original function calls and executes in else  
+            print(Username," ",P1,": Login successfully")
+        else:
+            Test_Register_Compoment(Fname,Lname,Username,P1,P2,Email) 
+    return inner
+@Test_Login_Component_Case2
+def Test_Register_Compoment(Fname,Lname,Username,P1,P2,Email):
+    print("===New_User_Detials===")
+    print("Fname is:",Fname)
+    print("Lname is:",Lname)
+    print("Username is:",Username)
+    print("Password is:",P1)
+    print("Confirm_Password is:",P2)
+    print("Email_Address is:",Email)
+if(__name__=="__main__"):
+    Test_Register_Compoment("Jessica","Adam","jessica_12345","JA_12345","JA_12345","jessica_1@gmail.com")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+===New_User_Details===
+Fname is: Jessica
+Lname is: Adam
+Username is: jessica_12345
+Password is: JA_12345
+Confirm_Password is: JA_12345
+Email_Address is: jessica_1@gmail.com
+
+End of an application
+
+Ex9:
+===
+import time
+def Test_Case2(Test_Case1):
+    def inner(name):
+        if(name=="Python"):
+            print(name,": is meant for AI/Generative AI/Agentic AI")
+        else:
+            Test_Case1(name)
+    return inner
+
+def Test_Case1(name): 
+    print("Name of the language:",name)
+decorfunction=Test_Case2(Test_Case1)  
+# if both original and decorator function both executes we use one variable with any name(write outside of the functions)
+if(__name__=="__main__"):
+    Test_Case1("Python")   # here we don't place any decorator so test_case1() will execute and decorfunction() also will execute when calling to each other
+    print()
+    decorfunction("Python")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Name of the language: Python
+
+Python : is meant for AI/Generative AI/Agentic AI
+
+End of an application
+
+Ex10:
+=====
+def y(x):
+    def inner():
+        print("hi")
+        x()  # here calling the existing/original function
+        print("bye")
+    return inner  # this line is crucial
+@y
+def x():
+    print("hi")
+x()  # calls the inner function
+
+O/P:
+====
+hi
+hi
+bye
+
+Note:
+=====
+That return inner tells Python:
+
+“When someone decorates a function with @y, replace that function with the function named inner.”
+
+@y
+x = y(x)   # 👈 decorator is applied
+Now, let’s see what happens when y(x) runs:
+
+It receives x as an argument.
+(x is the function you wrote.)
+
+It defines a new function inner() inside it.
+
+It returns that new inner() function — not calling it yet, just returning the function object.
+
+The returned inner replaces x in memory:
+
+x = inner
+
+
+So now, when you later call x(), you’re really calling inner() — which in turn calls the original x() inside it.

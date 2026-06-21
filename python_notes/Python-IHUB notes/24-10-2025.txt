@@ -1,0 +1,217 @@
+Regex Objects for Indian Mobile Number:
+=======================================
++91-9090123123 ---->Regex_Object ---->[+]{1}[9]{1}[1]{1}-[6-9]{1}\d{9}
+
+
+Ex1:
+===
+import time 
+import re 
+Mobile_Number=input("Enter the Mobile_Number:")
+res1=re.fullmatch("[+]{1}[9]{1}[1]{1}-[6-9]{1}\d{9}",Mobile_Number)
+if(res1!=None):
+    print(Mobile_Number,": It is a valid indian_mobile number")
+else:
+    print(Mobile_Number,": It is in_valid mobile_number")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+===
+Enter the Mobile_Number:+91-6098765432
++91-6098765432 : It is a valid indian_mobile number
+
+End of an application
+
+Enter the Mobile_Number:+91-5098765418
++91-5098765418 : It is in_valid mobile_number
+
+End of an application
+
+Regex Object for Gmail validation:
+==================================  
+                                   (0 or 1 times or more by using *)
+abc_ABC_12345...@gmail.com  ----->\w[A-Za-z0-9._]*@gmail[.]com
+
+Note:
+====
+\w -> all numerical values with "_"
+
+
+Ex1:
+===
+import time 
+import re 
+Gmail=input("Enter the Gmail_Account:")
+obj1=re.fullmatch("\w[A-Za-z0-9._]*@gmail[.]com",Gmail)
+if(obj1!=None):
+    print(Gmail,": It is valid_gmail_account")
+else:
+    print(Gmail,": It is in_valid Gmail_acoount")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Enter the Gmail_Account:taruni@gmail.com
+taruni@gmail.com : It is valid_gmail_account
+
+End of an application
+
+Enter the Gmail_Account:taruni_1996@gmail.com
+taruni_1996@gmail.com : It is valid_gmail_account
+
+End of an application
+
+Enter the Gmail_Account:@gmail.com
+@gmail.com : It is in_valid Gmail_acoount
+
+End of an application
+
+
+Regex object for Email for different forms:
+==========================================
+\w[A-Za-z0-9._]*@(gmail|yahoo|rediff|[a-z]*)[.]com
+
+
+Ex1:
+===
+import time 
+import re 
+Email=input("Enter the Email_Address:")
+obj1=re.fullmatch("\w[A-Za-z0-9._]*@(gmail|yahoo|rediff|[a-z]*)[.]com",Email)
+if(obj1!=None):
+    print(Email,": Valid_Email Address")
+else:
+    print(Email,":In_valid Email_Address")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Enter the Email_Address:kothakota.taruni@gmail.com
+kothakota.taruni@gmail.com : Valid_Email Address
+
+End of an application
+
+Enter the Email_Address:kothakota.taruni@reddif.com
+kothakota.taruni@reddif.com : Valid_Email Address
+
+End of an application
+
+Enter the Email_Address:kothakota.taruni@quality_thought.com
+kothakota.taruni@quality_thought.com :In_valid Email_Address
+
+End of an application
+
+Enter the Email_Address:kothakota.taruni@qualitythought.com
+kothakota.taruni@qualitythought.com : Valid_Email Address
+
+End of an application
+
+
+Note:
+=====
+For different domains also:
+
+\w[A-Za-z0-9._]*@(gmail|yahoo|rediff|[a-z]*)([.]com|[.]in|[.]co[.]in|[.]net)
+                                             ===============================
+
+Ex2:
+===
+import time 
+import re 
+Email=input("Enter the Email_Address:")
+obj1=re.fullmatch("\w[A-Za-z0-9._]*@(gmail|yahoo|rediff|[a-z]*)([.]com|[.]in|[.]co[.]in|[.]net)",Email)
+if(obj1!=None):
+    print(Email,": Valid_Email Address")
+else:
+    print(Email,":In_valid Email_Address")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Enter the Email_Address:kothakota.taruni.co.in
+kothakota.taruni.co.in :In_valid Email_Address
+
+End of an application
+
+Enter the Email_Address:kothakota.taruni@gmail.co.in
+kothakota.taruni@gmail.co.in : Valid_Email Address
+
+End of an application
+
+Enter the Email_Address:taruni@gmail.net
+taruni@gmail.net : Valid_Email Address
+
+End of an application
+
+
+Ex3:
+===
+import time 
+import re 
+f1=open("input.txt","r")
+f2=open("output.txt","w") 
+for x1 in f1:
+    print(x1)
+f1.close()
+f2.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+This is Jessica_1 and mobile_number is +91-6789346901
+
+This is Jessica_2 and mobile_number is +91-6789346902
+
+This is Jessica_3 and mobile_number is +91-6789346903
+
+This is Jessica_4 and mobile_number is +91-6789346904
+
+This is Jessica_5 and mobile_number is +91-6789346905
+
+
+End of an application
+
+
+Ex4:
+===
+import time 
+import re 
+f1=open("input.txt","r")
+f2=open("output.txt","w") 
+for x1 in f1:  # in the file we can get each sentence
+    L1=re.findall("[+]{1}[9]{1}[1]{1}-[6-9]{1}\d{9}",x1) # then by default stores the data inside the list by using findall() function
+    for L2 in L1:
+        print(L2)
+        f2.write(L2+"\n")   # write the data in output.txt file  (the data stores all phone numbers)
+print()
+f1.close()
+f2.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
++91-6789346901
++91-6789346902
++91-6789346903
++91-6789346904
++91-6789346905
+
+End of an application
+
+
+
+
+
+

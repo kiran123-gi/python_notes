@@ -1,0 +1,361 @@
+Ex1:
+===
+import time    # creating the csv file and it appears in the path where we create in that only appeared.
+import csv                 
+with open("IHUB_1.csv","w",newline="") as f: # for creating the csv file we define newline because of to get borders of a table
+    obj1=csv.writer(f)
+    obj1.writerow(["Pid","Pname","Price","Company"])  # first create headings using writerow() in quotes
+    n=eval(input("Enter the number of rows:"))
+    for x1 in range(n):
+        Pid=int(input("Enter the Pid:"))
+        Pname=input("Enter the Pname:")
+        Price=float(input("Enter the Price:"))
+        Company=input("Enter the Company:")
+        obj1.writerow([Pid,Pname,Price,Company]) # here add data we should remove quotes
+    print()
+    print("A csv file is created successfully ...")
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+import pandas as pd  # using pandas to read the data from the database
+res1=pd.read_csv("IHUB_1.csv")  #  using this syntax to read the csv file by using pandas library
+print("====Product_Information====")
+print(res1)
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+====Product_Information====
+    Pid     Pname    Price  Company
+0  1001  Mobile_1  25000.0  Samsung
+1  1002  Mobile_2  26000.0  Samsung
+2  1003       NaN  27000.0  Samsung
+3  1004  Mobile_4  28000.0  Samsung
+4  1005  Mobile_5  29000.0  Samsung 
+
+End of an application
+
+Ex3:
+===
+import time 
+import pandas as pd 
+res1=pd.read_csv("IHUB_1.csv")
+print("====Product_Information====")
+print(res1)
+print()
+print("====Total_Records====") # getting data in column wise
+print(res1.count())
+print()
+print("====Max_Value====")     # getting data in column wise
+print(res1.max())
+print()
+print()
+for x1 in res1.iteritems():    # getting data in column wise
+    print(x1)
+print()
+time.sleep(3)
+print("End of an application")
+
+O/P:
+====
+====Product_Information====
+    Pid     Pname    Price  Company
+0  1001  Mobile_1  25000.0  Samsung
+1  1002  Mobile_2  26000.0  Samsung
+2  1003       NaN  27000.0  Samsung
+3  1004  Mobile_4  28000.0  Samsung
+4  1005  Mobile_5  29000.0  Samsung
+
+====Total_records====
+Pid        5
+Pname      4
+Price      5
+Company    5
+dtype: int64
+
+====Max_value====
+Pid           1005
+Price        29000
+Company    Samsung
+dtype: object
+
+('Pid', 0    1001
+1    1002
+2    1003
+3    1004
+4    1005
+Name: Pid, dtype: int64)
+('Pname', 0    Mobile_1
+1    Mobile_2
+2         NaN
+3    Mobile_4
+4    Mobile_5
+Name: Pname, dtype: object)
+('Price', 0    25000.0
+1    26000.0
+2    27000.0
+3    28000.0
+4    29000.0
+Name: Price, dtype: float64)
+('Company', 0    Samsung
+1    Samsung
+2    Samsung
+3    Samsung
+4    Samsung
+Name: Company, dtype: object)
+
+End of an application
+
+->numpy:
+========
+It is a Python based library. The main objective of numpy module/library is to work on data science 
+applications. numpy means numerical Python. Numpy represent the data/information in an array with
+dimension format.         ================                                          ========
+
+->We can install the numpy module using following format.
+
+              .pip install numpy
+
+Note:
+=====
+-> In Array only homogeneous data is available means same datatypes.
+-> In numpy array also homogenous are available(means same datatypes).
+-> In Python lists different datatypes are available.(both homogeneous and heterogeneous).
+
+Ex1:
+===
+import time 
+import numpy as np 
+print("====Sub_Modules====")
+print(dir(np))
+print()
+time.sleep(2)
+print("End of an application")
+
+ndim:  # to know how many dimensions we are using in numpy 
+====
+It is an attribute in numpy. The main objective of ndim attribute is to know how many dimensions we are using in our numpy applications.
+         ==================                        ====================================================================================
+
+Ex2:
+===
+import time 
+import numpy as np 
+res1=np.array(120)
+print("The result_set is:",res1)
+print()
+print("The dimensions are:",res1.ndim)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+The result_set is: 120
+
+The dimensions are: 0
+
+End of an application
+
+Ex3:
+===
+import time 
+import numpy as np 
+res1=np.array([1001,"Rahul_1",24000,"Application Developer","Wipro"])
+print("The result_set is:",res1)
+print()
+print("The dimensions are:",res1.ndim)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+The result_set is: ['1001' 'Rahul_1' '24000' 'Application Developer' 'Wipro']
+
+The dimensions are: 1
+
+End of an application
+
+Ex4:
+===
+import time 
+import numpy as np 
+res1=np.array([1001,"Rahul_1",24000,"Application Developer", "Wipro"])
+print("The result_set is:",res1)
+print()
+print("The dimensions are:",res1.ndim)
+print()
+print("====Using_Indexing====")
+print("Eid is:",res1[0])
+print("Ename is:",res1[1])
+print("Esal is:",res1[2])
+print("Design is:",res1[3])
+print("Company is:",res1[4])
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+The result_set is: ['1001' 'Rahul_1' '24000' 'Application Developer' 'Wipro']
+
+The dimensions are: 1
+
+====Using_Indexing====
+Eid is: 1001
+Ename is: Rahul_1
+Esal is: 24000
+Design is: Application Developer
+Company is: Wipro
+
+End of an application
+
+Ex5:
+===
+import time 
+import numpy as np   # (here 6 objects)        (here 5 objects)
+res1=np.array([101,102,103,104,105,106],[201,202,203,204,205]) # because numpy represents the data in array dimension.
+print("The result_set is:",res1)
+print()
+print("The dimensions are:",res1.ndim)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ res = np.array([[101,102,103,104,105,106],[201,202,203,204,205]])
+ TypeError: Field elements must be 2- or 3-tuples, got '201'
+
+Ex6:
+===
+import time 
+import numpy as np 
+res1=np.array([[101,102,103,104,105,106],[201,202,203,204,205,206]])
+print("The result_set is:",res1)
+print()
+print("The dimensions are:",res1.ndim)
+print()
+print("=====Using_Indexing=====")
+print(res1[0][2])
+print()
+print(res1[1][2])
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+The result_set is: [[101 102 103 104 105 106] [201 202 203 204 205 206]] # 2 dimensions (outer bracket is 1 and 2 brackets considered as 1)
+
+The dimensions are: 2
+
+=====Using_Indexing=====
+103
+
+203
+
+End of an application
+
+Ex7:
+===
+import time 
+import numpy as np 
+res1=np.array([1001,"Rahul_1",24000,"Application Developer","Wipro"])
+print("The result_set is:",res1)
+print()
+print("The dimensions are:",res1.ndim)
+print()
+print("====Using_Slice_operator====")
+print(res1[0:])
+print(res1[::-1])
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+The result_set is: ['1001' 'Rahul_1' '24000' 'Application Developer' 'Wipro']
+
+The dimensions are: 1
+
+====Using_Slice_operator====
+['1001' 'Rahul_1' '24000' 'Application Developer' 'Wipro']
+['Wipro' 'Application Developer' '24000' 'Rahul_1' '1001']
+
+End of an application
+
+shape:
+======
+     It is an attribute in numpy libary. The main objective of shape attribute is to know how many 
+dimensions and objects we are using as per the application reqn.
+======================
+
+Note: Here we get dimensions and objects by using shape attribute in tuple format like tuple(dimensions,objects).
+=====
+
+Ex1:
+===
+import time 
+import numpy as np 
+res1=np.array([[101,102,103,104,105,106],[201,202,203,204,205,206]])
+print("The result_set is:",res1)
+print()
+res2=res1.shape 
+print("After_Operations the result_set is:",res2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+The result_set is: [[101 102 103 104 105 106]
+ [201 202 203 204 205 206]]
+
+After_Operations the result_set is: (2, 6)   # in tuple we get dimensions and objects
+
+End of an application
+
+Ex2:
+===
+import time 
+import numpy as np 
+res1=np.array([[101,102,103,104,105,106],[201,202,203,204,205]]) # same object lengths are not there in each dimension
+print("The result_set is:",res1)
+print()
+res2=res1.shape 
+print("After_Operations the result_set is:",res2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray.
+  res1=np.array([[101,102,103,104,105,106],[201,202,203,204,205]])
+The result_set is: [list([101, 102, 103, 104, 105, 106]) list([201, 202, 203, 204, 205])]
+
+After_Operations the result_set is: (2,)
+
+End of an application
+
+
+reshape():
+========
+       It is a predefine function in Python. The main objective of reshape() function is to divide the dimension from one dimension to more than one  dimensions as per the application reqn.   ==========================================================================================================
+
+
+
+
+
+
+
+
+

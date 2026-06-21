@@ -1,0 +1,580 @@
+Slice operator with Negative index:
+==================================
+Python supports Slice operator with negative index which starts from -1 to end+1. While working with slice operator our step value must be negative number otherwise most of the time output will be empty.
+
+str1[-1:-7:-1] ---->-7+1=-6
+
+
+Ex1:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[-1:-7:-1]) # in reverse we get nohtyP
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[-1:-7:-2])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[-1:-7:-3])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[-1:-7:1]) # no output we get because for negative index step is positive is given
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex5:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[-1:-7:0])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex6:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[-1:-7])  O/P:  is empty 
+print()
+time.sleep(2)
+print("End of an application")
+
+Note: If start is from left to the right of end using negative index and you don’t give a negative step, Python can’t move forward → result is empty string.
+=====
+
+
+Ex7:
+===
+import time 
+str1="Core Python"  # starts from left to right
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[-1:])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex8:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[-2:])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex9:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[-6:])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex10:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[:-3])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex11:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[:-9])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex12:
+====
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[:-5])
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Core Python
+
+<class 'str'>
+
+===Slice_Operator with Negative_Index====
+Core P
+
+End of an application
+
+
+
+Ex13:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[::-1])
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex14:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[::-2])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex15:
+====
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[::-5])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex16:
+===
+import time 
+str1="Core Python"
+print(str1)
+print()
+print(type(str1))
+print()
+print("===Slice_Operator with Negative_Index====")
+print(str1[::1])
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->input():
+=========
+         It is a predefine function in Python. The main objective of input() function is to read the dynamically value from the keyboard. While working with input() function if we are reading any data by default PVM will consider as string data type.
+
+
+Ex1:
+===
+import time 
+X1=input("Enter the value of X1:")
+print(X1)
+print()
+print(type(X1))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex2:
+===
+import time 
+X1=input("X1_value:")
+X2=input("X2_value:")
+res1=X1+X2
+print(X1," ",type(X1))
+print()
+print(X2," ",type(X2))
+print()
+print(res1," ",type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Q1)Why Typecasting is required in Python?
+========================================
+Python is a strongly typed language, which means it does not allow operations between incompatible types automatically.(for performing the operations correctly and avoiding the unexpected behavior and also to control the data formats).
+
+Ex1:
+===
+import time 
+print("====Before_Typecasting====")
+X1=input("X1_value:")
+X2=input("X2_value:")
+res1=X1+X2
+print(X1," ",type(X1))
+print()
+print(X2," ",type(X2))
+print()
+print(res1," ",type(res1))
+print()
+print("====After_Typecasting====")
+X1=int(input("X1_value:"))
+X2=int(input("X2_value:"))
+res2=X1+X2
+print(X1," ",type(X1))
+print()
+print(X2," ",type(X2))
+print()
+print(res2," ",type(res2))
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+====Before_Typecasting====
+X1_value:10
+X2_value:20
+10   <class 'str'>
+
+20   <class 'str'>
+
+1020   <class 'str'>
+
+====After_Typecasting====
+X1_value:10
+X2_value:20
+10   <class 'int'>
+
+20   <class 'int'>
+
+30   <class 'int'>
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+Typecasting:
+===========
+Python supports Typecasting. It is process or methodology to convert from one data type into another data type using following predefine functions:
+
+->int()
+->float()
+->complex()
+->bool()
+->str()
+
+
+Ex1:
+===
+import time 
+X1=int(input("X1_value:"))
+X2=int(input("X2_value:"))
+res2=X1+X2
+print("The result_set is:",res2)
+print()
+time.sleep(3)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+X1=float(input("X1_value:"))
+X2=float(input("X2_value:"))
+res2=X1+X2
+print("The result_set is:",res2)
+print()
+time.sleep(3)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+X1=complex(input("X1_value:"))
+X2=complex(input("X2_value:"))
+res2=X1+X2
+print("The result_set is:",res2)
+print()
+time.sleep(3)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+X1=bool(input("X1_value:"))
+X2=bool(input("X2_value:"))
+res2=X1+X2
+print("The result_set is:",res2)
+print()
+time.sleep(3)
+print("End of an application")
+
+Note:
+=====  While working with bool() datatype if we enter anything in x1 and x2 then it takes as true and if we do not enter anything so that time it is taken     as False.
+
+
+Ex5:
+===
+import time 
+Mobile_Number=9090123123 
+print("Mobile_Number is:",Mobile_Number)
+print()
+print("The data type is:",type(Mobile_Number))
+print()
+res1=str(Mobile_Number)
+print("Mobile_Number is:",res1)
+print()
+print("The data type is:",type(res1))
+print()
+time.sleep(2)
+print("End of an application")
+
+->eval():
+======
+         It is a predefine function in Python. The main objective of eval() function is read the any data from the keyboard. While reading the string data type we must use '' or "".
+
+Using eval() function we can perform following operations:
+=========================================================
+->NAO
+->SC
+->SR
+
+
+Ex1:
+===
+import time 
+X1=eval(input("Enter the any_data:"))
+print(X1)
+print()
+print(type(X1))
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the any_data:100
+100
+
+<class 'int'>
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the any_data:123.45
+123.45
+
+<class 'float'>
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the any_data:10+30J
+(10+30j)
+
+<class 'complex'>
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the any_data:A
+Traceback (most recent call last):
+  File "test1.py", line 2, in <module>
+    X1=eval(input("Enter the any_data:"))
+  File "<string>", line 1, in <module>
+NameError: name 'A' is not defined
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the any_data:'A'
+A
+
+<class 'str'>
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the any_data:"A"
+A
+
+<class 'str'>
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the any_data:[]
+[]
+
+<class 'list'>
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the any_data:()
+()
+
+<class 'tuple'>
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the any_data:{}
+{}
+
+<class 'dict'>
+
+End of an application
+
+C:\Users\Admin\Desktop>Python test1.py
+Enter the any_data:set()
+set()
+
+<class 'set'>
+
+End of an application
+
+C:\Users\Admin\Desktop>
+
+->NAO:
+======
+
+Ex1:
+===
+import time 
+X1=eval(input("X1_value:"))
+X2=eval(input("X2_value:"))
+res1=X1+X2 
+print("NAO is:",res1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+SC:
+===
+
+Ex1:
+===
+import time 
+X1=eval(input("X1_value:"))
+X2=eval(input("X2_value:"))
+res1=X1+X2 
+print("SC is:",res1)
+print()
+time.sleep(2)
+print("End of an application")
+
+SR:
+===
+
+Ex1:
+===
+import time 
+X1=eval(input("X1_value:"))
+X2=eval(input("X2_value:"))
+res1=X1*X2 
+print("SC is:",res1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+
+
+
+
+
+
+

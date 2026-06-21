@@ -1,0 +1,635 @@
+An identifier/variable:(Both are different)
+==========================================
+
+Q1)What is the difference between an identifier or variable?
+===========================================================
+
+Identifiers:
+===========
+An identifier is just a name used to identify something in a program.
+                 ===================================================
+It can refer to many kinds of entities:
+
+variables
+
+functions
+
+classes
+
+constants
+
+objects
+
+modules, etc.
+
+Example in Python:
+
+x = 10       # 'x' is an identifier for a variable
+def add():   # 'add' is an identifier for a function
+    pass
+class Car:   # 'Car' is an identifier for a class
+    pass
+Here, x, add, and Car are all identifiers, but they are not all variables.
+
+Variables:
+==========
+A variable is a storage location that holds data, and it is accessed using an identifier.
+                                                  ======================================
+Example:
+
+age = 25
+
+
+age → identifier
+
+The storage location in memory that holds the value 25 → variable
+
+So, a variable always has an identifier, but not every identifier refers to a variable.
+
+Note:
+=====
+* All variables are identifiers (because they need a name).
+
+* Not all identifiers are not variables (since identifiers can name functions, classes, constants, etc.).
+
+
+1+2=3 
+2+1=3
+
+It is a name inside the Python Program/Python Script/Python module.
+
+Rule_1:
+======
+Only allow characters AtoZ and atoz and number from 0-9 and only one special character _.
+
+Special characters in Python:
+============================
+_,space,$,#,@,.  are not allowed to define variable names.
+
+Only _ special character is allowed
+
+
+Ex1:
+===
+import time 
+ABC=17000 
+print("The value is:",ABC)
+print()
+print("The address is:",id(ABC))
+print()
+print("The data type is:",type(ABC))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+C:\Users\gyris\OneDrive\Desktop\Python with Agentic_AI>py demo15.py
+The value is: 17000
+
+The address is: 3132260894608
+
+The data type is: <class 'int'>
+
+End of an application
+
+Ex2:
+===
+import time 
+abc=17000 
+print("The value is:",abc)
+print()
+print("The address is:",id(abc))  # every time we get the different address when executing the program
+print()
+print("The data type is:",type(abc))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+ABCabc=17000 
+print("The value is:",ABCabc)
+print()
+print("The address is:",id(ABCabc))
+print()
+print("The data type is:",type(ABCabc))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+ABCabc12345=17000 
+print("The value is:",ABCabc12345)
+print()
+print("The address is:",id(ABCabc12345))
+print()
+print("The data type is:",type(ABCabc12345))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+ABC_abc_12345=17000 
+print("The value is:",ABC_abc_12345)
+print()
+print("The address is:",id(ABC_abc_12345))
+print()
+print("The data type is:",type(ABC_abc_12345))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex6:
+===
+import time 
+_=19000 
+print("The value is:",_)
+print()
+print("The address is:",id(_))
+print()
+print("The data type is:",type(_))
+print()
+time.sleep(3)
+print("End of an application")
+
+
+Ex7:
+===
+import time 
+_________________________________________=19000 
+print("The value is:",_________________________________________)
+print()
+print("The address is:",id(_________________________________________))
+print()
+print("The data type is:",type(_________________________________________))
+print()
+time.sleep(3)
+print("End of an application")
+
+Ex8:
+===
+import time 
+_ _=150 
+print("The value is:",_ _)
+print()
+print("The address is:",id(_ _))
+print()
+print("The data type is:",type(_ _))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ File "demo15.py", line 2
+    _ _=150
+      ^
+SyntaxError: invalid syntax
+
+
+Ex9:
+===
+import time 
+$=150  # syntaxerror
+print("The value is:",$)
+print()
+print("The address is:",id($))
+print()
+print("The data type is:",type($))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex10:
+====
+import time 
+ABC_abc_$=150 
+print("The value is:",ABC_abc_$)
+print()
+print("The address is:",id(ABC_abc_$))
+print()
+print("The data type is:",type(ABC_abc_$))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex11:
+====
+import time 
+ABC abc=150 
+print("The value is:",ABC abc)
+print()
+print("The address is:",id(ABC abc))
+print()
+print("The data type is:",type(ABC abc))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex12:
+===
+import time 
+ ABC_abc=120 
+print("The value is:", ABC_abc)
+print()
+print("The address is:",id( ABC_abc))
+print()
+print("The data type is:",type( ABC_abc))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Rule_2:
+=======
+An identifier or variable should not start with number from 0-9.
+
+
+Ex1:
+===
+import time 
+12345_ABC_abc=190  # not correct
+print("The value is:",12345_ABC_abc)
+print()
+print("The address is:",id(12345_ABC_abc))
+print()
+print("The data type is:",type(12345_ABC_abc))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+A12345_ABC_abc=190 
+print("The value is:",A12345_ABC_abc)
+print()
+print("The address is:",id(A12345_ABC_abc))
+print()
+print("The data type is:",type(A12345_ABC_abc))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+a12345_ABC_abc=190 
+print("The value is:",a12345_ABC_abc)
+print()
+print("The address is:",id(a12345_ABC_abc))
+print()
+print("The data type is:",type(a12345_ABC_abc))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+_12345_ABC_abc=190  # correct
+print("The value is:",_12345_ABC_abc)
+print()
+print("The address is:",id(_12345_ABC_abc))
+print()
+print("The data type is:",type(_12345_ABC_abc))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Rule_3:
+======
+There is no length limit for an identifier/variable.
+         =================
+Ex1:
+===
+import time 
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=10000
+print("The value is:",AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA)
+print()
+print("The address is:",id(AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA))
+print()
+print("The data type is:",type(AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA))
+print()
+time.sleep(3)
+print("End of an application")
+
+
+SDLC
+====
+->Development Phase
+->Testing Phase
+
+
+Ex2:
+===
+import time 
+A=10000 
+print("The value is:",A)
+print()
+print("The address is:",id(A))
+print()
+print("The data type is:",type(A))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+age=17 
+print("The age is:",age)
+print()
+print("The address is:",id(age))
+print()
+print("The data type is:",type(age))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex4:
+===
+import time 
+Emp_age=17 
+print("The age is:",Emp_age)
+print()
+print("The address is:",id(Emp_age))
+print()
+print("The data type is:",type(Emp_age))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Rule_4:
+======
+
+Python identifiers/variables are case sensitive(different addresses) and case_in_sensitive.(same addresses)
+case sensitive:
+==============
+case sensitive can be represent as if the addresses of variables are different then it is said  to be case sensitive.
+                                   ===========================================
+
+A=1000  ---->id(A) -----> 12345
+B=2000 ---->id(B) -----> 54321
+
+Ex1:
+===
+import time 
+A=1000 
+B=2000 
+print("====Values=====")
+print(A," ",B)
+print()
+print("===Addresses====")
+print(id(A)," ",id(B))
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+C:\Users\Admin\Desktop\Python with Agentic_AI>Python demo1.py
+====Values=====
+1000   2000
+
+===Addresses====
+1506109573008   1506109994480
+
+End of an application
+
+
+case_in_sensitive:
+==================
+
+case_in_sensitive can be represent as if the addresses of variables are same then it is said to case_in_sensitive.
+                                      ======================================
+A=1000 ---->id(A)----> 22331
+B=1000 ----->id(B) ----> 22331
+
+Ex1:
+===
+import time 
+A=1000 
+B=1000
+print("====Values=====")
+print(A," ",B)
+print()
+print("===Addresses====")
+print(id(A)," ",id(B))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop\Python with Agentic_AI>Python demo1.py
+====Values=====
+1000   1000
+
+===Addresses====
+2563290515344   2563290515344
+
+End of an application
+
+C:\Users\Admin\Desktop\Python with Agentic_AI>
+
+
+Ex2:
+===
+import time 
+A=1000 
+A=2000
+A=3000
+A=4000 
+A=5000
+print("====Values=====")
+print(A," ",A)
+print()
+print("===Addresses====")
+print(id(A)," ",id(A))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Rule_5:
+=====
+An identifier/variable should not start with reserved keywords. In Python we do have 35_reserved_keywords in that first three in title case True/False/None and remaining all are in lowercase.                                       =================================================================================
+==================================
+
+keyword ---->kwlist
+
+Note:
+=====
+We can see the list of reserved keywords go to terminal and type py and press enter then import keyword and press enter then keyword.kwlist after that we see list of keywords like this
+py
+import keyword
+keyword.kwlist
+
+
+Ex1:
+===
+import time 
+import keyword 
+print("====35_reserved_keywords====")
+print(keyword.kwlist)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop\Python with Agentic_AI>Python demo1.py
+====35_reserved_keywords====
+['False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try', 'while', 'with', 'yield']
+
+End of an application
+
+C:\Users\Admin\Desktop\Python with Agentic_AI>
+
+
+Ex1:
+===
+import time 
+False=100 
+print("The value is:",False)
+print()
+print("The address is:",id(False))
+print()
+print("The data type is:",type(False))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+ File "demo15.py", line 2
+    False=100
+    ^
+SyntaxError: can't assign to keyword
+
+Ex2:
+===
+import time 
+false=100 # correct because small f is used
+print("The value is:",false)
+print()
+print("The address is:",id(false))
+print()
+print("The data type is:",type(false))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex3:
+===
+import time 
+FalsE=100 # correct because E is placed last
+print("The value is:",FalsE)
+print()
+print("The address is:",id(FalsE))
+print()
+print("The data type is:",type(FalsE))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+True=100 
+print("The value is:",True)
+print()
+print("The address is:",id(True))
+print()
+print("The data type is:",type(True))
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex5:
+===
+import time 
+true=100 
+print("The value is:",true)
+print()
+print("The address is:",id(true))
+print()
+print("The data type is:",type(true))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex6:
+===
+import time 
+TrUe=100 
+print("The value is:",TrUe)
+print()
+print("The address is:",id(TrUe))
+print()
+print("The data type is:",type(TrUe))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex7:
+===
+import time 
+None=100 
+print("The value is:",None)
+print()
+print("The address is:",id(None))
+print()
+print("The data type is:",type(None))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Syntax Error: Can't assign to keyword
+
+Ex8:
+===
+import time 
+none=100 
+print("The value is:",none)
+print()
+print("The address is:",id(none))
+print()
+print("The data type is:",type(none))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Assignment_1:
+==========
+Q1)Develop 20 valid cases using 5 rules of an identifier/variable?
+
+Q2)Develop 20 in_valid_cases using 5 rules of an identifier/variable?
+
+
+
+
+
+

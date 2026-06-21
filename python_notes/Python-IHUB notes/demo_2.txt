@@ -1,0 +1,94 @@
+->Full Stack Python Development with AI/Generative AI(DSA) & AWS:
+=================================================================
+It is a combination of Frontend Technologies and Backend Technologies with databases.
+
+Frontend Technologies:
+================
+->HTML & HTML5
+->CSS & CSS3
+->***JavaScript***
+->Bootstrap Latest Version 
+->AngularJS 
+->Angular 
+->ReactJS 
+
+If we are very strong in Frontend Technologies we do have following positions in IT companies:
+=============================================================================================
+->JavaScript Developer
+->Angular Developer
+->ReactJS Developer
+
+Backend Technologies:
+====================
+It is a combination of Programming Languages/Frameworks/Libraries and databases.
+                       ========================================================
+
+Programming Languages:
+=====================
+->Python
+        .Core Python
+        .Advance Python
+
+
+Frameworks/Libraries:
+====================
+->Django & Django_rest_framework
+->Flask & Flask_rest_ful
+->FastAPI
+
+
+Database Language:
+=================
+SQL/PLSQL   
+
+
+->SDLC ----> Software Development Life Cycle
+->Git/Git hub
+
+->DSA
+======
+     .Dynamic Programming Language
+     .An array module and with their algorithm
+     .Searching algorithm
+     .Sorting algorithm
+     .Graph's
+     .Stack Implementation
+     .Queue Implementation
+     .LinkedList 
+             ->Single LinkedList       
+             ->Double LinkedList
+             ->Circular LinkedList
+
+
+->AI
+====
+      ->LLM ---->Large Language model
+      ->ML
+      ->MLOP
+      ->DL
+      ->DL & IT operations
+      ->NLP
+      ->Generative AI
+      ->Agentic AI
+
+  
+     
+     
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

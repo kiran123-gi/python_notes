@@ -1,0 +1,377 @@
+Interview_Question:
+=============
+Q1)What is the difference between *variable_name and **variable_name?
+
+*variable_name means variable length argument return the data in Tuple format.
+
+**variable_name means keyword variable length argument which return the data 
+in Dict format(key and value_format).
+
+
+Ex1:
+===
+import time 
+def Test_Case1(*X1):
+    print(X1)
+    print()
+    print(type(X1))
+    print()
+    for a1 in X1:
+        print(a1)
+def Test_Case2(**X2):
+    print(X2)
+    print()
+    print(type(X2))
+    print()
+    for obj1,obj2 in X2.items():
+        print(obj1," ",obj2)
+if(__name__=="__main__"):
+    Test_Case1(1001,"Mobile_1",23000.0,"Samsung")
+    print()
+    Test_Case1([10,20,30,40])
+    print()
+    Test_Case2(Pid=1001,Pname="Mobile_1",Price=23000.0,Company="Samsung")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+===
+(1001, 'Mobile_1', 23000, 'Samsung')
+
+<class 'tuple'>
+1001
+Mobile_1
+23000
+Samsung
+
+([10, 20, 30, 40],)
+
+<class 'tuple'>
+[10, 20, 30, 40]
+
+{'Pid': 1001, 'Pname': 'Mobile_1', 'Price': 23000, 'Company': 'Samsung'}
+
+<class 'dict'>
+
+Pid   1001
+Pname   Mobile_1
+Price   23000
+Company   Samsung
+
+
+End of an application
+
+Note:
+====
+While unpacking the list into individual arguments then we use (*[10,20,30,40])  then it is like 10,20,30,40 after that we are passing
+these values to a function then the variable length argument stores the data in tuple format like this "(10,20,30,40)".
+                                           							         ============
+
+While working with Functional Programming Language we do have following
+types of variables which are as follows
+
+->global variable
+->local variable
+->How to define or declare global variable inside a functions
+
+
+->global variable:
+=================
+global variable can be represent as a variable which is define or declare outside the 
+function then it is said to be global variable. The scope of the global variable which
+we can access any_where in our entire application.
+
+
+Ex1:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007] # global variable
+def Test_Case1():
+    for x1 in range(len(L1)):
+        print(L1[x1])
+def Test_Case2():
+    for y1 in range(len(L1)): # access inside or outside the function
+        print(y1)
+def Test_Case3():
+    x1=0 
+    while(x1<len(L1)):
+        print(L1[x1])
+        x1+=1 
+def Test_Case4():
+    print(L1)
+if(__name__=="__main__"):
+    print(L1)
+    print()
+    Test_Case1()
+    print()
+    Test_Case2()
+    print()
+    Test_Case3()
+    print()
+    Test_Case4()
+print()
+time.sleep(3)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+D1={"Pid":1001,"Pname":"Mobile_1","Price":23000}
+def Test_Case1():
+    for x1 in D1.keys():
+        print(x1)
+def Test_Case2():
+    for y1 in D1.values():
+        print(y1)
+def Test_Case3():
+    for a1,a2 in D1.items():
+        print(a1,"===",a2)
+def Test_Case4():
+    D1.clear()
+    print(D1)
+if(__name__=="__main__"):
+    Test_Case1()
+    print()
+    Test_Case2()
+    print()
+    Test_Case3()
+    print()
+    Test_Case4()
+print()
+time.sleep(3)
+print("End of an application")
+
+
+->local variable:
+================
+local variable can be represent as a variable which is define or declare inside a
+function then it is said to be local variable. The scope of the local variable we can
+access with_in the function not outside the function.
+
+
+Ex1:
+===
+import time 
+def Test_Case1():
+    T1=(101,102,103,104,105,106,106,108) # local variable is declared inside a function
+    for x1 in range(len(T1)):
+        if(T1[x1]%2==1):
+            print("Odd_Numbers:",T1[x1])
+def Test_Case2():
+    pass 
+if(__name__=="__main__"):
+    Test_Case1()
+    print()
+    Test_Case2()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+def Test_Case1():
+    T1=(101,102,103,104,105,106,106,108)
+    for x1 in range(len(T1)):
+        if(T1[x1]%2==1):
+            print("Odd_Numbers:",T1[x1])
+def Test_Case2():
+    for y1 in range(len(T1)):  # here we get NameError: name 'T1' is not defined
+        print(T1[y1])
+if(__name__=="__main__"):
+    Test_Case1()
+    print()
+    Test_Case2()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->how to define or declare global variable inside a function?
+============================================================
+We can define or declare global variable using global keyword followed by the variable_name.
+                                         ==================================================
+
+Ex1:
+===
+import time 
+def Test_Case1():
+    global Product_Id=1001 
+(# declaring global variables inside a function by using global keyword with variable name not assign value to it immediately otherwise syntax error is coming)
+    print("Product_Id is:",Product_Id)
+if(__name__=="__main__"):
+    Test_Case1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+File "demo5.py", line 3
+    global Product_Id=1001
+                     ^
+SyntaxError: invalid syntax
+
+Ex2:
+===
+import time 
+def Test_Case1():
+    global Product_Id
+    Product_Id=1001      # this is the correct way to define a global keyword inside a function
+    print("Product_Id is:",Product_Id)
+def Test_Case2():
+    print("Product_Id is:",Product_Id)
+def Test_Case3():
+    print("Product_Id is:",Product_Id)
+if(__name__=="__main__"):
+    Test_Case1()
+    print()
+    Test_Case2()
+    print()
+    Test_Case3()
+    print()
+    print("Product_Id is:",Product_Id)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+Pid=1001
+def Test_Case1():
+    Pname="Mobile_1"
+    global Price 
+    Price=23000.0 
+    print("Pid is:",Pid)
+    print("Pname is:",Pname)
+    print("Price is:",Price)
+def Test_Case2():
+    print("Pid is:",Pid)
+    print("Price is:",Price)
+def Test_Case3():
+    print("Pid is:",Pid)
+    print("Pname is:",Price)
+def Test_Case4():
+    print("Pid is:",Pid)
+    print("Price is:",Price)
+    print("Pname is:",Pname)
+if(__name__=="__main__"):
+    Test_Case1()
+    print()
+    Test_Case2()
+    print()
+    Test_Case3()
+    print()
+    Test_Case4()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Pid is: 1001
+Pname is: Mobile_1
+Price is: 23000.0
+
+Pid is: 1001
+Price is: 23000.0
+
+Pid is: 1001
+Pname is: 23000.0
+
+Pid is: 1001
+Price is: 23000.0
+Traceback (most recent call last):
+  File "demo5.py", line 27, in <module>
+    Test_Case4()
+  File "demo5.py", line 19, in Test_Case4
+    print("Pname is:",Pname)
+NameError: name 'Pname' is not defined
+
+Name_less function /Lambda function(Anonymous Function):
+======================================================
+Python supports Name_less function. It is also known as lambda function. Name_less
+or lambda function can be represent as a function which does not have any name to the
+function then it is said to be Name_less function/Lambda function.In Python we can define
+or declare name_less function/Lambda function using lambda keyword.
+
+S1=lambda var_1,var_2:expression  ---->Syntax for lambda function
+
+Ex1:
+===
+import time 
+if(__name__=="__main__"):
+    S1=lambda x1:x1*x1 
+    print("Square of Positive number is:",S1(5)) # calling the lambda function with variable(parameter)
+    print()
+    print("Square of Negative number is:",S1(-7))
+    print()
+    print("Square of floating_number is:",S1(12.7))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+if(__name__=="__main__"):
+    Add=lambda a,b:a+b 
+    print("The addition is:",Add(121,125))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+if(__name__=="__main__"):
+    max=lambda a,b:a if a>b else b 
+    min=lambda a,b:a if a<b else b
+    print("Max_Object is:",max(1,2))
+    print()
+    print("Min_Object is:",min(1,2))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+if(__name__=="__main__"):
+    max=lambda a,b,c:a if a>b and a>c else b if b>c else c
+    min=lambda a,b,c:a if a<b and a<c else b if b<c else c
+    print("Max_Object is:",max(1,2,3))
+    print()
+    print("Min_Object is:",min(1,2,3))
+print()
+time.sleep(2)
+print("End of an application")
+
+->filter()
+->map()
+->reduce()
+
+->filter():
+==========
+        It is a predefine function in Python. The main objective of filter() function
+is to filter the data/information as per the application reqn. filter() is applicable
+for name_full function and name_less function as well.
+
+
+
+ 
+
+
+
+
+
+
+

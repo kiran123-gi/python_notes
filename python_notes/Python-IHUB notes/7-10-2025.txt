@@ -1,0 +1,615 @@
+Generators in Python:
+====================
+Python supports Generators. Generators are functions in Python. The main objective of generators is to read huge amount of data/information without disturbing.                                ===================                        =============================================================
+==========
+In Python Generators can be implemented using yield keyword and next().
+                                        ==============================
+Ex1:
+===
+import time 
+def Test_Case1():
+    str1="Python Developer"
+    yield str1 
+    str2="Full Stack Python Developer"
+    yield str2 
+    str3="Python with AI Developer"
+    yield str3 
+    str4="Python with Generative AI Developer"
+    yield str4 
+if(__name__=="__main__"):
+    x1=Test_Case1() # here we get generator object 
+    print(next(x1)) # print only "Python Developer" for every next() function for each iteration next value will print
+    print()
+    print(next(x1))
+    print()
+    print(next(x1))
+    print()
+    print(next(x1)) 
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+
+Full Stack Python Developer
+
+Python with AI Developer
+
+Python with Generative AI
+
+End of an application
+
+Ex2:
+===
+import time 
+def Test_Case1():
+    str1="Python Developer"
+    yield str1 
+    str2="Full Stack Python Developer"
+    yield str2 
+    str3="Python with AI Developer"
+    yield str3 
+    str4="Python with Generative AI Developer"
+    yield str4 
+if(__name__=="__main__"):
+    x1=Test_Case1()
+    for x2 in x1: # by using every time next() function instead we use for loop
+        print(x2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+Full Stack Python Developer
+Python with AI Developer
+Python with Generative AI
+
+End of an application
+
+Ex3:
+===
+import time 
+def Test_Case2():
+    T1=(x1*x1 for x1 in range(10)) # By default returns generator object in tuple comprehension
+    print(T1)
+    print()
+    print(type(T1))
+if(__name__=="__main__"):
+    Test_Case2()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+<generator object Test_Case1.<locals>.<genexpr> at 0x000001D560A86A20>
+
+<class 'generator'>
+
+End of an application
+
+Ex4:
+===
+import time 
+def Test_Case2():
+    L1=(x1*x1 for x1 in range(10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)) 
+# but here we used instead of tuple we use list the memory will be stored on our operating system then we get "Memory Out of Bound Error".
+    while True: # every time we get next number so we take while
+        print(next(L1)) # for each time we get next number
+if(__name__=="__main__"):
+    Test_Case2()
+print()
+time.sleep(2)
+print("End of an application")
+
+Note:
+====
+Here we get many numbers so for to stop the execution press ctrl+c(Keyboard Interrupt).
+
+Ex5:
+===
+import time 
+def Test_Case1():
+    L1=[101,102,103,104,105,106,107,108,109]
+    S1=0 
+    for x1 in L1:
+        S1=S1+x1 
+    yield S1 # instead of return we use yield in the generators(functions)
+if(__name__=="__main__"):
+    x1=Test_Case1()  # here we get generator object
+    print("Sum is is:",next(x1)) # so we get single value that time we use "next()" function in generators in python
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Sum is: 945
+
+End of an application
+
+Ex6:
+===
+import time 
+def Test_Case1():
+    L1=[101,102,103,104,105,106,107,108,109]
+    for x1 in range(len(L1)):
+        if(L1[x1]%2==1):
+            yield L1[x1]  
+if(__name__=="__main__"):
+    x1=Test_Case1()
+    for x2 in x1:  # here we get all odd numbers(more than one value) so using the for loop
+        print("Odd_Object in List is:",x2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Odd_Object in List is: 101
+Odd_Object in List is: 103
+Odd_Object in List is: 105
+Odd_Object in List is: 107
+Odd_Object in List is: 109
+
+End of an application
+
+Ex7:
+===
+import time 
+def Test_Case1():
+    str1="Application Developer"
+    str2=""
+    for x1 in range(len(str1)):
+        str2=str1[x1]+str2 
+    yield str2 
+if(__name__=="__main__"):
+    x1=Test_Case1()
+    print("Reverse of a string is:",next(x1)) # here use next() function to display a single string
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Reverse of a string is: repoleveD noitacilppA
+
+End of an application
+
+Ex8:
+===
+import time 
+def Test_Case1():
+    str1="Application Developer"
+    for x1 in str1:
+        if(x1 in ("AEIOUaeiou")):
+            yield x1 
+if(__name__=="__main__"):
+    obj1=Test_Case1()
+    for a2 in obj1: # here using for loop to display more than one value
+        print("Vowels are:",a2)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Vowels are: A
+Vowels are: i
+Vowels are: a
+Vowels are: i
+Vowels are: o
+Vowels are: e
+Vowels are: e
+Vowels are: o
+Vowels are: e
+
+End of an application
+
+Note:
+=====
+-> next() function is used to display a single value.
+
+-> Using the for loop to display more than one value.
+
+File handling in Python:
+=======================
+Python supports File Handling. The main objective of File handling is to store the limited data/information into a File and perform the operations as per the application reqn.                                                    =========================================================================
+
+
+While working with File Handling we do have following types of functions and attribute which are as follows:
+                                                               =======================
+->open():It is used to open the file 
+->close():It is used to close the file 
+->name: It is an attribute which is used to know the file name.
+->mode: It is an attribute which is used to know the mode of the file
+->closed: It is used to close the file 
+->readable():It is used to know whether a file is readable or not 
+->writable():It is used to know whether a file is writable or not
+
+
+While working with File handling in Python We can insert two types of data. They are:
+                                                ========================
+->Alpha numerical data(uppercase, lowercase, digits and special characters)
+->Binary data (either 0's or 1's)
+
+
+To insert alpha numerical data we do have following modes which are as follows:
+==============================================================================
+
+r ---> read only # default mode
+r+  ---> read and write 
+w  ----> write only
+w+  ---->write and read mode 
+a   ----> append 
+a+ ----> append and read mode 
+x  -----> exclusive mode 
+x+  ----> exclusive and read mode 
+
+To insert binary data we do have following modes which are as follows:
+======================================================================
+rb ---> read only 
+r+b ---> read and write 
+wb  ----> write 
+w+b  ---->write and read mode 
+ab  ----> append 
+a+b ----> append and read mode 
+xb  -----> exlcusive mode 
+x+b  ----> exclusive and read mode 
+
+
+Note:
+=====
+     By default mode is read mode  ---> r mode
+                        =========
+
+Ex1:
+===
+import time 
+f1=open("F1.txt") # first create file and then only open the file otherwise we get file does not exist
+print("====File_Details===")
+print("File_Name is:",f1.name)
+print("File_Mode is:",f1.mode)
+print("File_Closed is:",f1.closed) # file not closed
+print("File is readable or not:",f1.readable())
+print("File is writable or not:",f1.writable())
+print()
+f1.close()  # must and should close the file
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+====File_Details====
+File_Name is: F1.txt
+File_Mode is: r
+File_Closed is: False
+File is readable or not: True # by default read mode
+File is writable or not: False
+
+End of an application
+
+Ex2:
+===
+import time 
+f1=open("F1.txt","r") # here also read only
+print("====File_Details===")
+print("File_Name is:",f1.name)
+print("File_Mode is:",f1.mode)
+print("File_Closed is:",f1.closed)
+print("File is readable or not:",f1.readable())
+print("File is writable or not:",f1.writable())
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+====File_Details====
+File_Name is: F1.txt
+File_Mode is: r
+File_Closed is: False
+File is readable or not: True
+File is writable or not: False
+
+End of an application
+
+Ex3:
+===
+import time 
+f1=open("F1.txt","w")
+print("====File_Details===")
+print("File_Name is:",f1.name)
+print("File_Mode is:",f1.mode)
+print("File_Closed is:",f1.closed)
+print("File is readable or not:",f1.readable())
+print("File is writable or not:",f1.writable())
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+====File_Details====
+File_Name is: F1.txt
+File_Mode is: w
+File_Closed is: False
+File is readable or not: False
+File is writable or not: True
+
+End of an application
+
+Ex4:
+===
+import time 
+f1=open("F1.txt","w+")
+print("====File_Details===")
+print("File_Name is:",f1.name)
+print("File_Mode is:",f1.mode)
+print("File_Closed is:",f1.closed)
+print("File is readable or not:",f1.readable())
+print("File is writable or not:",f1.writable())
+print()
+f1.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+====File_Details====
+File_Name is: F1.txt
+File_Mode is: w+
+File_Closed is: False
+File is readable or not: True
+File is writable or not: True
+
+End of an application
+
+
+While working with File handling if you want to create a new file with it's content we do have following predefine functions which are as follows:
+                                                ============================================================================
+->write()
+->writelines()
+
+->write():
+==========
+      It is a predefine function in Python while working with File Handling. The main objective of write() function is to create new file with it's content.
+              ============================                                                         ========================================================
+
+Ex1:
+===
+import time 
+f2=open("F2.txt","w")
+f2.write(12345) # suppose if we want to create a new file with it's content in file handling use write() and writelines() functions
+f2.write(54321)
+f2.write(11223)
+f2.write(55441)
+print()
+print("File is created successfully ...")
+print()
+f2.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Traceback (most recent call last):
+  File "test1.py", line 3, in <module>
+    f2.write(12345)
+TypeError: write() argument must be str, not int
+
+Note:
+=====
+By default both write() and writelines() functions always take the data in string format so we use quotes("").
+                                                   ==========================================================
+Ex2:
+===
+import time 
+f2=open("F2.txt","w")
+f2.write("12345\n") # for printing one by one use "\n".
+f2.write("54321\n")
+f2.write("11223\n")
+f2.write("55441\n")
+print()
+print("File is created successfully ...")
+print()
+f2.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+File is created successfully ... 
+######
+In that file data will appear like this
+12345
+54321
+11223
+55441
+
+End of an application
+
+Ex3:
+===
+import time 
+f2=open("F2.txt","w")
+f2.write("ABCD\n") # in that same file we write another data then previous data override then the updated data will be updated in a file
+f2.write("abcd\n")
+f2.write("Abcd\n")
+f2.write("ABcd\n")
+print()
+print("File is created successfully ...")
+print()
+f2.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+File is created successfully ...  
+######
+In that file data will appear like this
+ABCD
+abcd
+Abcd
+ABcd
+
+End of an application
+
+Ex4:
+===
+import time 
+f2=open("F2.txt","a") # here using append mode then previous data and updated data both are updated in a file
+f2.write("AAAA\n")
+f2.write("BBBB\n")
+f2.write("CCCC\n")
+f2.write("DDDD\n")
+print()
+print("File is created successfully ...")
+print()
+f2.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+File is created successfully ...
+######
+In that file data will appear like this
+ABCD
+abcd
+Abcd
+ABcd
+AAAA
+BBBB
+CCCC
+DDDD
+
+End of an application
+
+Ex5:
+===
+import time 
+f2=open("F2.txt","x") # exclusive mode(line 2) While working with exclusive mode we want to create a new file(in the previous file already we have data)
+f2.write("12000\n")
+f2.write("15000\n")
+f2.write("17000\n")
+f2.write("19000\n")
+print()
+print("File is created successfully ...")
+print()
+f2.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+FileExistsError: [Errno 17] File exists: 'F1.txt'   # In the same file we perform "Exclusive mode" then we get this error
+
+Ex6:
+===
+import time 
+f2=open("F3.txt","x") # when we execute it in terminal the file is created and stored the data in file(while working with exclusive mode new file is created)
+f2.write("12000\n")
+f2.write("15000\n")
+f2.write("17000\n")
+f2.write("19000\n")
+print()
+print("File is created successfully ...")
+print()
+f2.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+
+File is created successfully ...
+######
+In that file data will appear like this
+12000
+15000
+17000
+19000
+
+End of an application
+
+
+->writelines():
+==============
+          It is a predefine function in Python while working with File Handling. The main objective of writelines() function is to insert the objects with 
+                  ============================                                                         ===================================================
+their properties.
+=================
+
+Problem_1:
+=========
+import time 
+f2=open("F5.txt","w")
+L1=[1001,"Mobile_1",29000.0,"Samsung","21/11/2025","21/11/2026"]  
+# these are properties and object is product # here all are in string but Pid and Price not in string so we get typeerror
+f2.writelines(L1)
+print()
+print("A new file is created successfully ...")
+f2.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+File "demo14.py", line 4, in <module>
+    f2.writelines(L1)
+TypeError: writelines() argument must be str, not int
+
+Note:
+=====
+If we place all properties in quotes then we get the following output:
+
+File is created successfully ...
+
+
+End of an application
+
+In that file data stored like this:
+===================================
+
+1001Mobile_129000.0Samsung21/11/202521/11/2026 (stores in one line because we don't use "\n" come to next line)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

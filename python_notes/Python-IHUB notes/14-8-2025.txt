@@ -1,0 +1,232 @@
+==================================
+Pid   Pname    Price      Company
+==================================
+101    A1       100        A11     
+102    B1       200        B11
+103    C1       300        C11 
+104    D1       400        D11
+==================================
+
+zip():
+=====
+     It is a predefine function in Python and return Tuple object. The main objective of
+zip() as follows                                     ============
+                               ->It is used to convert the more than one data structure data 
+                               ->It is used to fetch the more than two values.
+
+Note: zip() function always return the data in zip object format. so we use typecasting like tuple, dict etc.(by default return the values in column wise in 
+=====   tuple format).
+
+
+
+Ex1:
+===
+import time 
+L1=[1001,1002,1003,1004,1005]
+print(L1)
+print()
+print(type(L1))
+print()
+T1=tuple(L1)
+print(T1)
+print()
+print(type(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Problem_1:
+=========
+import time 
+L1=[1001,1002,1003,1004,1005]
+L2=[2001,2002,2003,2004,2005]
+print(L1," ",type(L1))
+print()
+print(L2," ",type(L2))
+print()
+T1=tuple(L1,L2)
+print(T1)
+print()
+print(type(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+=====
+
+C:\Users\Admin\Desktop>Python test1.py
+[1001, 1002, 1003, 1004, 1005]   <class 'list'>
+
+[2001, 2002, 2003, 2004, 2005]   <class 'list'>
+
+Traceback (most recent call last):
+  File "test1.py", line 8, in <module>
+    T1=tuple(L1,L2)
+TypeError: tuple expected at most 1 arguments, got 2
+
+C:\Users\Admin\Desktop>
+
+
+Ex2:
+===
+import time 
+L1=[1001,1002,1003,1004,1005]
+L2=[2001,2002,2003,2004,2005]
+print(L1," ",type(L1))
+print()
+print(L2," ",type(L2))
+print()
+T1=tuple(zip(L1,L2))  # ((1001,2001),(1002,2002),(1003,2003),(1004,2004),(1005,2005))
+print(T1)
+print()
+print(type(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+L1=[1001,1002,1003,1004,1005]
+L2=[2001,2002,2003,2004,2005]
+L3=[3001,3002,3003,3004,3005]
+print(L1," ",type(L1))
+print()
+print(L2," ",type(L2))
+print()
+print(L3," ",type(L3))
+print()
+T1=tuple(zip(L1,L2,L3))
+print(T1)
+print()
+print(type(T1))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+L1=["Eid","Ename","Esal","Company"]
+L2=[1001,"Rahul_1",34500.0,"HCL"]
+print(L1," ",type(L1))
+print()
+print(L2," ",type(L2))
+print()
+res1=dict(zip(L1,L2))
+print(res1)
+print()
+print(type(res1))
+print()
+for a1,a2 in res1.items():
+    print(a1,"===",a2)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex5:
+===
+import time 
+Pid=[] 
+Pname=[] 
+Price=[] 
+Company=[]
+n=eval(input("Enter the number of row:"))
+for x1 in range(n):
+    obj1=int(input("Enter the Pid:"))
+    Pid.append(obj1)
+    obj2=input("Enter the Pname:")
+    Pname.append(obj2)
+    obj3=float(input("Enter the Price:"))
+    Price.append(obj3)
+    obj4=input("Enter the Company:")
+    Company.append(obj4)
+print()
+print("=============================")
+print("Pid","Pname","Price","Company")
+print("===============================")
+for x1,x2,x3,x4 in zip(Pid,Pname,Price,Company): # return the zip object access individual elements like this
+    print(x1,x2,x3,x4)
+print("============================")
+print()
+time.sleep(2)
+print("End of an application")
+
+Note:
+=====
+L1 = [10,20,30,40,50,60]
+L2 = [40,50,60,70,80,90]
+result = zip(L1,L2)  # return the zip object
+print(result) # it will iterate like this we get one by one tuple
+for x1 in result:
+    print(x1) # return the values in tuple format by using zip() function(default)
+
+O/P:
+====
+(10,40)
+(20,50)
+(30,60)
+(40,70)
+(50,80)
+(60,90)
+
+if we can access individual elements from zip object assign the variables to define how many objects we define in each list that much variables we define. 
+
+for x1,x2 in zip(L1,L2):
+    print(x1,x2)
+
+O/P:
+====
+10 40
+20 50
+30 60
+40 70
+50 80
+60 90
+
+
+Ex6:
+===
+import time 
+import numpy as np 
+res1=np.array([[1,2,3],[4,5,6],[7,8,9]])
+print(res1)
+print()
+print(res1.ndim)
+print()
+for x1 in res1:
+    for x2 in x1:
+        print(x2,end=" ")
+    print()
+print()
+res2=np.array([[1,2,3],[4,5,6],[7,8,9]],ndmin=5)
+print(res2)
+print()
+print(res2.ndim)
+print()
+for y1 in res2:
+    for y2 in y1:
+        for y3 in y2:
+            for y4 in y3:
+                for y5 in y4:
+                    print(y5,end=" ")
+                print()
+print()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+
+
+
+
+
+ 

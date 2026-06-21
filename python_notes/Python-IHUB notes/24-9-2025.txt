@@ -1,0 +1,298 @@
+Working on super() keyword:
+==========================
+super is a keyword in Python. The main objective of super() keyword is to access the parent members in child class. Members can be variables/methods.
+                                                                       ===========================================                 =================
+Ex1:
+===
+import time 
+class Person_Class:   # this is hierarchical inheritance because more than one child classes extend from the parent class
+    def __init__(self,name,age):
+        self.name=name 
+        self.age=age 
+    def m1(self):
+        print("Name is:",self.name)
+        print("Age is is:",self.age)
+class Employee_Class(Person_Class):
+    def __init__(self,name,age,eid,esal,design,company):
+        super().__init__(name,age)  # to extract the instance variables in constructor method of parent class
+        self.eid=eid 
+        self.esal=esal 
+        self.design=design 
+        self.company=company 
+    def m2(self):
+        super().m1()   # to extract the instance method of super class
+        print("Eid is:",self.eid)
+        print("Esal is:",self.esal)
+        print("Design is:",self.design)
+        print("Company is:",self.company)
+class Student_Class(Person_Class):
+    def __init__(self,name,age,sid,marks,subject):
+        super().__init__(name,age)
+        self.sid=sid 
+        self.marks=marks 
+        self.subject=subject 
+    def m3(self):
+        super().m1()
+        print("Sid is:",self.sid)
+        print("Marks are:",self.marks)
+        print("Subject is:",self.subject)
+e1=Employee_Class("Jessica",23,1001,39000,"AI Engineer","HCL")
+e1.m2()
+print()
+s1=Student_Class("Priya",20,3001,70,"Python/JS/SQL/AI")
+s1.m3()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Name is: Jessica
+Age is: 23
+Eid is: 1001
+Esal is: 39000
+Design is: AI_Engineer
+Company is: HCL
+
+Name is: Priya
+Age is: 20
+Sid is: 3001
+Marks are: 70
+Subject is: Python/JS/SQL/AI
+
+End of an application
+
+Q1)Can we access four methods of parent class inside the child class constructor?(4 methods are constructor, instance, class and static methods)
+================================================================================
+Yes
+
+Ex1:
+===
+import time 
+class A_class:    # Parent_class
+    def __init__(self):
+        print("Python Developer")
+    def m1(self):
+        print("Full Stack Python Developer")
+    @classmethod 
+    def m2(self):
+        print("Python with AI Developer")
+    @staticmethod 
+    def m3():
+        print("Python with Generative AI Developer")
+class B_class(A_class):  # Child_class 
+    def __init__(self):  # inside the child class constructor method
+        super().__init__()
+        super().m1()
+        super().m2()
+        super().m3()
+b1=B_class()  # automatically executes the constructor_method
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+Full Stack Python Developer
+Python with AI Developer
+Python with Generative AI Developer
+
+End of an application
+
+Q2)Can we access four methods of parent class inside the child class Instance method/Non static method?
+=======================================================================================================
+Yes
+
+Ex1:
+===
+import time 
+class A_class:  # Parent_class
+    def __init__(self):  # 2 times executes this statement for object creation and again in instance method also calling the parent class of constructor method
+        print("Python Developer")
+    def m1(self):
+        print("Full Stack Python Developer")
+    @classmethod 
+    def m2(self):
+        print("Python with AI Developer")
+    @staticmethod 
+    def m3():
+        print("Python with Generative AI Developer")
+class B_class(A_class):  # Child_class
+    def s1(self):    # instance method
+        super().__init__()
+        super().m1()
+        super().m2()
+        super().m3()
+b1=B_class()  # when object creating constructor method executes
+b1.s1()  # calling the instance method with object again one more time constructor executes
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+Python Developer
+Full Stack Python Developer
+Python with AI Developer
+Python with Generative AI Developer
+
+End of an application
+
+Ex2:
+===
+import time    # this is multilevel inheritance with same method name
+class A_class:
+    def m1(self):
+        print("A_class Implemenation ...")
+class B_class (A_class):
+    def m1(self):
+        print("B_class Implementation ...")
+class C_class(B_class):
+    def m1(self):
+        print("C_class Implementation ...")
+class D_class(C_class):
+    def m1(self):
+        print("D_class Implementation ..")
+class E_class(D_class):
+    def m1(self):
+        A_class.m1(self)   # only A_class implementation executes(if self parameter is not given then we get TypeError)
+e1=E_class()                                                         ==================================================
+e1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+A_class Implementation ...
+
+End of an application
+
+Ex3:
+===
+import time 
+class A_class:
+    def m1(self):
+        print("A_class Implemenation ...")
+class B_class(A_class):
+    def m1(self):
+        print("B_class Implementation ...")
+class C_class(B_class):
+    def m1(self):
+        print("C_class Implementation ...")
+class D_class(C_class):
+    def m1(self):
+        print("D_class Implementation ..")
+class E_class(D_class):
+    def m1(self):
+        super(B_class,self).m1()    # accessing the from one class methods in another class by using two ways 1) Class Name and 2) super keyword
+e1=E_class()
+e1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+A_class Implementation ...  
+# here we get A_class implementation so we write super(B_class,self).m1()) or we get B_class like this (super(C_class,self).m1())
+
+End of an application
+
+Ex4:
+===
+import time 
+class A_class:
+    def m1(self):
+        print("A_class Implemenation ...")
+class B_class(A_class):
+    def m1(self):
+        print("B_class Implementation ...")
+class C_class(B_class):
+    def m1(self):
+        print("C_class Implementation ...")
+class D_class(C_class):
+    def m1(self):
+        print("D_class Implementation ..")
+class E_class(D_class):
+    def m1(self):
+        super(B_class,self).m1()  # By using super keyword to get A_class
+        print()
+        A_class.m1(self)          # By using class name to get A_class
+e1=E_class()
+e1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+A_class Implementation ...
+
+A_class Implementation ...
+
+End of an application
+
+Ex5:
+===
+import time 
+class A_class:
+    Product_Id=1001  # static variable
+    def __init__(self):
+        self.Product_Name="Laptop_1"
+class B_class(A_class):
+    def m1(self):
+        print("Product_id is:",super().Product_Id)  # static variables can be accessed by super keyword and classname
+        print()
+        print("Product_Name is:",super().Product_Name)  # instance variables not accessed by super keyword(only by self)
+b1=B_class()
+b1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Product_id is: 1001
+
+Traceback (most recent call last):
+  File "demo8.py", line 12, in <module>
+    b1.m1()
+  File "demo8.py", line 10, in m1
+    print("Product_Name is:",super().Product_Name)
+AttributeError: 'super' object has no attribute 'Product_Name'
+
+Ex6:
+===
+import time 
+class A_class:
+    Product_Id=1001 # static variable
+    def __init__(self):
+        self.Product_Name="Laptop_1"   # instance variable
+class B_class(A_class):
+    def m1(self):
+        print("Product_id is:",super().Product_Id)  # accessed by super keyword
+        print()
+        print("Product_Id is:",B_class.Product_Id)  # static variables can be accessed by class name(here we use B_class because we inherit methods from A_class)
+        print()
+        print("Product_Name is:",self.Product_Name) # instance variables can be accessed by "self parameter"
+b1=B_class()
+b1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+    
+O/P:
+====
+Product_id is: 1001
+
+Product_Id is: 1001
+
+Product_Name is: Laptop_1
+
+End of an application
+
+
+

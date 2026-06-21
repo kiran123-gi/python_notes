@@ -1,0 +1,487 @@
+Q1)How to create a Database in MYSQL_Database?
+=============================================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    obj1="create database Python_48_Batch"
+    con=mysql.connector.connect(host="localhost",user="root",password="")  # in MySQL we use user and password only
+    cursor=con.cursor()
+    cursor.execute(obj1)
+    print("Database is created successfully....")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()  # if there is any problem in code before save the data(skip the line) and then display the exception 
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+| python_48_batch    |
+
+
+Q2)How to create a new table inside the our Database?
+=====================================================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    obj1="create table Products(Pid INT,Pname VARCHAR(25),Price INT)"
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute(obj1)
+    print("Table is created successfully....")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()  # first close the cursor
+    elif con:
+        con.close()     # then connection(con) is closed
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+MariaDB [(none)]> use Python_48_batch;
+Database changed
+MariaDB [Python_48_batch]> show tables;
++---------------------------+
+| Tables_in_python_48_batch |
++---------------------------+
+| products                  |
++---------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [Python_48_batch]> desc Products; (with columns we see the table using this syntax)
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| Pid   | int(11)     | YES  |     | NULL    |       |
+| Pname | varchar(25) | YES  |     | NULL    |       |
+| Price | int(11)     | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+
+
+Q3)How to add the additional column to existing table?
+=====================================================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    obj1="alter table Products add Company VARCHAR(25)"
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute(obj1)
+    print("A column is added successfully ....")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+MariaDB [Python_48_batch]> desc Products;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| Pid     | int(11)     | YES  |     | NULL    |       |
+| Pname   | varchar(25) | YES  |     | NULL    |       |
+| Price   | int(11)     | YES  |     | NULL    |       |
+| Company | varchar(25) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+4 rows in set (0.025 sec)
+
+MariaDB [Python_48_batch]>
+
+
+Q4)How to change the Table_Name?
+================================
+
+Ex1:
+==
+import time 
+import mysql.connector 
+try:
+    obj1="alter table Products rename as P1"
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute(obj1)
+    print("Table is changed successfully ....")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+MariaDB [Python_48_batch]> desc P1;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| Pid     | int(11)     | YES  |     | NULL    |       |
+| Pname   | varchar(25) | YES  |     | NULL    |       |
+| Price   | int(11)     | YES  |     | NULL    |       |
+| Company | varchar(25) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+4 rows in set (0.025 sec)
+
+
+
+Q5)How to add the single record?
+================================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    obj1="insert into P1 values(1001,'Mobile_1',23000,'Samsung')" # here using DML commands so when we use the DML commands con.commit() is used
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute(obj1)
+    con.commit()   # For DML commands we use this(In real word DML commands is used for transactions)
+    print("A record is added successfully ....")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+Note:
+=====
+In DML commands we use commit() because we want to save the data permanently.
+
+
+OUTPUT:
+=====
+MariaDB [Python_48_batch]> select * from P1;
++------+----------+-------+---------+
+| Pid  | Pname    | Price | Company |
++------+----------+-------+---------+
+| 1001 | Mobile_1 | 23000 | Samsung |
++------+----------+-------+---------+
+1 row in set (0.000 sec)
+
+MariaDB [Python_48_batch]>
+
+
+Q6)Inserting two records manually? (more than one records added to the database)
+==================================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    obj1="insert into P1 values(%s,%s,%s,%s)"
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    obj2=([1002,"Mobile_2",27000,"Samsung"],[1003,"Mobile_3",29000,"Samsung"]) # assign values to another variable(obj2) and pass the obj1,obj2
+    cursor.executemany(obj1,obj2)  # here use executemany() command
+    con.commit()
+    print("Two record are added successfully")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+=======
++------+----------+-------+---------+
+| Pid  | Pname    | Price | Company |
++------+----------+-------+---------+
+| 1001 | Mobile_1 | 23000 | Samsung |
+| 1002 | Mobile_2 | 27000 | Samsung |
+| 1003 | Mobile_3 | 29000 | Samsung |
++------+----------+-------+---------+
+3 rows in set (0.000 sec)
+
+
+
+Q7)How to insert the data using for loop by reading the data from the keyboard?
+===============================================================================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    n=eval(input("Enter the number of rows:"))
+    for x1 in range(n):
+        Pid=int(input("Enter the Pid:"))
+        Pname=input("Enter the Pname:")
+        Price=float(input("Enter the Price:"))
+        Company=input("Enter the Company:")
+        sql="insert into P1 values(%s,'%s',%s,'%s')"
+        cursor.execute(sql%(Pid,Pname,Price,Company)) # this way to pass the one by one data into the table(by using for loop)
+        con.commit()
+    print()
+    print("Records are inserted successfully ....")
+
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+MariaDB [Python_48_batch]> select * from P1;
++------+----------+-------+---------+
+| Pid  | Pname    | Price | Company |
++------+----------+-------+---------+
+| 1001 | Mobile_1 | 23000 | Samsung |
+| 1002 | Mobile_2 | 27000 | Samsung |
+| 1003 | Mobile_3 | 29000 | Samsung |
+| 1004 | Mobile_4 | 31000 | Samsung |
+| 1005 | Mobile_5 | 33000 | Samsung |
+| 1006 | Mobile_6 | 37000 | Samsung |
++------+----------+-------+---------+
+6 rows in set (0.000 sec)
+
+MariaDB [Python_48_batch]>
+
+
+
+Q8)How to insert the record using while loop?
+=============================================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    while(True):  # if we don't know how many records inserted then using the while loop
+        Pid=int(input("Enter the Pid:"))
+        Pname=input("Enter the Pname:")
+        Price=float(input("Enter the Price:"))
+        Company=input("Enter the Company:")
+        sql="insert into P1 values(%s,'%s',%s,'%s')"
+        cursor.execute(sql%(Pid,Pname,Price,Company))
+        option=input("Do you want to insert one more record[YES|NO]:") # checking the condition to terminate of the while loop(otherwise infinite times runs)
+        if(option=="NO"):
+            con.commit()
+            break        # break the loop
+    print("Data inserted successfully ...")
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+=====
++------+----------+-------+---------+
+| Pid  | Pname    | Price | Company |
++------+----------+-------+---------+
+| 1001 | Mobile_1 | 23000 | Samsung |
+| 1002 | Mobile_2 | 27000 | Samsung |
+| 1003 | Mobile_3 | 29000 | Samsung |
+| 1004 | Mobile_4 | 31000 | Samsung |
+| 1005 | Mobile_5 | 33000 | Samsung |
+| 1006 | Mobile_6 | 37000 | Samsung |
+| 1007 | Mobile_7 | 12000 | Samsung |
+| 1008 | Mobile_8 | 13000 | Samsung |
++------+----------+-------+---------+
+8 rows in set (0.001 sec)
+
+
+
+To read the database data from the database to console/application console we do have 
+following methods
+
+->cursor.fetchall():It is used to fetch complete records   # we get data in multiple lists in tuple
+->cursor.fetchone():It is used to fetch only one record
+->cursor.fetchmany():It is used to fetch parameterized query
+
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute("select * from P1")  # reading the data from the database use this method
+    data=cursor.fetchall()
+    print("===Product_Information====")
+    for x1 in data:  # in tuple we get multiple lists
+        print("Pid is:",x1[0])
+        print("Pname is:",x1[1])
+        print("Price is:",x1[2])
+        print("Company is:",x1[3])
+        print()
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+import mysql.connector 
+try:
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute("select * from P1")
+    data=cursor.fetchall()
+    print("===Product_Information====")
+    for x1 in data:  
+        for x2 in x1:
+            print(x2,end="  ")
+        print()
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Q9)How to delete the a row?
+===========================
+
+Ex1:
+===
+import time 
+import mysql.connector 
+try:
+    sql="delete from P1 where Pid=1001"        # DML commands is used so commit() is used to save the data permanently
+    con=mysql.connector.connect(host="localhost",user="root",password="",database="Python_48_Batch")
+    cursor=con.cursor()
+    cursor.execute(sql)
+    print("A record is removed successfully")
+    con.commit()
+except mysql.connector.DatabaseError as e:
+    if con:
+        con.rollback()
+        print("Exception_Name is:",e)
+finally:
+    if cursor:
+        cursor.close()
+    elif con:
+        con.close()
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+=======
++------+----------+-------+---------+
+| Pid  | Pname    | Price | Company |
++------+----------+-------+---------+
+| 1002 | Mobile_2 | 27000 | Samsung |
+| 1003 | Mobile_3 | 29000 | Samsung |
+| 1004 | Mobile_4 | 31000 | Samsung |
+| 1005 | Mobile_5 | 33000 | Samsung |
+| 1006 | Mobile_6 | 37000 | Samsung |
+| 1007 | Mobile_7 | 12000 | Samsung |
+| 1008 | Mobile_8 | 13000 | Samsung |
++------+----------+-------+---------+
+7 rows in set (0.000 sec)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

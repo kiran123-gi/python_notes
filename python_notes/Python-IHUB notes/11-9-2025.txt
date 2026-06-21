@@ -1,0 +1,539 @@
+->reshape():
+===========
+           It is a predefine function in numpy module. The main objective of reshape() function is
+divide the dimensions as per the application reqn. reshape() function always return the data in two dimensional format.
+=====================                                                        =========================================
+
+Ex1:
+===
+import time 
+import numpy as np 
+res1=np.array([101,102,103,104,105,106,201,202,203,204,205,206]) # we have 12 objects
+print("====Before_operations====")
+print(res1)
+print()
+print(res1.ndim)
+print("===After_operations=====")
+res2=res1.reshape(2,6) # 2 rows(dimensions) and 6 columns(objects)
+print(res2)
+print()
+print(res2.ndim)
+print()
+for x1 in res2:
+    for x2 in x1:
+        print(x2,end=" ")
+    print()
+print()
+time.sleep(2)
+print("End of an applications")
+
+O/P:
+====
+====Before_operations====
+[101 102 103 104 105 106 201 202 203 204 205 206]
+
+1
+===After_operations=====
+[[101 102 103 104 105 106]
+ [201 202 203 204 205 206]]
+
+2
+
+101 102 103 104 105 106
+201 202 203 204 205 206
+
+End of an applications
+
+Ex2:
+===
+import time 
+import numpy as np 
+res1=np.array([101,102,103,104,105,106,201,202,203,204,205,206])
+print("====Before_operations====")
+print(res1)
+print()
+print(res1.ndim)
+print("===After_operations=====")
+res2=res1.reshape(6,2)  # 6 rows and 2 columns
+print(res2)
+print()
+print(res2.ndim)
+print()
+for x1 in res2:
+    for x2 in x1:
+        print(x2,end=" ")
+    print()
+print()
+time.sleep(2)
+print("End of an applications")
+
+O/P:
+====
+=====Before_Operations====
+[101 102 103 104 105 106 201 202 203 204 205 206]
+
+1
+
+=====After_Operations=====
+[[101 102]
+ [103 104]  # these all are considered as 1 and outer has 1. So we have 2 dimensions
+ [105 106]
+ [201 202]
+ [203 204]
+ [205 206]]
+
+2
+
+101 102
+103 104
+105 106
+201 202
+203 204
+205 206
+
+End of an application
+
+Ex3:
+===
+import time 
+import numpy as np 
+res1=np.array([101,102,103,104,105,106,201,202,203,204,205,206])
+print("====Before_operations====")
+print(res1)
+print()
+print(res1.ndim)
+print("===After_operations=====")
+res2=res1.reshape(4,3) # 4 rows and 3 columns
+print(res2)
+print()
+print(res2.ndim)
+print()
+for x1 in res2:
+    for x2 in x1:
+        print(x2,end=" ")
+    print()
+print()
+time.sleep(2)
+print("End of an applications")
+
+O/P:
+====
+=====Before_Operations====
+[101 102 103 104 105 106 201 202 203 204 205 206]
+
+1
+
+=====After_Operations=====
+[[101 102 103]
+ [104 105 106]
+ [201 202 203]
+ [204 205 206]]
+
+2
+
+101 102 103
+104 105 106
+201 202 203
+204 205 206
+
+End of an application
+
+Ex4:
+===
+import time 
+import numpy as np 
+res1=np.array([101,102,103,104,105,106,201,202,203,204,205,206])
+print("====Before_operations====")
+print(res1)
+print()
+print(res1.ndim)
+print("===After_operations=====")
+res2=res1.reshape(3,4) # 3 rows and 4 columns
+print(res2)
+print()
+print(res2.ndim)
+print()
+for x1 in res2:
+    for x2 in x1:
+        print(x2,end=" ")
+    print()
+print()
+time.sleep(2)
+print("End of an applications")
+
+O/P:
+====
+=====Before_Operations====
+[101 102 103 104 105 106 201 202 203 204 205 206]
+
+1
+
+=====After_Operations=====
+[[101 102 103 104]
+ [105 106 201 202]
+ [203 204 205 206]]
+
+2
+
+101 102 103 104
+105 106 201 202
+203 204 205 206
+
+End of an application
+
+Ex5:
+===
+import time 
+import numpy as np 
+res1=np.array([101,102,103,104,105,106,201,202,203,204,205,206])
+print(res1)
+print()
+print(res1.ndim)  # is used to know how many dimensions in our application
+print()
+res2=np.array([101,102,103,104,105,106,201,202,203,204,205,206],ndmin=5)  
+                                                      # ndmin is used to change the dimensions format (this means convert 1 dimensions into 5 dimensions)
+print(res2)
+print()
+print(res2.ndim)
+print()
+for x1 in res2:
+    for x2 in x1:
+        for x3 in x2:
+            for x4 in x3:
+                for x5 in x4:
+                    print(x5,end=" ")
+                print()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+=====Before_Operations====
+[101 102 103 104 105 106 201 202 203 204 205 206] # 1 dimensional format
+
+1
+
+=====After_Operations=====
+[[[[[101 102 103 104 105 106 201 202 203 204 205 206]]]]]  # change into 5 dimensions represent square brackets.
+
+5
+
+101 102 103 104 105 106 201 202 203 204 205 206
+
+End of an application
+
+Example for creating an numpy array:
+===================================
+import time 
+import numpy as np 
+res1 = np.array([[10,20,30,40,50],[50,60,70,80,90],[90,80,70,40,30]])
+print(res1)
+print()
+print(res1.ndim)
+res2 = np.array([[10,20,30,40,50],[50,60,70,80,90],[90,80,70,40,30]],ndmin=5)
+print(res2)
+print()
+print(res2.ndim)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+
+[[10 20 30 40 50]
+ [50 60 70 80 90]
+ [90 80 70 40 30]]
+
+2
+[[[[[10 20 30 40 50]
+    [50 60 70 80 90]
+    [90 80 70 40 30]]]]]
+
+5
+
+End of an application
+
+Note:
+=====
+-> c = np.array([
+    [[1, 2, 3], [4, 5, 6]],
+    [[7, 8, 9], [10, 11, 12]]
+])
+print(c.ndim)   # Output: 3
+
+Note:
+=====
+Key Differences:
+===============
+======================================================================================================================================================
+Feature						NumPy								Pandas
+======================================================================================================================================================
+Data Structure			ndarray (n-dimensional array)					    Series & DataFrame
+Data Type			Homogeneous (same type)						    Heterogeneous (different types per column)
+Use Case			Numerical computations						    Data analysis & manipulation
+Speed				Faster for numerical ops					    Slightly slower (adds labels & indexing)
+Indexing			Integer-based							    Label-based (and integer-based)
+Data Handling			Works with raw numbers						    Works with structured data (tables)
+Dependency			Core library							    Built on top of NumPy
+=======================================================================================================================================================
+
+
+->Advance Python(OOPS):
+======================
+
+Q1)When do we say a Programming Language is said to Object Oriented Programming Language?
+=========================================================================================
+A Programming Language is said to Object Oriented Programming if it contains classes,objects,methods.
+If we are starting our Python Program/Python Script with class and creating an object of class then it 
+is said to be Object Oriented Programming Language.
+
+
+Q1)What is class?
+=================
+class is a design/template/blueprint for object creation as per the application reqn.
+                           =============================
+
+Q2)How to create a class in Python?
+===================================
+We can create a class using class keyword followed by the class_name.
+
+class Class_Name:  ---->This is class creation in Python
+         -----
+
+Q3)What is an object?
+=====================
+An object is a Physical existence of class or real time entity.(both living and non-living things)
+
+
+Q4)How to create an object in Python?
+=====================================
+We can create an object in Python as follows
+
+class A_class:  --->This is class
+        -----
+a1=A_class()  ----->This is an object(outside of the class an object is created)
+
+Note:
+====
+       a1 is a Object reference variable (object)
+
+
+Note:
+====
+      While working with Object Oriented Programming Language the root class is a Object class.                                                            						               ================================
+
+
+While working with Object Oriented Programming Language we do have following methods which are as follows
+=========================================================================================================
+
+->Constructor method
+->Instance method or Non static method
+->Class method 
+->Static method 
+
+
+While working with Object Oriented Programming Language we do have following types of variables which are follows:
+==================================================================================================================
+
+->Instance variable(Non static variable)
+->Static variable
+->Local variable
+->Default variable
+
+
+->Constructor method:
+=====================
+
+->It is a method in Python. We can define or declare constructor_method/constructor_function. We can
+define or declare constructor method as follow
+
+                                   def __init__(self): 
+# (we can take any variable instead of self is acceptable in python but self parameter must consider as a best practice for constructor_methods)
+                                          -----
+
+->The main objective of constructor_method/constructor_function is to define or declare application variables. Constructor block is a declarative-block.                        
+                                                                      =======================================
+->Constructor will be executed when we create an object  of class.
+                                       ==========================
+->Per Object constructor will be execute only once.(for one object constructor_method will execute only once).
+
+->If we don't define or declare constructor method then PVM will consider default constructor.
+
+
+Ex1:
+===
+import time 
+class A_class:
+    def __init__(self):
+        print("Constructor_Method/Constructor_Block")
+a1=A_class()  # object is created then the constructor method will execute only once.(we can take any variable for object creation)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+=====
+Constructor_Method/Constructor_Block
+
+End of an application
+
+Ex2:
+===
+import time 
+class A_class:
+    def __init__(X1):  # take any variable as parameter is accepted in python but self is recommended as a best practice.
+        print("Constructor_Method/Constructor_Block")
+a1=A_class()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Constructor_Method/Constructor_Block
+
+End of an application
+
+Ex3:
+===
+import time 
+class A_class:
+    def __init__(): # one parameter must be defined otherwise we get Typeerror
+        print("Constructor_Method/Constructor_Block")
+a1=A_class()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+TypeError: __init__() takes 0 positional arguments but 1 was given
+
+Ex4:
+===
+import time 
+class A_class:
+    def __init__(self):
+        print("Constructor_Method/Constructor_Block")
+a1=A_class()
+print()
+a2=A_class() # for every object execute the constructor_method
+print()
+a3=A_class()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Constructor_Method/Constructor_Block
+
+Constructor_Method/Constructor_Block
+
+Constructor_Method/Constructor_Block
+
+End of an application
+
+->Instance method or Non static method:
+=======================================
+->It is a method in Python. We can define or declare Instance method or non static method as follows
+
+                                                   def m1(self): # for instance methods also define self as a parameter
+                                                         -----
+
+->The main objective of Instance method/non static method is to write  the application business logic
+as per the application reqn.                                    =====================================
+
+->We can access the Instance method/non static method  using object reference variable.
+                                                       ===============================
+Ex1:
+===
+import time 
+class B_class:
+    def m1(self):
+        print("Instance_method/Non static method")
+b1=B_class()
+b1.m1()  # access the instance methods by object
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Instance_method/Non static method
+
+End of an application
+
+Ex2:
+===
+import time 
+class B_class:
+    def m1(X1):  # take another variable as a parameter but self is considered as a best practice.
+        print("Instance_method/Non static method")
+b1=B_class()
+b1.m1()  # calling the instance method with object of a class
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Instance_method/Non static method
+
+End of an application
+
+->Class method:
+===============
+->It is a method in Python. We can define or declare class method using @classmethod decorator with
+any method_name. We can define or declare Class method as follows        =====================
+
+                                          @classmethod 
+                                           def m2(cls): (# here for class method cls parameter is used.)
+                                                 ----
+
+->The main objective of Class method is meant for class_level implementation.
+                        ====================================================
+
+->We can access the class_method using following ways
+
+                                 ->Using Object reference variable
+                                  ->Using Class_Name
+
+
+
+Ex1:
+===
+import time 
+class A_class:
+    @classmethod 
+    def m2(cls): # here cls parameter is used in class method
+        print("Class_method Imp ....")
+a1=A_class()
+a1.m2()  # access the class method by object
+print()
+A_class.m2() # access the class method by class_name
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Class_method Imp ....
+
+Class_method Imp ....
+
+End of an application
+
+
+
+
+
+
+
+
+
+
+
+

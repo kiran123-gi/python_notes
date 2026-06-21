@@ -1,0 +1,553 @@
+Working on finally block:
+========================
+finally is a keyword in Python. finally block will be executed if the exception is handled or not handled except one case if we use os._exit(0) PVM will be 
+                                              =============================================================================================================
+shutdown. The main objective of finally block is meant for cleaning activity purpose/resource deallocation.
+========                        ==========================================================================
+
+os._exit(0) ---->PVM will be shutdown 
+
+0 is a status code 
+
+Note:
+====
+         status code can be 0 and Positive and Negative number as well
+
+Following is the syntax for try|except|finally 
+
+try:
+   ---
+except:
+     ----
+finally:
+      ----
+
+Ex1:
+===
+import time 
+try:
+    print("Python Developer") # here there is no exception
+except:
+    print("Full Stack Python Developer") # so except block will not execute
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+Javascript_Developer/React Developer
+
+End of an application
+
+
+Ex2:
+===
+import time 
+try:
+    print("Python Developer")
+    print(100//0)   # here we got exception
+except:  
+    print("Full Stack Python Developer")  # so except block will execute
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+Full Stack Python Developer
+Javascript_Developer/React Developer
+
+End of an application
+
+
+Ex3:
+===
+import time 
+import os
+try:
+    print("Python Developer")
+    print(100//0) # here after exception we write this to shutdown so go to exception block and execute all these blocks
+    os._exit(0)   # here we want this to shutdown the PVM using os we have to import the os module
+except:
+    print("Full Stack Python Developer")
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+Full Stack Python Developer
+Javascript_Developer/React Developer
+
+End of an application
+
+
+Ex4:
+===
+import time 
+import os
+try:
+    print("Python Developer")
+    os._exit(0)  # here we write this os._exit(0) by using os module so PVM will shutdown
+    print(100//0) # here exception is not executed
+except:
+    print("Full Stack Python Developer")
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")  # even this line also not executed it will shutdown the PVM
+
+O/P:
+====
+Python Developer
+
+
+Ex5:
+===
+import time 
+import os
+try:
+    print("Python Developer")
+    os._exit(167)  # valid for 0 or any positive number or any negative number(PVM shutdown so don't go to next line exit the program)
+    print(100//0)
+except:
+    print("Full Stack Python Developer")
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+
+
+Ex6:
+===
+import time 
+import os
+try:
+    print("Python Developer")
+    os._exit(-9) # negative number also acceptable(immediately shutdown)
+    print(100//0) # not go to this line
+except:
+    print("Full Stack Python Developer")
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+
+
+Ex7:
+===
+import time 
+import os
+try:
+    print("Python Developer")
+    os._exit(True)  # take as 1(so PVM will shutdown)
+    print(100//0)
+except:
+    print("Full Stack Python Developer")
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+
+
+Ex8:
+===
+import time 
+import os
+try:
+    print("Python Developer")
+    os._exit(False)  # taken as 0(PVM will shutdown)
+    print(100//0)
+except:
+    print("Full Stack Python Developer")
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+
+
+Ex9:
+===
+import time 
+import os
+try:
+    print("Python Developer")
+    os._exit(123.56)  # not taken as float values in status code (not considered so PVM will skip this line and continue with next line)
+    print(100//0)
+except:
+    print("Full Stack Python Developer")
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+Full Stack Python Developer
+Javascript_Developer/React Developer
+
+End of an application
+
+Note:
+=====
+
+-> While working with os._exit(0) floating values is not allowed in status code.
+
+-> In try block we use invalid status code then PVM will skip the line.
+
+-> In except block we use invalid status code then PVM will execute all blocks then display the error(that means PVM will confused)
+
+
+Ex10:
+===
+import time 
+import os
+try:
+    print("Python Developer")
+    os._exit("Application1")
+    print(100//0)
+except:
+    print("Full Stack Python Developer")
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+Full Stack Python Developer
+Javascript_Developer/React Developer
+
+End of an application
+
+
+Ex11:
+====
+import time 
+import os
+try:
+    print("Python Developer")
+    os._exit(ord('A')) # here we get 65(so PVM will shutdown because of valid status code)
+    print(100//0)
+except:
+    print("Full Stack Python Developer")
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+
+
+Ex12:
+====
+import time 
+import os
+try:
+    print("Python Developer")
+    os._exit(chr(65))
+    print(100//0)
+except:
+    print("Full Stack Python Developer")
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+Full Stack Python Developer
+Javascript_Developer/React Developer
+
+End of an application
+
+
+Ex13:
+====
+import time 
+import os
+try:
+    print("Python Developer")
+    print(100//0)  # here exception occur so go to except block
+except:
+    print("Full Stack Python Developer")
+    os._exit(79) # here PVM will shutdown not executing next lines
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Python Developer
+Full Stack Python Developer
+
+
+Ex14:
+====
+import time 
+import os
+try:
+    print("Python Developer")
+    print(100//0)
+except:
+    print("Full Stack Python Developer")
+    os._exit(123.45)  
+# but in except block we give invalid status code execute all blocks then display exception after that TypeError: integer argument expected, got float
+finally:
+    print("JavaScript_Developer/React Developer")
+print()
+time.sleep(2)
+print("End of an application") # not get this line
+
+
+OUTPUT:
+======
+
+C:\Users\Admin\Desktop>Python test1.py
+Python Developer
+Full Stack Python Developer
+JavaScript_Developer/React Developer
+Traceback (most recent call last):
+  File "test1.py", line 5, in <module>
+    print(100//0)
+ZeroDivisionError: integer division or modulo by zero
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "test1.py", line 8, in <module>
+    os._exit(123.45)
+TypeError: integer argument expected, got float
+
+
+Working with except with else block:
+===================================
+Python supports except with else block. The main objective of except with else block if the except block will not be executed then else block will be 
+                                                              =======================================================================================
+executed. Following is the syntax for except with else block.
+========
+
+try:
+  ---
+except:
+     ---
+else:  # if an exception not occurs then else block will execute
+    ----
+finally:
+      ----
+
+Ex1:
+==
+import time 
+try:
+    print('JavaScript Developer')
+except: # here there is no exception so except block will not execute
+    print('TypeScript Developer')
+else:   # so else block will execute
+    print('React Developer')
+finally:
+    print('Angular Developer')
+print()
+time.sleep(3)
+print('End of an application')
+
+O/P:
+====
+JavaScript Developer
+React Developer
+Angular Developer
+
+End of an application
+
+
+Ex2:
+===
+import time 
+try:
+    print('JavaScript Developer')
+    print(1000//0)  # here there is an exception in try block then except block will execute
+except:
+    print('TypeScript Developer')
+else:    # else block will not execute
+    print('React Developer')
+finally:
+    print('Angular Developer')
+print()
+time.sleep(3)
+print('End of an application')
+
+O/P:
+====
+JavaScript Developer
+TypeScript Developer
+Angular Developer
+
+End of an application
+
+
+Working on Nested try|except|else|finally block:
+===============================================
+
+Ex1:
+===
+import time 
+try:
+    print("Outer_Try_Block")
+    try:
+        print("Inner_Try_Block") # here no exception so inner_except block will not execute
+    except:
+        print("Inner_Except_Block")
+    else:
+        print("Inner_else_Block")
+    finally:
+        print("Inner_finally_Block")
+except:  # outer except block will not execute because of outer try block there is no exception
+    print("Outer_except Block")
+else:
+    print("Outer_else Block")
+finally:
+    print("Outer_finally Block")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Outer_Try_Block
+Inner_Try_Block
+Inner_else_Block
+Inner_finally_Block
+Outer_else_Block
+Outer_finally_Block
+
+End of an application
+
+
+Ex2:
+===
+import time 
+try:
+    print("Outer_Try_Block")
+    print(1000//0)  # here we got exception in outer try block so go to outer except block immediately
+    try:
+        print("Inner_Try_Block")
+    except:
+        print("Inner_Except_Block")
+    else:
+        print("Inner_else_Block")
+    finally:
+        print("Inner_finally_Block")
+except:
+    print("Outer_except Block")
+else:
+    print("Outer_else Block")  # except block is executed so else block is not executed
+finally:
+    print("Outer_finally Block")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Outer_Try_Block
+Outer_except Block
+Outer_finally Block
+
+End of an application
+
+
+Ex3:
+===
+import time 
+try:
+    print("Outer_Try_Block")
+    try:
+        print("Inner_Try_Block")
+        print(1000//0)
+    except:
+        print("Inner_Except_Block")
+    else:
+        print("Inner_else_Block")
+    finally:
+        print("Inner_finally_Block")
+except:
+    print("Outer_except Block")
+else:
+    print("Outer_else Block")
+finally:
+    print("Outer_finally Block")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Outer_Try_Block
+Inner_Try_Block
+Inner_Except_Block
+Inner_finally_Block
+Outer_else Block
+Outer_finally Block
+
+End of an application
+
+
+->PDBC --->Python Database Connectivity:
+=======================================
+
+XAMPP  Tool ----> MySQL_Database
+
+We need to install following predefine module
+
+pip install mysql-connector-python(first time we use) otherwise next time like this(mysql.connector)
+
+
+PDBC stands for Python Database Connectivity. The main objective of PDBC is to communicate with Databases and perform the database operations as per the 
+                ============================                        =========================================================================
+application reqn using Python.
+
+
+
+
+

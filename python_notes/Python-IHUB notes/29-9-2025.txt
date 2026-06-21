@@ -1,0 +1,240 @@
+Duck Typing:
+===========
+Python supports Duck Typing methodology. Duck Typing can be represent as method_name and functionality must be same then it is said to be Duck Typing
+methodology.                                                              ==========================================
+
+
+Ex1:
+===
+import time 
+class A_class:
+    def developer(self): # method name and functionality must be same then it is said to be duck typing
+        print("Devlopers are responsible for to write the application logic")
+    def Testers(self):
+        print("Testers are responsible for to Debug the Code") 
+    def Angular_Developer(self):
+        print("Angular_Developers are responsible to develop ERP applications")
+    def BDM(self):
+        print("BDM is responisble for to bring the business reqn")
+a1=A_class()
+a1.developer()
+print()
+a1.Testers()
+print()
+a1.Angular_Developer()
+print()
+a1.BDM()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Developers are responsible for to write the application logic
+
+Testers are responsible for to Debug the Code
+
+Angular_Developers are responsible to develop ERP applications
+
+BDM is responsible for to bring the business req
+
+End of an application
+
+Ex2:
+===
+import time 
+class Calculator_Class:
+    def add(self,x1,x2): # method_name and functionality must be same
+        self.x1=x1 
+        self.x2=x2 
+        return self.x1+x2  # in same method we declare and use like this or (self.x1+self.x2)
+    def Div(self,y1,y2):
+        self.y1=y1 
+        self.y2=y2 
+        return self.y1/self.y2 # or(self.y1/y2)
+    def Mul(self,z1,z2):
+        self.z1=z1 
+        self.z2=z2 
+        return self.z1*z2 
+c1=Calculator_Class()
+print(c1.add(100,200)) # return the value in print function we call the function
+print()
+print(c1.Div(100,20))
+print()
+print(c1.Mul(10,20))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+300
+
+5.0
+
+200
+
+End of an application
+
+Encapsulation in Python:
+=======================
+It is the process of bundling related attributes and methods of an object into a single unit of a class.
+       =================================================================================================
+
+Python supports Encapsulation. In Python We can implement using following methods
+
+->setter ---->It is used to set the data 
+->getter  ----> It is used to get the data 
+
+The main objective of Encapsulation is to provide the security to the application data.
+                                          =============================================
+Ex1:
+===
+import time 
+class Product_Class:
+    def setPid(self,Pid):
+        self.Pid=Pid 
+    def getPid(self):
+        return self.Pid 
+    def setPname(self,Pname):
+        self.Pname=Pname 
+    def getPname(self):
+        return self.Pname 
+    def setPrice(self,Price):
+        self.Price=Price  
+    def getPrice(self):
+        return self.Price 
+    def setCompany(self,Company):
+        self.Company=Company 
+    def getCompany(self):
+        return self.Company 
+p1=Product_Class()
+p1.setPid(1001)  # we can store the value 
+p1.setPname("Mobile_1") # then we get that value
+p1.setPrice(26000.0)
+p1.setCompany("Samsung")
+print()
+print("===Product_Information===")
+print("Pid is:",p1.getPid())
+print("Pname is:",p1.getPname())
+print("Price is:",p1.getPrice())
+print("Company is:",p1.getCompany())
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+===Product_Information===
+Pid is: 1001
+Pname is: Mobile_1
+Price is: 26000.0
+Company is: Samsung
+
+End of an application
+
+Abstract methods    # all are present in abc module(to perform this we need to import the module)
+Abstract classes 
+An interface 
+Concrete classes
+Access modifiers
+
+
+Abstract methods:
+=================
+Python supports Abstract methods. An abstract methods can be represent as some time we define or declare methods even though we don't know implementation of
+such methods then it is said to be Abstract methods. Abstract methods are present in abc module. We can define or declare Abstract methods using 
+@abstract method decorator.                                                          ==========
+==========================
+
+Ex1:
+===
+import time 
+from abc import * (abc means "Abstract Base Class")
+class A_class:
+    @abstractmethod 
+    def m1(self): # abstract method
+        pass      # we don't want to implement any logic then use abstract methods
+a1=A_class()
+a1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+
+End of an application
+
+Abstract classes:
+================
+Python supports Abstract classes. The main objective of Abstract classes is to provide the partial implementation. We can define or declare Abstract classes 
+using ABC derived variable.                                                 =====================================
+      ====================
+Ex1:
+===
+import time 
+from abc import * 
+class A_class(ABC): # this is abstract class from derived abc module variable
+    pass 
+a1=A_class()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+End of an application
+
+Ex2:
+===
+import time 
+from abc import * 
+class A_class(ABC):  # abstract class
+    @abstractmethod 
+    def m1(self):   # abstract method
+        pass 
+a1=A_class()
+a1.m1()  # Python prevents creating an object of A_class, because if it allowed it, calling a1.m1() would make no sense (there’s no implementation of m1).
+print()    So, we get this error
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+TypeError: Can't instantiate abstract class A_class with abstract methods m1
+
+
+Ex3:
+===
+import time 
+from abc import * 
+class A_class(ABC):
+    @abstractmethod 
+    def m1(self):
+        pass 
+class B_class(A_class):
+    def m1(self):
+        print("Parent_class ABS_method ....")  # So, to avoid this type of error we need to create another sub_class with derived A_class
+b1=B_class()
+b1.m1()
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Parent_class ABS_method ....
+
+End of an application
+
+An interface:
+============
+Python supports an interface. An interface can be represent as if abstract classes can only contains abstract methods then it is said to be an interface.
+                                                                  ===================================================
+The main objective of an interface in real world application is meant for specification for application development.
+                                                                          =========================================
+
+
+

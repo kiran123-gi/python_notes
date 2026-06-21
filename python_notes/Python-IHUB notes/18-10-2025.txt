@@ -1,0 +1,393 @@
+->Multithreading/Multitasking in Python:
+=======================================
+Python supports Multithreading. It is also known as multitasking. Multithreading/Multitasking can be represent as executing the several tasks/job
+                                 ===============================                              ===================================================
+simultaneously where each task/job either dependent or independent as per the application reqn. In Python to implement multithreading we do have a module 
+==============================================================================================            ===============================================
+named as threading module.
+=========================
+
+In Python Programming Language we do have two types of multithreading. They are:
+                               ======================================
+->Process based Multithreading
+->Thread Based Multithreading
+
+
+->Process based Multithreading:
+==============================
+                               Process based Multithreading can be represent as executing the several tasks/job simultaneously where each job/task 
+                                                            ======================================================================================
+independent to other then it is said to be Process based Multithreading.
+=======================================================================
+
+Ex:
+==
+    Any Operating System
+
+
+->Thread based Multithreading:
+=============================
+                              Thread based multithreading can be represent as executing the several tasks/job simultaneously where each job/task dependent 
+                                                          ================================================================================================
+to others then it is said to be Thread based multithreading.
+===========================================================
+
+Note:
+====
+        While working with multithreading the root thread name is Main_Thread.
+                                          ====================================
+
+The main objective of multithreading is to improve the performance as per the application req. While working with multithreading always output will be    
+    =========================================================================================        =================================================
+display randomly.
+================
+
+
+Q1)What is Thread?
+==================
+                   It is a Python object or Flow of execution. We can create a thread as follows:
+                           ==================================
+t1=Thread(target="")
+t1.start()
+
+
+In Python Programming Language we can create a Thread using following ways:
+==========================================================================
+->A Thread can be created using Functional Approach.
+                          =========================
+->A Thread can be created using Inheritance Approach.
+                          ========================== 
+->A Thread can be created using Class Approach.
+                          ====================
+
+Ex1:
+===
+import time 
+from threading import * 
+print("Current_Thread_name is:",current_thread().getName()) # by default we get MainThread(in Multithreading)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Current_Thread_name is: MainThread
+
+End of an application
+
+
+Ex2:
+===
+import time 
+from threading import * 
+print("Current_Thread_name is:",current_thread().getName())
+print()
+current_thread().setName("IHUB_IT_SERVICES")   # to change the MainThread name to another
+print("Current_Thread_name is:",current_thread().getName())
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Current_Thread_name is: MainThread
+
+Current_Thread_name is: IHUB_IT_SERVICES
+
+End of an application
+
+
+
+->A Thread can be created using Functional Approach:
+===================================================
+
+Ex1:
+===
+import time 
+from threading import * 
+def Test_Case1():
+    for x1 in range(10):
+        time.sleep(1)
+        print("ReactJS_Session ...")
+if(__name__=="__main__"):
+    t1=Thread(target=Test_Case1) # in target we pass the function name
+    t1.start()
+    for y1 in range(10):  # 10 times display JavaScript_Session and ReactJS_Session randomly in multithreading
+        time.sleep(1)
+        print("JavaScript_Session ...")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+
+ReactJS_Session ...
+End of an application
+
+
+->A Thread can be created using Inheritance Approach:
+====================================================
+
+Ex1:
+===
+import time 
+from threading import * 
+class My_Thread(Thread):
+    def m1(self):
+        for x1 in range(10):
+            time.sleep(1)
+            print("ReactJS_Session ...")
+m1=My_Thread()  # creating object or class and start the class with object(here only executes outside the class not inside the class)
+m1.start()
+for y1 in range(10):
+    time.sleep(1)
+    print("JavaScript_Session ...")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+
+End of an application
+
+
+Ex2:
+===
+import time 
+from threading import * 
+class My_Thread(Thread):
+    def run(self):   # by using run() method only both executes randomly in multithreading in inheritance approach
+        for x1 in range(10):
+            time.sleep(1)
+            print("ReactJS_Session ... ")
+m1=My_Thread()
+m1.start()
+for y1 in range(10):
+    time.sleep(1)
+    print("JavaScript_Session ...")
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+
+ReactJS_Session ...
+End of an application
+
+
+
+->A Thread can be created using Class Approach:
+===============================================
+
+
+Ex1:
+===
+import time 
+from threading import * 
+class Test_Case1:
+    def m1(self):
+        for x1 in range(10):
+            time.sleep(1)
+            print("ReactJS_Session ...")
+t1=Test_Case1()
+t2=Thread(target=t1.m1) # by using class approach create another variable for creating the thread and assign the target value is object reference variable of that method.
+t2.start()
+for y1 in range(10):
+    time.sleep(1)
+    print("JavaScript_Session ...")
+print()
+time.sleep(2)
+print('End of an application')
+
+O/P:
+====
+ReactJS_Session ...
+ReactJS_Session ...
+ReactJS_Session ...
+ReactJS_Session ...
+ReactJS_Session ...
+ReactJS_Session ...
+ReactJS_Session ...
+ReactJS_Session ...
+ReactJS_Session ...
+ReactJS_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+JavaScript_Session ...
+
+End of an application
+
+
+
+Without Multithreading:
+======================
+
+Ex1:
+===
+import time 
+def Test_Case1(X1):
+    for a1 in X1:
+        time.sleep(1)
+        print("Square of number is:",a1*a1)
+def Test_Case2(X1):
+    for a2 in X1:
+        time.sleep(1)
+        print("Multiply with:",a2*12)
+def Test_Case3(X1):
+    for a3 in X1:
+        time.sleep(1)
+        print("Add with:",a3+120)
+def Test_Case4(X1):
+    for a4 in X1:
+        time.sleep(1)
+        print("Subs is:",a4-10)
+def Test_Case5(X1):
+    for a5 in X1:
+        time.sleep(1)
+        print("Expo_Value is:",a5**a5)
+if(__name__=="__main__"):
+    X1=[101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116]
+    begin_time=time.time()
+    Test_Case1(X1)
+    Test_Case2(X1)
+    Test_Case3(X1)
+    Test_Case4(X1)
+    Test_Case5(X1)
+    end_time=time.time()
+    print("The result_set is:",end_time-begin_time)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+
+OUTPUT:
+======
+The result_set is: 80.8681583404541(without multithreading the code executes can take more time)
+
+
+
+With_Multithreading:
+====================
+import time 
+from threading import * 
+def Test_Case1(X1):
+    for a1 in X1:
+        time.sleep(1)
+        print("Square of number is:",a1*a1)
+def Test_Case2(X1):
+    for a2 in X1:
+        time.sleep(1)
+        print("Multiply with:",a2*12)
+def Test_Case3(X1):
+    for a3 in X1:
+        time.sleep(1)
+        print("Add with:",a3+120)
+def Test_Case4(X1):
+    for a4 in X1:
+        time.sleep(1)
+        print("Subs is:",a4-10)
+def Test_Case5(X1):
+    for a5 in X1:
+        time.sleep(1)
+        print("Expo_Value is:",a5**a5)
+if(__name__=="__main__"):
+    X1=[101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116]
+    begin_time=time.time()
+    t1=Thread(target=Test_Case1,args=(X1,)) # passing the arguments in tuple to that function by threading
+    t2=Thread(target=Test_Case2,args=(X1,))
+    t3=Thread(target=Test_Case3,args=(X1,))
+    t4=Thread(target=Test_Case4,args=(X1,))
+    t5=Thread(target=Test_Case5,args=(X1,))
+    t1.start()  # after creating threads then we start that threads
+    t2.start()
+    t3.start()
+    t4.start()
+    t5.start()
+    t1.join()   # by using join method we get the end time otherwise we do not get
+    t2.join()
+    t3.join()
+    t4.join()
+    t5.join()
+    end_time=time.time()
+    print("The result_set is:",end_time-begin_time)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+The result_set is: 16.201952695846558(With multithreading the code executes and can take less time)(85% time less)
+
+
+
+
+
+
+
+
+
+
+
+
+

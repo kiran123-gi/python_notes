@@ -1,0 +1,256 @@
+Working on random module:
+========================
+It is a predefine module in Python. The main objective of random module is to generate the random objects. random module is mainly used for gaming application development.                                                   ==============================                   ======================
+=======================
+
+Ex1:
+===
+import time 
+from random import * # or import random
+print("====Sub_Modules====")
+print(dir(random))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+OUTPUT:
+======
+
+C:\Users\Admin>cd desktop
+
+C:\Users\Admin\Desktop>Python test1.py
+====Sub_Modules====
+['__call__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__name__', '__ne__', '__new__', '__qualname__', '__reduce__', '__reduce_ex__', '__repr__', '__self__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__text_signature__']
+
+End of an application
+
+
+While working with random module we do have following predefine functions which 
+are as follows
+===============================================================================
+
+->random():
+==========
+          It is a predefine function in Python while working random module. The main objective of
+random module is to generate the random objects from 0.0 to 1.1. 
+                                                     ===========
+
+Ex1:
+===
+import time 
+from random import * 
+print("===Random_Objects====")
+for x1 in range(10):
+    time.sleep(1)
+    print(random())  # 10 times generate the random numbers from 0.0 to 1.1
+print()
+time.sleep(2)
+print("End of an application")
+
+Note:
+=====
+While working with random() function here also we do not get duplicate objects.
+
+
+->randint():
+===========
+            It is a predefine function in Python while working with random module. The main objective of 
+randint() function is to generate random OTP's and random mobile numbers as per the application 
+reqn.                             ============     =====================
+
+
+Ex1:
+===
+import time 
+from random import * 
+print("===Random_One_Time_Password====")
+for x1 in range(10):
+    time.sleep(1)
+    print(randint(1,100000))  # min 5 digits or maximum to generate a password
+print()
+time.sleep(2)
+print("End of an application")
+
+Note:
+=====
+In randint() function while working in random module to generate the passwords how many zero's are there then the password will contain that no of digits if less than no of digits is present we consider it as 0.(Ex: 3456 here after 6 we consider as 0)
+
+-> While performing randint() function every time we get unique passwords.
+
+
+Ex2:
+===
+import time 
+from random import * 
+print("===Random_One_Time_Password====")
+for x1 in range(15):
+    time.sleep(1)
+    print(randint(1,10000000))  # here 7 zeros are there then the password contains 7 numbers.(we give exactly two values for randint() function)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+from random import * 
+print("===Random_Objects====")
+for x1 in range(15):
+    time.sleep(1)
+    print(randint(1,10000000000))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+->randrange(begin,end(end-1),step):
+==================================
+
+Ex1:
+===
+import time 
+from random import * 
+print("===Random_Objects====")
+for x1 in range(15):
+    time.sleep(1)
+    print(randrange(10))
+print()
+time.sleep(2)
+print("End of an application")
+
+Note:
+=====
+while working with random module using randrange() function we get duplicate random objects.
+
+Ex2:
+===
+import time 
+from random import * 
+print("===Random_Objects====")
+for x1 in range(15):
+    time.sleep(1)
+    print(randrange(10,25))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+from random import * 
+print("===Random_Objects====")
+for x1 in range(10):
+    time.sleep(1)
+    print("Random_Even_Objects:",randrange(0,10,2))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+from random import * 
+print("===Random_Objects====")
+for x1 in range(10):
+    time.sleep(1)
+    print("Random_Odd_Objects:",randrange(1,10,2))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+uniform():
+=========
+        It is a predefine function in Python  while working with Random  module. The main 
+objective of uniform() is to generate the random floating objects as per the application 
+reqn.                                     =======================
+
+
+Ex1:
+===
+import time 
+from random import * 
+print("===Random_Floating_Objects====")
+for x1 in range(10):
+    time.sleep(1)
+    print(uniform(1,10))  # here we give two values (we get duplicate values)
+print()
+time.sleep(2)
+print("End of an application")
+
+Note:
+=====
+If we do not give two values to uniform() function'
+\
+
+O/P:
+====
+TypeError: uniform() missing 2 required positional arguments: 'a' and 'b'
+
+
+choice():
+========
+           It is a predefine function in Python while working with Random module. The main 
+objective of choice() function is to generate the string random_objects as per the application
+reqn.                                ==================================
+
+
+Ex1:
+===
+import time 
+from random import * 
+print("====String_Random_Objects====")
+L1=['A','B','C','D','E','F','G','I','J']  # we get duplicate string objects
+for x1 in range(10):
+    print(choice(L1))
+print()
+time.sleep(2)
+print("End of an application")
+
+Note:
+=====
+-> In random module we have the following predefine functions which are as follows:
+   -> random() -> to generate the random objects from 0.0 to 1.1(don't get duplicate objects)
+
+   -> randint() -> to generate the random OTP's and passwords and mobile numbers(don't get duplicate objects)
+      Note: In randint() function we declare 2 values like this randint(1,1000) # how many zeros there then that 3 numbered random objects displayed.
+      =====
+   -> randrange(start,end,step) -> to generate random objects(get duplicate objects) # here we give any randrane(10), randrange(1,20), randrange(0,10,2)
+
+   -> uniform() -> to generate random floating objects(here two values is given otherwise get the "TypeError") (get duplicate objects)
+
+   -> choice() -> to generate random string objects(print(choice(L1)) (here get duplicate objects)
+      L1 = ['a','b','c','d','e','f']
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

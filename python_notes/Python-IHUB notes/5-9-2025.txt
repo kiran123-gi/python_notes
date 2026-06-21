@@ -1,0 +1,602 @@
+Pandas:
+======
+It is a Python Based Library. The main objective of pandas is to work on data science applications(AI based applications) as well. Pandas represents the
+        ====================                                             =============================================================================
+data in Tabular format(Two dimensional format) using DataFrame Object.
+=====================================================================
+
+We can install pandas in Our Operating system using Following commands.
+
+pip install pandas
+
+
+Ex1:
+===
+import time 
+import pandas as pd 
+print("===Sub_Modules====")
+print(dir(pd))
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+import numpy 
+import pandas as pd 
+obj1=pd.DataFrame() # empty data_set
+print(obj1)
+print()
+print(obj1.ndim) # we get how many dimensions by using numpy(ndim)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+Empty DataFrame
+Columns: []
+Index: []
+
+2
+
+End of an application
+
+Ex3:
+===
+import time 
+import pandas as pd 
+obj1=pd.DataFrame([1001,1002,1003,1004,1005,1006]) # can be displayed as column wise
+print(obj1)
+print()
+time.sleep(2)
+print("End of an application")
+
+OUTPUT:
+======
+C:\Users\Admin\Desktop>Python test1.py
+      0   # columns
+0  1001     # rows
+1  1002
+2  1003
+3  1004
+4  1005
+5  1006
+
+End of an application
+
+Note: Here we check the pandas table data we get 2 dimensions.
+=====
+
+Ex4:
+===
+import time 
+import pandas as pd 
+obj1=pd.DataFrame([[1001,1002,1003,1004,1005,1006],[2001,2002,2003,2004,2005,2006]]) # (column wise appearing 1001,1002)
+print(obj1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+    0     1     2     3     4     5
+0  1001  1002  2003  1004  1005  1006
+1  2001  2002  2003  2004  2005  2006
+
+
+Ex5:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set)
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+     0         1        2        3
+0  1001  Mobile_1  23000.0  Samsung
+1  1002  Mobile_2  24000.0  Samsung
+2  1003  Mobile_3  25000.0  Samsung
+3  1004  Mobile_4  27000.0  Samsung
+4  1005  Mobile_5  28000.0  Samsung
+5  1006  Mobile_6  29000.0  Samsung
+6  1007  Mobile_7  30000.0  Samsung
+
+End of an application
+
+Ex6:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'])
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+    Pid     Pname    Price  Company
+0  1001  Mobile_1  23000.0  Samsung
+1  1002  Mobile_2  24000.0  Samsung
+2  1003  Mobile_3  25000.0  Samsung
+3  1004  Mobile_4  27000.0  Samsung
+4  1005  Mobile_5  28000.0  Samsung
+5  1006  Mobile_6  29000.0  Samsung
+6  1007  Mobile_7  30000.0  Samsung
+
+End of an application
+
+Ex7:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'],index=['A1','A2','A3','A4','A5','A6','A7'])
+print()                                #(naming for columns)                  #(naming for rows)
+print("====Product_Details=====")
+print(obj1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+    Pid     Pname    Price   Company
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+A4  1004  Mobile_4  27000.0  Samsung
+A5  1005  Mobile_5  28000.0  Samsung
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+
+End of an application
+
+
+While working with Pandas we do have following predefine functions which are follows:
+=====================================================================================
+
+->head():
+========
+        It is a predefine function in Pandas. The main objective of head() is to display top rows from the table as per the application reqn.
+                                                                    ========================================================================
+
+Ex1:
+==
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'],index=['A1','A2','A3','A4','A5','A6','A7'])
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+print("====Using_head()=====")
+print(obj1.head(3))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+    Pid     Pname    Price  Company
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+A4  1004  Mobile_4  27000.0  Samsung
+A5  1005  Mobile_5  28000.0  Samsung
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+
+====Using_head()====
+     Pid     Pname    Price  Company
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+
+End of an application
+
+->tail():
+========
+     It is a predefine function in Pandas Library. The main objective of tail() function is to know the bottom rows as per the application reqn.
+                                                                         =======================================================================
+
+Ex1:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'],index=['A1','A2','A3','A4','A5','A6','A7'])
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+print("====Using_tail()=====")
+print(obj1.tail(2))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+    Pid     Pname    Price  Company
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+A4  1004  Mobile_4  27000.0  Samsung
+A5  1005  Mobile_5  28000.0  Samsung
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+
+====Using_tail()====
+     Pid     Pname    Price  Company
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+
+End of an application
+
+->sum():
+=======
+      It is a predefine function in Pandas library. The main objective of sum() function is to perform the column_wise sum as per the application reqn.(By default perform the column_wise sum).                                     =============================================================================
+
+
+Ex1:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'],index=['A1','A2','A3','A4','A5','A6','A7'])
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+print("====Using_sum()=====")
+print(obj1.sum())
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+     Pid     Pname    Price  Company
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+A4  1004  Mobile_4  27000.0  Samsung
+A5  1005  Mobile_5  28000.0  Samsung
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+
+====Using_sum()====
+Pid                                                     7028
+Pname      Mobile_1Mobile_2Mobile_3Mobile_4Mobile_5Mobile...
+Price                                                 186000
+Company    SamsungSamsungSamsungSamsungSamsungSamsungSamsung
+dtype: object
+
+End of an application
+
+->sum(1):(perform row_wise sum(1) function)
+========
+           It is a predefine function in Pandas library. The main objective of sum(1) function is to perform sum() row wise for integer and floating values.
+                                                                               ============================================================================
+
+Ex1:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'],index=['A1','A2','A3','A4','A5','A6','A7'])
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+print("====Using_sum(1)=====")
+print(obj1.sum(1))
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+     Pid     Pname    Price  Company
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+A4  1004  Mobile_4  27000.0  Samsung
+A5  1005  Mobile_5  28000.0  Samsung
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+
+====Using_sum(1)==== (to perform row_wise sum)
+A1    24001.0
+A2    25002.0
+A3    26003.0
+A4    28004.0
+A5    29005.0
+A6    30006.0
+A7    31007.0
+dtype: float64
+
+End of an application
+
+
+->count():
+=========
+          It is a predefine function in Pandas library. The main objective of count() function is to count the column_wise count as per the application reqn.                                                                         =========================================================================
+
+
+Ex1:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'],index=['A1','A2','A3','A4','A5','A6','A7'])
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+print("====Using_count=====")
+print(obj1.count())
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+    Pid     Pname    Price  Company
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+A4  1004  Mobile_4  27000.0  Samsung
+A5  1005  Mobile_5  28000.0  Samsung
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+
+====Using_count()====
+Pid        7
+Pname      7
+Price      7
+Company    7
+dtype: int64 (64 bit)
+
+End of an application
+
+
+max():
+=====
+      It is used to find the max_value from column_wise.
+                    ====================================
+Ex1:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'],index=['A1','A2','A3','A4','A5','A6','A7'])
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+print("====Using_max=====")
+print(obj1.max())
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+     Pid     Pname    Price  Company
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+A4  1004  Mobile_4  27000.0  Samsung
+A5  1005  Mobile_5  28000.0  Samsung
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+
+====Using_max()====
+Pid            1007
+Pname      Mobile_7
+Price         30000
+Company     Samsung
+dtype: object
+
+End of an application
+
+->iteritems():It is used to fetch pandas table data in column_wise
+->iterrows():It is used to fetch  the pandas table data in row_wise
+->itertuples():It is used to fetch the data in Tuple format.(by row_wise)
+
+
+Ex1:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'],index=['A1','A2','A3','A4','A5','A6','A7'])
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+print("====Fetching_Data_Column_Wise======")
+for a1 in obj1.iteritems(): # fetching column_wise data
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+    Pid     Pname    Price  Company
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+A4  1004  Mobile_4  27000.0  Samsung
+A5  1005  Mobile_5  28000.0  Samsung
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+
+====Fetching_Column_wise_data====
+('Pid', A1    1001
+A2    1002
+A3    1003
+A4    1004
+A5    1005
+A6    1006
+A7    1007
+Name: Pid, dtype: int64)
+('Pname', A1    Mobile_1
+A2    Mobile_2
+A3    Mobile_3
+A4    Mobile_4
+A5    Mobile_5
+A6    Mobile_6
+A7    Mobile_7
+Name: Pname, dtype: object)
+('Price', A1    23000.0
+A2    24000.0
+A3    25000.0
+A4    27000.0
+A5    28000.0
+A6    29000.0
+A7    30000.0
+Name: Price, dtype: float64)
+('Company', A1    Samsung
+A2    Samsung
+A3    Samsung
+A4    Samsung
+A5    Samsung
+A6    Samsung
+A7    Samsung
+Name: Company, dtype: object)
+
+End of an application
+
+
+Ex2:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'],index=['A1','A2','A3','A4','A5','A6','A7'])
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+print("====Fetching_Data_Row_Wise======")
+for a1 in obj1.iterrows():
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+    Pid     Pname    Price  Company  (# columns)
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+A4  1004  Mobile_4  27000.0  Samsung
+A5  1005  Mobile_5  28000.0  Samsung
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+(# rows)
+
+====Fetching_row_wise_data====
+('A1', Pid            1001
+Pname      Mobile_1
+Price         23000
+Company     Samsung
+Name: A1, dtype: object)
+('A2', Pid            1002
+Pname      Mobile_2
+Price         24000
+Company     Samsung
+Name: A2, dtype: object)
+('A3', Pid            1003
+Pname      Mobile_3
+Price         25000
+Company     Samsung
+Name: A3, dtype: object)
+('A4', Pid            1004
+Pname      Mobile_4
+Price         27000
+Company     Samsung
+Name: A4, dtype: object)
+('A5', Pid            1005
+Pname      Mobile_5
+Price         28000
+Company     Samsung
+Name: A5, dtype: object)
+('A6', Pid            1006
+Pname      Mobile_6
+Price         29000
+Company     Samsung
+Name: A6, dtype: object)
+('A7', Pid            1007
+Pname      Mobile_7
+Price         30000
+Company     Samsung
+Name: A7, dtype: object)
+
+End of an application
+
+Ex3:
+===
+import time 
+import pandas as pd 
+Data_Set=[[1001,"Mobile_1",23000.0,"Samsung"],[1002,"Mobile_2",24000.0,"Samsung"],[1003,"Mobile_3",25000.0,"Samsung"],[1004,"Mobile_4",27000.0,"Samsung"],[1005,"Mobile_5",28000.0,"Samsung"],[1006,"Mobile_6",29000.0,"Samsung"],[1007,"Mobile_7",30000.0,"Samsung"]]
+obj1=pd.DataFrame(Data_Set,columns=['Pid','Pname','Price','Company'],index=['A1','A2','A3','A4','A5','A6','A7'])
+print()
+print("====Product_Details=====")
+print(obj1)
+print()
+print("====Fetching_Data_Row_Wise======")
+for a1 in obj1.itertuples():
+    print(a1)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P:
+====
+    Pid     Pname    Price  Company
+A1  1001  Mobile_1  23000.0  Samsung
+A2  1002  Mobile_2  24000.0  Samsung
+A3  1003  Mobile_3  25000.0  Samsung
+A4  1004  Mobile_4  27000.0  Samsung
+A5  1005  Mobile_5  28000.0  Samsung
+A6  1006  Mobile_6  29000.0  Samsung
+A7  1007  Mobile_7  30000.0  Samsung
+
+====Fetching_column_wise_data====
+Pandas(Index='A1', Pid=1001, Pname='Mobile_1', Price=23000.0, Company='Samsung') (# by indexes we get data by row_wise with names)
+Pandas(Index='A2', Pid=1002, Pname='Mobile_2', Price=24000.0, Company='Samsung')
+Pandas(Index='A3', Pid=1003, Pname='Mobile_3', Price=25000.0, Company='Samsung')
+Pandas(Index='A4', Pid=1004, Pname='Mobile_4', Price=27000.0, Company='Samsung')
+Pandas(Index='A5', Pid=1005, Pname='Mobile_5', Price=28000.0, Company='Samsung')
+Pandas(Index='A6', Pid=1006, Pname='Mobile_6', Price=29000.0, Company='Samsung')
+Pandas(Index='A7', Pid=1007, Pname='Mobile_7', Price=30000.0, Company='Samsung')
+
+End of an application
+
+    
+
+
+
+
+
+

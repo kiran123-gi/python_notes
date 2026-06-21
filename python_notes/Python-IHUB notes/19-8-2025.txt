@@ -1,0 +1,202 @@
+while loop:
+==========
+Python supports While loop. The main objective of while loop if you want to execute number of statements number of times if our data not in sequence or
+infinite loop then we can go with while loop. Following is the syntax for while loop.
+
+a1=0
+while(condition):
+      ----
+     a1+=1 
+or
+
+a1=0 
+while condition:
+         ----
+         a1+=1
+
+Ex1:
+===
+import time 
+a1=0
+while(a1<11):
+    print(a1)
+    a1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex2:
+===
+import time 
+a1=0
+while a1<11:
+    print(a1)
+    a1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex3:
+===
+import time 
+a1=0
+while(True):
+    print(a1)
+    a1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex4:
+===
+import time 
+a1=0
+while(1):
+    print(a1)
+    a1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex5:
+===
+import time 
+a1=0
+while(False):
+    print(a1)
+    a1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex6:
+===
+import time 
+a1=0
+while(0):
+    print(a1)
+    a1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex7:
+===
+import time 
+a1=0
+while(a1<11):
+    print(a1)
+    a1++   (# Python does not support post-increment/decrement and pre-increment/decrement)
+print()
+time.sleep(2)
+print("End of an application")
+
+O/P: Syntax Error: invalid syntax
+---
+
+Ex8:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008]
+x1=0 
+while(x1<len(L1)):
+    print("Indexing_Positions are:",x1)
+    x1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex9:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008]
+x1=0 
+while(x1<len(L1)):
+    print("Indexing_Positions are:",L1[x1])
+    x1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+Ex10:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008]
+x1=0 
+while(x1<len(L1)):
+    print(x1,"===",L1[x1])
+    x1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex11:
+===
+import time 
+Number=eval(input("Enter the number:"))
+x1=1 
+while(x1<11):
+    print(Number,"*",x1,"=",Number*x1)
+    x1+=1 
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex12:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1001,1002]
+x1=0 
+while(x1<len(L1)):
+    if(L1[x1]%2==1):
+        print("Odd_Numbers are:",L1[x1])
+    x1+=1 (Put outside of if statement or we place inside if statement loop executing in if condition infinite times)
+print()
+time.sleep(3)
+print("End of an application")
+
+
+Ex13:
+===
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1001,1002]
+x1=0 
+S1=0
+while(x1<len(L1)):
+    S1=S1+L1[x1]
+    x1+=1
+print("Sum of a list is:",S1)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+Ex14:
+====
+import time 
+L1=[1001,1002,1003,1004,1005,1006,1007,1008,1001,1002]
+x1=0 
+res1=[]
+while(x1<len(L1)):   
+    if(L1[x1] not in res1):
+        res1.append(L1[x1])
+    x1+=1 
+print("Before_Operations:",L1)
+print()
+print("After_Operations:",res1)  (# remove duplicate values in list)
+print()
+time.sleep(2)
+print("End of an application")
+
+
+
+
+
+
